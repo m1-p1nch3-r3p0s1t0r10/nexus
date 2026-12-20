@@ -5,8 +5,8 @@ const DOCS_ROOT = path.join(process.cwd(), "content", "docs");
 export type DocItem = { slug: string; title: string; category: string; categoryLabel: string; description: string };
 const CATEGORY_LABELS: Record<string, string> = {
   "": "General", agents: "Agentes", api: "API", architecture: "Arquitectura",
-  delivery: "Entrega", domain: "Dominio", governance: "Gobernanza", memory: "Memoria",
-  operations: "Operaciones", reference: "Referencia", templates: "Plantillas"
+  delivery: "Entrega", domain: "Dominio", governance: "Gobernanza", implementation: "Implementación",
+  memory: "Memoria", operations: "Operaciones", reference: "Referencia", templates: "Plantillas"
 };
 function titleFromFilename(filename: string) {
   return filename.replace(/\.md$/i, "").replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -20,8 +20,8 @@ function collectMarkdown(dir: string, prefix = ""): DocItem[] {
     if (!entry.isFile() || !entry.name.endsWith(".md")) return [];
     const slug = relative.replace(/\.md$/i, "");
     const raw = fs.readFileSync(absolute, "utf8");
-    const firstHeading = raw.match(/^#\s+(.+)$/m)?.[1]?.trim();
-    const description = raw.split(/\r?\n/).find(line => line.trim() && !line.trim().startsWith("#"))
+    const firstHeading = raw.match(/^#\\s+(.+)$/m)?.[1]?.trim();
+    const description = raw.split(/\\r?\\n/).find(line => line.trim() && !line.trim().startsWith("#"))
       ?.replace(/[`*_]/g, "").trim().slice(0, 150) ?? "Documentación del proyecto NEXUS AI.";
     const category = prefix.split("/")[0] || "";
     return [{ slug, title: firstHeading || titleFromFilename(entry.name), category,
