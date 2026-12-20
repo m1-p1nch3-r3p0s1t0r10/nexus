@@ -1,41 +1,42 @@
-# Estado de implementación — baseline recibido
+# Estado de implementación — baseline integrado
 
 ## Fuente y alcance
-Este documento registra la inspección del paquete `nexus-ai-platform.zip` recibido el 20 de diciembre de 2026. Se documenta el contenido del paquete; no implica que el código se haya incorporado al repositorio principal ni que cada capacidad esté lista para producción.
+Este documento registra la inspección del paquete `nexus-ai-platform.zip` recibido el 20 de diciembre de 2026 y su incorporación al monorepo en la rama `feat/nexus-nextjs-docs-portal`. La integración incluye código fuente, manifiestos, contratos, prompts, plantillas, ejemplos y pruebas. No incluye la base de datos SQLite ni cachés/bytecode del ZIP. La integración no implica que todas las capacidades estén listas para producción.
 
 ## Resumen
-El paquete contiene una base funcional del plano de control NEXUS AI con FastAPI, SQLAlchemy, configuración local y Docker Compose. Incluye modelos y rutas para agentes, misiones, tareas, proyectos, definiciones de agentes, memorias y eventos; manifiestos YAML; esquemas JSON; prompts; plantillas; ejemplos y pruebas automatizadas.
+El monorepo contiene ahora una base funcional del plano de control NEXUS AI con FastAPI, SQLAlchemy, configuración local y Docker Compose. Incluye modelos y rutas para agentes, misiones, tareas, proyectos, definiciones de agentes, memorias y eventos; seis manifiestos YAML y sus skills; esquemas JSON; prompts; plantillas; ejemplos y pruebas automatizadas.
 
-El README del paquete identifica expresamente esta entrega como baseline de control plane y declara fuera de alcance el runtime aislado de agentes, embeddings reales, autenticación, enforcement de políticas a nivel de proceso y dashboard.
+La suite del paquete original se ejecutó localmente antes de la integración y reportó 8 pruebas aprobadas. La versión integrada debe validarse de nuevo mediante el workflow `NEXUS CI` (jobs de plataforma y portal) antes de fusionar el PR. El baseline sigue fuera de alcance para runtime aislado, embeddings reales, autenticación, enforcement de políticas a nivel de proceso y dashboard operativo.
 
 ## Componentes observados
 
-| Área | Evidencia en el paquete | Estado documentado |
+| Área | Evidencia en el repositorio | Estado documentado |
 |---|---|---|
-| API | FastAPI, OpenAPI y rutas bajo `/api/v1` | Implementado como API de control |
-| Persistencia | SQLAlchemy; entidades Agent, Mission, Task, Project, AgentDefinition, MemoryRecord y DomainEvent | Modelos presentes |
-| Kernel | `services/kernel.py`, transiciones de estado y validación de dependencias | Reglas básicas implementadas |
-| Agent Registry | Manifiestos YAML y schemas | Catálogo declarativo; no ejecuta agentes |
-| Project Registry | CRUD de proyectos y plantilla/schema de definición | Base de registro presente |
-| Mission / Task Manager | Modelos, rutas, asignación y dependencias | Gestión básica presente; el backlog aún contempla DAG completo |
+| API | FastAPI, OpenAPI y rutas bajo `/api/v1` | Implementado como API de control básica |
+| Persistencia | SQLAlchemy; Agent, Mission, Task, Project, AgentDefinition, MemoryRecord y DomainEvent | Modelos presentes |
+| Kernel | `apps/api/app/services/kernel.py`, transiciones y validación de dependencias | Reglas básicas implementadas; sin detección completa de ciclos |
+| Agent Registry | Seis manifiestos YAML y JSON Schema | Catálogo declarativo; no ejecuta agentes |
+| Project Registry | CRUD de proyectos y schema/plantilla | Base de registro presente |
+| Mission / Task Manager | Modelos, rutas, asignación y dependencias | Gestión básica; DAG completo pendiente |
 | Memory | Tabla relacional y búsqueda textual | Persistencia textual; embeddings y recuperación vectorial aún no habilitados |
-| Eventos | Entidad y endpoints de consulta | Registro básico; no equivale a un event bus durable |
+| Eventos | Entidad y endpoint de consulta | Registro básico; no equivale a event bus durable |
 | Infraestructura | Compose para API, PostgreSQL, Redis y Qdrant | Servicios declarados; Redis/Qdrant no implican que todos los flujos los utilicen |
 | Seguridad | Política YAML, permisos declarativos y baseline | No constituye enforcement de sandbox o autorización real |
-| Pruebas | Archivos de pruebas pytest | Suite incluida; ejecutar en el entorno objetivo para confirmar resultado |
-| UI | Portal de documentación separado | El paquete de plataforma no incluye dashboard de operaciones |
+| Pruebas | pytest en `tests/` | Suite incluida; validación de esta rama pendiente en CI |
+| UI | Portal Next.js en `portal/` | Portal documental; no es dashboard operativo |
 
 ## API expuesta
-Prefijo: `/api/v1`. El paquete documenta rutas para:
-- Health.
-- CRUD básico de agentes.
-- Misiones y tareas por misión.
-- Proyectos.
-- Definiciones/manifiestos de agentes.
-- Memorias y búsqueda textual.
-- Consulta de eventos.
+Prefijo: `/api/v1`. El código incluye rutas para:
+- Health de PostgreSQL, Redis y Qdrant.
+- Crear, listar, consultar y actualizar agentes.
+- Crear y consultar misiones y tareas.
+- Transiciones de estado de tareas.
+- Crear, listar y consultar proyectos.
+- Crear y listar definiciones de agentes.
+- Guardar y buscar memorias por texto.
+- Consultar eventos de dominio.
 
-La lista exacta de métodos y rutas se conserva en [API Contracts](API-CONTRACTS.md). La documentación OpenAPI en ejecución es la referencia para los schemas concretos de la versión desplegada.
+La lista de endpoints se conserva en [API Contracts](API-CONTRACTS.md). OpenAPI en ejecución es la referencia de schemas de la versión desplegada.
 
 ## Modelo de dominio observado
 - `Agent`: identidad, rol, descripción, estado y configuración.
@@ -48,7 +49,7 @@ La lista exacta de métodos y rutas se conserva en [API Contracts](API-CONTRACTS
 - `DomainEvent`: agregado, tipo, payload y timestamp.
 
 ## Ciclo de vida del trabajo
-El Kernel declara transiciones para `DRAFT`, `PENDING`, `READY`, `RUNNING`, `BLOCKED`, `FAILED`, `COMPLETED` y `CANCELLED`. Para pasar una tarea a `READY`, verifica que las dependencias registradas estén completadas. Las transiciones ilegales se rechazan.
+El Kernel declara transiciones para `DRAFT`, `PENDING`, `READY`, `RUNNING`, `BLOCKED`, `FAILED`, `COMPLETED` y `CANCELLED`. Para pasar una tarea a `READY`, verifica que las dependencias registradas estén completadas. Las transiciones ilegales se rechazan. El baseline aún no implementa detección general de ciclos en el grafo de dependencias.
 
 ## Stack y ejecución local
 - Python 3.11 o superior.
@@ -57,21 +58,22 @@ El Kernel declara transiciones para `DRAFT`, `PENDING`, `READY`, `RUNNING`, `BLO
 - PostgreSQL 16, Redis 7 y Qdrant 1.13.2 declarados en Compose.
 - Pydantic Settings y PyYAML.
 - pytest y Ruff como dependencias de desarrollo.
+- Next.js 15 y React 19 para el portal documental.
 
-El paquete incluye `.env.example`, Dockerfile, Docker Compose y Makefile. La configuración por defecto de la aplicación contiene SQLite como fallback; el despliegue Compose debe configurar la URL PostgreSQL. La API crea tablas al iniciar para facilitar desarrollo, lo que debe sustituirse por migraciones Alembic revisadas antes de producción.
+El monorepo incluye `.env.example`, Dockerfile, Docker Compose y Makefile. La configuración por defecto de la aplicación contiene SQLite como fallback; Compose configura PostgreSQL. La API crea tablas al iniciar para facilitar desarrollo, lo que debe sustituirse por migraciones Alembic revisadas antes de producción.
 
 ## Seguridad y límites conocidos
-- El README y `SECURITY-BASELINE.md` clasifican la entrega como desarrollo local; no exponerla a Internet.
+- Esta entrega es para desarrollo local; no exponerla a Internet.
 - Los manifiestos describen permisos y límites, pero no aplican una sandbox real.
-- No se observa autenticación OIDC ni autorización RBAC/ABAC aplicada.
+- No hay autenticación OIDC ni autorización RBAC/ABAC aplicada.
 - No se implementa aislamiento multi-tenant/RLS.
 - No se incluye runtime de ejecución de agentes, worker sandbox ni gateway de modelos.
 - Qdrant está en Compose, pero los embeddings reales se posponen.
-- Las credenciales de ejemplo son solo locales.
-- El `nexus.db` y los directorios de caché/bytecode incluidos en el ZIP son artefactos de ejecución y no deben tratarse como documentación ni incorporarse al control de versiones.
+- Las credenciales de ejemplo son solo locales; no subir `.env`.
+- Se excluyeron `nexus.db`, `__pycache__`, `.pyc` y `.pytest_cache` del control de versiones.
 
 ## Relación con la arquitectura objetivo
-Esta entrega concreta la primera capa del Control Plane y algunos contratos iniciales. No sustituye la arquitectura objetivo ni cierra los sprints posteriores. Mantener como pendientes explícitos:
+Esta entrega concreta una primera capa del Control Plane y algunos contratos iniciales. No sustituye la arquitectura objetivo ni cierra los sprints posteriores. Mantener como pendientes explícitos:
 1. Versionado completo y publicación inmutable de definiciones.
 2. DAG con detección de ciclos y reglas de asignación completas.
 3. Persistencia de memoria con procedencia y embeddings configurables.
