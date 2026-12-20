@@ -6,7 +6,6 @@
 - `architecture/SYSTEM-ARCHITECTURE.md`: planos y componentes.
 - `architecture/TECHNICAL-STACK.md`: tecnologías.
 - `architecture/ADRS.md`: decisiones técnicas.
-- `architecture/ARCHITECTURE-INVARIANTS.md`: reglas arquitectónicas verificables y pruebas exigidas.
 - `domain/DOMAIN-MODEL.md`: entidades, relaciones e invariantes.
 - `domain/LIFECYCLE.md`: ciclo de vida.
 - `agents/AGENT-SYSTEM.md`: modelo de agentes.
@@ -15,23 +14,17 @@
 - `agents/SKILLS-SYSTEM.md`: habilidades.
 - `memory/MEMORY-ARCHITECTURE.md`: arquitectura objetivo de memoria.
 - `governance/SECURITY-AND-POLICIES.md`: seguridad.
-- `governance/THREAT-MODEL.md`: amenazas STRIDE, límites de confianza y riesgos agentic.
 - `governance/TOOLS-AND-MCP.md`: herramientas.
 - `api/API-STANDARDS.md`: convenciones API.
 - `operations/DEPLOYMENT.md`: despliegue.
 - `operations/OBSERVABILITY.md`: observabilidad.
-- `operations/RELIABILITY-AND-RECOVERY.md`: outbox, leases, idempotencia, reintentos y recuperación.
 - `delivery/ROADMAP.md`: doce sprints de la arquitectura objetivo.
 - `delivery/DEFINITION-OF-DONE.md`: criterios de terminado.
-- `delivery/RELEASE-GATES.md`: gates de promoción con evidencia.
-- `templates/SPRINT-EXECUTION-RECORD.md`: registro obligatorio de aceptación, pruebas y evidencias por sprint.
-- `templates/`: plantillas operativas (`ADR`, `AGENT-MANIFEST`, `MISSION`, `PROJECT-DEFINITION`, `TASK`).
-- `../../../CHANGELOG.md`: historial de cambios del repositorio.
+- `templates/`: plantillas operativas.
 - `reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`: mapa de capacidades de referencia; no es una dependencia adoptada.
 
 ## Baseline de implementación recibido
 La carpeta `implementation/` preserva la documentación del paquete `nexus-ai-platform.zip` e incluye:
-- `implementation/IMPLEMENTATION-GOVERNANCE.md`: proceso normativo, estados, matriz de pruebas y evidencia exigida para cada cambio.
 - `implementation/IMPLEMENTATION-STATUS.md`: inventario verificado de capacidades, componentes y límites del baseline.
 - `implementation/SPRINT-01.md`: objetivo, entregables y aceptación de Sprint 01.
 - `implementation/API-CONTRACTS.md`: rutas HTTP documentadas para el baseline.
@@ -43,6 +36,3 @@ La carpeta `implementation/` preserva la documentación del paquete `nexus-ai-pl
 - `implementation/SPRINT-BACKLOG.md` y `implementation/SPRINT-ROADMAP.md`: backlog y roadmap incluidos en el paquete.
 
 La documentación de `implementation/` describe el baseline recibido; no reemplaza la arquitectura objetivo. Consulta primero `implementation/IMPLEMENTATION-STATUS.md` para distinguir capacidades implementadas, parciales y pendientes.
-
-## Gobierno documental
-- `DOCUMENTATION-REVIEW.md`: hallazgos de la revisión integral, prioridades, jerarquía normativa y estados de implementación.

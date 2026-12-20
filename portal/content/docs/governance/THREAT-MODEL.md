@@ -1,0 +1,77 @@
+# Modelo de amenazas y límites de confianza
+
+**Estado:** baseline de diseño; debe revisarse antes de cualquier exposición remota y en cada cambio relevante de capacidades. **Metodología:** STRIDE adaptado a una plataforma multiagente. No es certificación ni sustituye una evaluación profesional.
+
+## 1. Activos
+
+- Identidades, sesiones, API keys, OAuth tokens y secretos de proveedores.
+- Datos de proyectos, documentos, memorias y artefactos.
+- Estado de misiones/tareas y versiones de agentes.
+- Herramientas conectadas, cuentas externas y efectos ejecutados.
+- Políticas, aprobaciones, auditoría y registros de uso/coste.
+- Disponibilidad de API, workers, bases de datos y proveedores.
+
+## 2. Zonas de confianza
+
+| Zona | Contenido | Confianza inicial |
+|---|---|---|
+| Cliente/API | Requests, archivos y headers | No confiable |
+| Control Plane | API, Kernel, Policy Engine | Confiable bajo identidad y controles |
+| Datos canónicos | PostgreSQL y migraciones | Confianza alta, acceso restringido |
+| Coordinación | Redis y colas | Mensajes no confiables hasta validar |
+| Índice semántico | Qdrant y fragmentos recuperados | No confiable como instrucción |
+| Runtime aislado | Proceso/contenedor de agente | No confiable, aunque esté registrado |
+| Proveedor de modelo | Prompt y respuesta | Externo/no confiable |
+| Herramientas/conectores | APIs, MCP, navegador, Git, correo | Externo/no confiable |
+| Operación | CI, imágenes, secretos, backups | Privilegio elevado |
+
+Una conexión o registro en catálogo no implica confianza ni autorización.
+
+## 3. Escenarios STRIDE y controles
+
+| Amenaza | Escenario | Controles requeridos | Evidencia |
+|---|---|---|---|
+| Spoofing | Suplantación de usuario, agente o webhook | OIDC, identidad de servicio, firma, rotación y expiración | Tests de autenticación y replay |
+| Tampering | Agente altera estado, manifiesto o artefacto | Kernel único escritor, versiones inmutables, hashes y ACL | Tests de permisos y hashes |
+| Repudiation | Acción sin atribución | Audit log append-only, actor, decisión y correlation/causation IDs | Consulta de auditoría reproducible |
+| Information disclosure | Memoria/documento cruza proyectos | ACL antes de retrieval, tenant filter, redacción y clasificación | Tests negativos cross-scope |
+| Denial of service | Loop, prompt enorme, tool lenta o coste ilimitado | Cuotas, timeouts, concurrencia, circuit breakers y límites | Tests de carga y presupuesto |
+| Elevation of privilege | Prompt injection induce tool privilegiada | Autorización por llamada, approval, sandbox y no delegar permisos al modelo | Tests de denegación y approval |
+
+## 4. Riesgos propios de sistemas agentic
+
+### Prompt injection y contaminación de contexto
+Documentos, páginas web, correos, issues, resultados MCP y memorias son datos. No pueden redefinir system policy, conceder permisos ni solicitar secretos. Mantener separado el contenido recuperado de las instrucciones privilegiadas; conservar provenance y origen.
+
+### Confused deputy
+El runtime no debe usar credenciales del operador para cumplir una petición del agente. Cada llamada se evalúa con identidad del actor, agente, recurso, scope y política. Las credenciales se inyectan para una operación concreta y se revocan al terminar.
+
+### Repetición de efectos
+Un timeout puede ocurrir después de que el proveedor haya ejecutado la acción. Mantener clave idempotente, estado de reconciliación y registro saneado. No reintentar acciones no idempotentes sin reconciliar.
+
+### Exfiltración por red o artefactos
+Bloquear egress por defecto, limitar destinos, inspeccionar tipos/tamaños de archivos y evitar montar directorios del host. Los artefactos tienen propietario, clasificación, checksum y política de descarga.
+
+### Cadena de suministro
+Fijar versiones e imágenes, escanear dependencias e imágenes, proteger ramas/workflows, usar permisos mínimos en CI y no exponer secrets a código de PR no confiable. Revisar manifests y workflows como cambios de seguridad.
+
+## 5. Requisitos mínimos antes de exposición remota
+
+- Autenticación fuerte y sesiones/credenciales revocables.
+- RBAC + autorización contextual (tenant, proyecto, recurso y riesgo).
+- Aislamiento multi-tenant demostrado con pruebas negativas.
+- Rate limits y cuotas por actor y organización.
+- TLS, CORS restrictivo y gestión de secretos.
+- Runtime sandbox con filesystem/red/CPU/RAM/tiempo limitados.
+- Auditoría resistente a alteración y retención definida.
+- Backups cifrados y prueba de restauración.
+- Threat review, escaneo de dependencias/imágenes y respuesta a incidentes.
+- No exponer PostgreSQL, Redis, Qdrant ni Docker daemon directamente.
+
+## 6. Incidentes
+
+Clasificar como `critical`, `high`, `medium` o `low` según confidencialidad, integridad, disponibilidad, alcance multi-tenant y efectos externos. Ante sospecha de compromiso: detener ejecuciones, revocar credenciales, aislar runtime, preservar evidencia, delimitar alcance y restaurar desde fuente confiable. Documentar causa raíz y acciones correctivas.
+
+## 7. Riesgos abiertos del baseline
+
+El baseline aún no demuestra OIDC, RBAC/ABAC efectivo, tenant isolation, sandbox, egress control, approval workflow ni audit append-only. La API key opcional es un mecanismo temporal y no satisface estos requisitos. No desplegar el baseline públicamente.
