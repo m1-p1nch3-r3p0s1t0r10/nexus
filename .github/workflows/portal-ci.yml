@@ -1,20 +1,35 @@
-name: NEXUS Portal CI
+name: NEXUS CI
 
 on:
   pull_request:
     paths:
-      - "portal/**"
-      - ".github/workflows/portal-ci.yml"
+      - "**"
   push:
     branches:
-      - "feat/nexus-nextjs-docs-portal"
+      - feat/nexus-nextjs-docs-portal
     paths:
-      - "portal/**"
-      - ".github/workflows/portal-ci.yml"
+      - "**"
   workflow_dispatch:
 
 jobs:
-  validate:
+  platform:
+    name: FastAPI platform tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install platform and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run platform tests
+        run: python -m pytest -q
+
+  portal:
+    name: Next.js documentation portal
     runs-on: ubuntu-latest
     defaults:
       run:
