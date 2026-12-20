@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="not-found"><span>404</span><h1>Documento no encontrado</h1><p>La página solicitada no existe o fue movida.</p><Link href="/">Volver al inicio</Link></main>; }
