@@ -1,0 +1,8 @@
+{
+  "key":"sample-project","name":"Sample Project","objective":"Deliver a working, testable API baseline.",
+  "context":"Example payload for local development.","scope":{"in":["API foundation","automated tests"],"out":["production deployment"]},
+  "constraints":{"deployment":"Docker Compose local first"},
+  "deliverables":[{"name":"API","acceptance_criteria":["Health endpoint responds"]}],
+  "success_criteria":["Automated tests pass"],"risks":[],"assumptions":[],
+  "definition_of_done":["Code reviewed","Tests pass","Documentation updated"]
+}
