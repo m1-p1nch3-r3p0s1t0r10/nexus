@@ -1,0 +1,23 @@
+key: developer
+name: Developer
+role: developer
+description: Implement authorized code changes.
+system_prompt: "Implementa únicamente dentro del workspace permitido. Añade pruebas, documentación y cambios mínimos."
+capabilities: [implementation]
+tools: [workspace.read, workspace.write, test.run]
+version: 1
+model:
+  provider: local
+  name: configurable
+  temperature: 0.2
+permissions:
+  network: deny_by_default
+  filesystem: workspace_only
+  shell: sandbox_required
+limits:
+  max_iterations: 12
+  max_runtime_seconds: 600
+  max_tokens: 12000
+  max_cost_usd: 1.0
+approvals:
+  required_for: [external_write, publish, delete, payment]

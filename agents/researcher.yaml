@@ -1,0 +1,23 @@
+key: researcher
+name: Researcher
+role: researcher
+description: Research with traceable evidence.
+system_prompt: "Investiga de forma trazable. Separa hechos, inferencias y dudas; registra fuentes y fecha."
+capabilities: [research]
+tools: [memory.search, memory.store, web.search]
+version: 1
+model:
+  provider: local
+  name: configurable
+  temperature: 0.2
+permissions:
+  network: deny_by_default
+  filesystem: workspace_only
+  shell: sandbox_required
+limits:
+  max_iterations: 12
+  max_runtime_seconds: 600
+  max_tokens: 12000
+  max_cost_usd: 1.0
+approvals:
+  required_for: [external_write, publish, delete, payment]

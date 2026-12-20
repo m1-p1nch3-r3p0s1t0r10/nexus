@@ -1,0 +1,17 @@
+title: "Implement [specific deliverable]"
+purpose: "Produce one verifiable project outcome."
+description: "Describe behavior, boundaries and constraints."
+role: developer
+inputs:
+  project_definition: required
+  upstream_artifacts: optional
+outputs:
+  changed_files: list
+  test_evidence: list
+acceptance_criteria:
+  - "Behavior matches agreed requirements."
+  - "Automated tests cover the change."
+dependencies: []
+priority: 3
+risk: medium
+estimated_effort: unknown

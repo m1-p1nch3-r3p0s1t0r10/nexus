@@ -1,0 +1,9 @@
+title: "[Mission title]"
+objective: "[Measurable outcome]"
+priority: 3
+budget_limit_usd: null
+tasks:
+  - title: "[Task title]"
+    role: planner
+    acceptance_criteria: ["[Verifiable condition]"]
+    depends_on: []
