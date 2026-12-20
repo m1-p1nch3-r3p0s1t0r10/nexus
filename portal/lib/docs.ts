@@ -15,14 +15,14 @@ function collectMarkdown(dir: string, prefix = ""): DocItem[] {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const absolute = path.join(dir, entry.name);
-    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const relative = prefix ? prefix + "/" + entry.name : entry.name;
     if (entry.isDirectory()) return collectMarkdown(absolute, relative);
     if (!entry.isFile() || !entry.name.endsWith(".md")) return [];
     const slug = relative.replace(/\.md$/i, "");
     const raw = fs.readFileSync(absolute, "utf8");
-    const firstHeading = raw.match(/^#\\s+(.+)$/m)?.[1]?.trim();
-    const description = raw.split(/\\r?\\n/).find(line => line.trim() && !line.trim().startsWith("#"))
-      ?.replace(/[`*_]/g, "").trim().slice(0, 150) ?? "Documentación del proyecto NEXUS AI.";
+    const firstHeading = raw.match(/^#\s+(.+)$/m)?.[1]?.trim();
+    const description = raw.split(/\r?\n/).find(line => line.trim() && !line.trim().startsWith("#"))
+      ?.replace(/[\`*_]/g, "").trim().slice(0, 150) ?? "Documentación del proyecto NEXUS AI.";
     const category = prefix.split("/")[0] || "";
     return [{ slug, title: firstHeading || titleFromFilename(entry.name), category,
       categoryLabel: CATEGORY_LABELS[category] || "Documentación", description }];
@@ -34,7 +34,7 @@ export function getAllDocs(): DocItem[] {
 }
 export function getDocBySlug(slug: string) {
   const safeSlug = slug.split("/").filter(Boolean).join(path.sep);
-  const fullPath = path.resolve(DOCS_ROOT, `${safeSlug}.md`);
+  const fullPath = path.resolve(DOCS_ROOT, safeSlug + ".md");
   if (!fullPath.startsWith(path.resolve(DOCS_ROOT) + path.sep) || !fs.existsSync(fullPath)) return null;
   return fs.readFileSync(fullPath, "utf8");
 }
