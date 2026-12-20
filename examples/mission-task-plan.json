@@ -1,0 +1,8 @@
+{
+  "title":"Build API baseline","objective":"Deliver a minimal, testable control-plane API.","priority":2,
+  "tasks":[
+    {"title":"Define data model","role":"developer","depends_on":[],"acceptance_criteria":["Models create successfully"]},
+    {"title":"Implement API routes","role":"developer","depends_on":["Define data model"],"acceptance_criteria":["API tests pass"]},
+    {"title":"Review baseline","role":"reviewer","depends_on":["Implement API routes"],"acceptance_criteria":["Review findings are resolved"]}
+  ]
+}

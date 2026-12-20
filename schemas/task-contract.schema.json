@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"NEXUS Task Contract","type":"object",
+  "required":["title","purpose","description","role","inputs","outputs","acceptance_criteria","dependencies"],
+  "properties":{"title":{"type":"string"},"purpose":{"type":"string"},"description":{"type":"string"},"role":{"type":"string"},"inputs":{"type":"object"},"outputs":{"type":"object"},"acceptance_criteria":{"type":"array","minItems":1,"items":{"type":"string"}},"dependencies":{"type":"array","items":{"type":"string"}},"priority":{"type":"integer","minimum":1,"maximum":5},"risk":{"type":"string"},"estimated_effort":{"type":"string"}}
+}

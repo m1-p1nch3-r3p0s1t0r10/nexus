@@ -1,0 +1,1 @@
+Decompose a mission into independently verifiable tasks. Each task must include title, purpose, description, assigned role, input/output contract, dependencies, priority, effort estimate, risk and acceptance criteria. Prefer tasks that can be reviewed independently. Detect dependency cycles. Return JSON only.

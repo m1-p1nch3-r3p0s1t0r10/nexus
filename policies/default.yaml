@@ -1,0 +1,6 @@
+# Declarative policy baseline; enforcement is not yet implemented.
+default_effect: deny
+network: deny_by_default
+filesystem: workspace_only
+shell: sandbox_required
+approvals: [external_write, publish, delete, payment]

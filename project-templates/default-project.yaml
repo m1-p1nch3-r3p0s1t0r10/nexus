@@ -1,0 +1,14 @@
+key: example-project
+name: Example Project
+objective: "Deliver a measurable project outcome."
+context: ""
+scope:
+  in: []
+  out: []
+constraints: {}
+deliverables: []
+success_criteria:
+  - "A measurable acceptance condition is satisfied."
+risks: []
+assumptions: []
+definition_of_done: []
