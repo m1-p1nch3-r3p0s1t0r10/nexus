@@ -1,3 +1,4 @@
+import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -54,7 +55,7 @@ function splitTextNode(value: string, pattern: RegExp): MarkdownNode[] | null {
 
 function remarkGlossary() {
   const alternatives = [...GLOSSARY_TERMS]
-    .sort((a, b) => b.length - a.length)
+    .sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
     `(^|[^\\p{L}\\p{N}_])(${alternatives.join("|")})(?=$|[^\\p{L}\\p{N}_])`,
     "giu"
@@ -78,10 +79,18 @@ function remarkGlossary() {
   };
 }
 
+function textFromReactNode(node: React.ReactNode): string {
+  return React.Children.toArray(node).map(child => {
+    if (typeof child === "string" || typeof child === "number") return String(child);
+    if (React.isValidElement<{ children?: React.ReactNode }>(child)) return textFromReactNode(child.props.children);
+    return "";
+  }).join("");
+}
+
 export default function MarkdownContent({ content }: { content: string }) {
   return (
     <article className="markdown-body">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]} components={{ h3: ({ children, ...props }) => <h3 id={glossarySlug(textFromReactNode(children))} {...props}>{children}</h3> }}>
         {content}
       </ReactMarkdown>
     </article>
