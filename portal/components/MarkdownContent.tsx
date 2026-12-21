@@ -15,9 +15,9 @@ const GLOSSARY_TERMS = [
   "ABAC", "ACL", "ADR", "AI", "API", "CAP", "CI", "CLI",
   "CPU", "CORS", "CRUD", "DAG", "DB", "FR", "GPU", "HTTP",
   "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OIDC", "OPA",
-  "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
+  "OAuth", "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
   "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
-  "UUID", "VPS", "YAML"
+  "TS", "UUID", "VPS", "YAML"
 ];
 
 const NON_TEXT_NODES = new Set([
