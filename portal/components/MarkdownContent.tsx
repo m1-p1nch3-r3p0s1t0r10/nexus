@@ -55,7 +55,6 @@ function splitTextNode(value: string, pattern: RegExp): MarkdownNode[] | null {
 function remarkGlossary() {
   const alternatives = [...GLOSSARY_TERMS]
     .sort((a, b) => b.length - a.length)
-    .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const pattern = new RegExp(
     `(^|[^\\p{L}\\p{N}_])(${alternatives.join("|")})(?=$|[^\\p{L}\\p{N}_])`,
     "giu"
