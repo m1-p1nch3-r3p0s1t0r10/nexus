@@ -72,6 +72,9 @@ Especificación abierta para describir contratos de API HTTP de forma legible po
 ### URL
 *Uniform Resource Locator* — dirección que identifica la ubicación de un recurso.
 
+### TS
+Abreviatura común de TypeScript, lenguaje de programación basado en JavaScript con tipado estático.
+
 ### UUID
 *Universally Unique Identifier* — identificador universalmente único, utilizado para identificar recursos con baja probabilidad de colisión.
 
@@ -123,6 +126,9 @@ Modelo de análisis de amenazas: *Spoofing, Tampering, Repudiation, Information 
 
 ### ISO 8601
 Norma internacional para representar fechas y horas con formatos inequívocos. También aparece escrita como ISO-8601.
+
+### OAuth
+*Open Authorization* — marco de autorización delegado; OAuth 2.0 permite que una aplicación obtenga acceso limitado a recursos sin recibir la contraseña del usuario.
 
 ### OS
 *Operating System* — sistema operativo que administra los recursos de un equipo.
