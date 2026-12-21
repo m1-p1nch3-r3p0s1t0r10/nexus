@@ -53,3 +53,19 @@ npm run build
 ```
 
 Consulta `content/docs/governance/AUTHENTICATION.md` para el procedimiento completo, despliegue en Vercel, callbacks y límites de seguridad.
+
+## GitHub Actions: secretos OAuth
+
+El workflow `.github/workflows/portal-auth-secrets.yml` valida la configuración OAuth y ejecuta el type check y el build de producción usando variables de entorno inyectadas desde **GitHub Actions Secrets**. Se ejecuta al actualizar `main` cuando cambian archivos del portal o el propio workflow, y también puede iniciarse manualmente desde Actions.
+
+Configura estos secretos en **Settings → Secrets and variables → Actions → Repository secrets**:
+
+- `GITHUB_CLIENT_ID`
+- `GITHUB_CLIENT_SECRET`
+- `AUTH_SECRET`
+- `AUTH_URL`
+- `GITHUB_ALLOWED_USERS`
+
+`AUTH_TRUST_HOST` se establece como `true` en el workflow. Los valores secretos no se imprimen, no se guardan en archivos y no se suben como artefactos. Si falta una variable obligatoria, el job falla indicando únicamente el nombre de la variable.
+
+**Importante:** este workflow valida y construye el portal dentro de GitHub Actions; no sincroniza automáticamente secretos hacia Vercel. La aplicación desplegada en Vercel necesita tener las mismas variables configuradas en los entornos correspondientes de Vercel.
