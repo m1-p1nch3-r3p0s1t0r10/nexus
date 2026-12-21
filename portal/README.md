@@ -69,3 +69,33 @@ Configura estos secretos en **Settings → Secrets and variables → Actions →
 `AUTH_TRUST_HOST` se establece como `true` en el workflow. Los valores secretos no se imprimen, no se guardan en archivos y no se suben como artefactos. Si falta una variable obligatoria, el job falla indicando únicamente el nombre de la variable.
 
 **Importante:** este workflow valida y construye el portal dentro de GitHub Actions; no sincroniza automáticamente secretos hacia Vercel. La aplicación desplegada en Vercel necesita tener las mismas variables configuradas en los entornos correspondientes de Vercel.
+
+## Sincronización automática de secretos con Vercel
+
+El workflow `.github/workflows/vercel-env-sync.yml` sincroniza los secretos OAuth de GitHub Actions con las variables de entorno del proyecto Vercel NEXUS. Usa la API oficial de Vercel con operación upsert, de modo que crea o actualiza las variables sin imprimir sus valores.
+
+### Configuración inicial
+
+Agrega un secreto adicional en **GitHub → Settings → Secrets and variables → Actions → Repository secrets**:
+
+- `VERCEL_TOKEN`: token de acceso de Vercel con permisos sobre el proyecto NEXUS.
+
+El workflow ya tiene configurados el Project ID y Team ID del proyecto vinculado. No guardes el token en el repositorio ni en archivos `.env`.
+
+### Variables sincronizadas
+
+Se sincronizan a **Production** como variables cifradas:
+
+- `GITHUB_CLIENT_ID`
+- `GITHUB_CLIENT_SECRET`
+- `AUTH_SECRET`
+- `AUTH_URL`
+- `GITHUB_ALLOWED_USERS`
+
+El workflow se puede ejecutar manualmente desde **Actions → Sync GitHub Secrets to Vercel → Run workflow**. También se ejecuta cuando el propio workflow cambia en `main`.
+
+### Alcance y despliegues
+
+La sincronización actualiza las variables de **Production**. No modifica Preview ni Development: el callback de GitHub OAuth debe coincidir con la URL registrada en la OAuth App, y copiar sin más la URL de producción a previews puede romper el flujo de autenticación. Después de sincronizar, Vercel requiere un nuevo deployment para que los cambios de variables surtan efecto.
+
+El token de Vercel solo se usa en el job de sincronización. Los valores de las variables no se escriben en archivos, artefactos ni logs.
