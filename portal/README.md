@@ -22,6 +22,7 @@ Completa `.env`:
 - `AUTH_SECRET`: secreto generado con `openssl rand -base64 32`.
 - `AUTH_URL`: URL base del portal.
 - `AUTH_TRUST_HOST=true`: confianza en el host reenviado por proxy/plataforma.
+- `AUTH_TRUST_HOST=true` (configuración no secreta para el proxy de Auth.js; se establece automáticamente en Vercel).
 - `GITHUB_ALLOWED_USERS`: logins GitHub autorizados separados por coma. Si está vacío, el acceso se deniega.
 
 En GitHub configura el callback como `<AUTH_URL>/api/auth/callback/github`. Para local: `http://localhost:3000/api/auth/callback/github`.
