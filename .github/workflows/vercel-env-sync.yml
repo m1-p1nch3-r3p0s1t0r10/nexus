@@ -70,6 +70,7 @@ jobs:
               if (!value) throw new Error(`Missing input: ${key}`);
               return { key, value, type, target: ["production"], comment: "Managed by GitHub Actions; source: repository secret." };
             });
+            body.push({ key: "AUTH_TRUST_HOST", value: "true", type: "plain", target: ["production"], comment: "Managed by GitHub Actions; non-secret Auth.js proxy setting." });
 
             const response = await fetch(
               `https://api.vercel.com/v10/projects/${process.env.VERCEL_PROJECT_ID}/env?upsert=true&teamId=${process.env.VERCEL_TEAM_ID}`,
