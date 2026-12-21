@@ -22,7 +22,6 @@ Completa `.env`:
 - `AUTH_SECRET`: secreto generado con `openssl rand -base64 32`.
 - `AUTH_URL`: URL base del portal.
 - `AUTH_TRUST_HOST=true`: confianza en el host reenviado por proxy/plataforma.
-- `AUTH_TRUST_HOST=true` (configuración no secreta para el proxy de Auth.js; se establece automáticamente en Vercel).
 - `GITHUB_ALLOWED_USERS`: logins GitHub autorizados separados por coma. Si está vacío, el acceso se deniega.
 
 En GitHub configura el callback como `<AUTH_URL>/api/auth/callback/github`. Para local: `http://localhost:3000/api/auth/callback/github`.
@@ -53,9 +52,11 @@ npm run check
 npm run build
 ```
 
-Consulta `content/docs/governance/AUTHENTICATION.md` para el procedimiento completo, despliegue en Vercel, callbacks y límites de seguridad.
+Consulta:
+- `content/docs/governance/AUTHENTICATION.md` para configuración OAuth, callbacks, controles y límites de seguridad.
+- `content/docs/governance/DEPLOYMENT-AUTOMATION.md` para el proceso completo de GitHub Actions, gestión de secretos, sincronización GitHub → Vercel, publicación y diagnóstico.
 
-## GitHub Actions: secretos OAuth
+## GitHub Actions: validación de secretos OAuth
 
 El workflow `.github/workflows/portal-auth-secrets.yml` valida la configuración OAuth y ejecuta el type check y el build de producción usando variables de entorno inyectadas desde **GitHub Actions Secrets**. Se ejecuta al actualizar `main` cuando cambian archivos del portal o el propio workflow, y también puede iniciarse manualmente desde Actions.
 
@@ -67,36 +68,14 @@ Configura estos secretos en **Settings → Secrets and variables → Actions →
 - `AUTH_URL`
 - `GITHUB_ALLOWED_USERS`
 
-`AUTH_TRUST_HOST` se establece como `true` en el workflow. Los valores secretos no se imprimen, no se guardan en archivos y no se suben como artefactos. Si falta una variable obligatoria, el job falla indicando únicamente el nombre de la variable.
+`AUTH_TRUST_HOST=true` se establece en el workflow. Los valores secretos no se imprimen, no se guardan en archivos y no se suben como artefactos. Si falta una variable obligatoria, el job falla indicando únicamente el nombre de la variable.
 
-**Importante:** este workflow valida y construye el portal dentro de GitHub Actions; no sincroniza automáticamente secretos hacia Vercel. La aplicación desplegada en Vercel necesita tener las mismas variables configuradas en los entornos correspondientes de Vercel.
+Este workflow valida y construye el portal dentro de GitHub Actions; no sincroniza secretos hacia Vercel.
 
-## Sincronización automática de secretos con Vercel
+## Sincronización de variables con Vercel
 
-El workflow `.github/workflows/vercel-env-sync.yml` sincroniza los secretos OAuth de GitHub Actions con las variables de entorno del proyecto Vercel NEXUS. Usa la API oficial de Vercel con operación upsert, de modo que crea o actualiza las variables sin imprimir sus valores.
+El workflow `.github/workflows/vercel-env-sync.yml` sincroniza las variables OAuth de GitHub Actions con el entorno **Production** del proyecto Vercel NEXUS mediante la API oficial y operación upsert.
 
-### Configuración inicial
+Agrega también `VERCEL_TOKEN` a Repository Secrets. El workflow limita la sincronización a Production; no modifica Preview ni Development. Después de sincronizar, se requiere un nuevo deployment para que Vercel aplique las variables. La sincronización no dispara por sí sola un nuevo deployment.
 
-Agrega un secreto adicional en **GitHub → Settings → Secrets and variables → Actions → Repository secrets**:
-
-- `VERCEL_TOKEN`: token de acceso de Vercel con permisos sobre el proyecto NEXUS.
-
-El workflow ya tiene configurados el Project ID y Team ID del proyecto vinculado. No guardes el token en el repositorio ni en archivos `.env`.
-
-### Variables sincronizadas
-
-Se sincronizan a **Production** como variables cifradas:
-
-- `GITHUB_CLIENT_ID`
-- `GITHUB_CLIENT_SECRET`
-- `AUTH_SECRET`
-- `AUTH_URL`
-- `GITHUB_ALLOWED_USERS`
-
-El workflow se puede ejecutar manualmente desde **Actions → Sync GitHub Secrets to Vercel → Run workflow**. También se ejecuta cuando el propio workflow cambia en `main`.
-
-### Alcance y despliegues
-
-La sincronización actualiza las variables de **Production**. No modifica Preview ni Development: el callback de GitHub OAuth debe coincidir con la URL registrada en la OAuth App, y copiar sin más la URL de producción a previews puede romper el flujo de autenticación. Después de sincronizar, Vercel requiere un nuevo deployment para que los cambios de variables surtan efecto.
-
-El token de Vercel solo se usa en el job de sincronización. Los valores de las variables no se escriben en archivos, artefactos ni logs.
+Consulta la guía de automatización enlazada arriba para los pasos completos, callbacks por entorno, controles de seguridad y solución de problemas.
