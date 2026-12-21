@@ -75,6 +75,9 @@ Especificación abierta para describir contratos de API HTTP de forma legible po
 ### TS
 Abreviatura común de TypeScript, lenguaje de programación basado en JavaScript con tipado estático.
 
+### UTF-8
+*Unicode Transformation Format — 8-bit* — codificación de caracteres Unicode de longitud variable, ampliamente utilizada para texto y documentos web.
+
 ### UUID
 *Universally Unique Identifier* — identificador universalmente único, utilizado para identificar recursos con baja probabilidad de colisión.
 
