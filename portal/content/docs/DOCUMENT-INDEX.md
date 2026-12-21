@@ -1,5 +1,10 @@
 # Índice documental
 
+## Definición integral del producto
+- `PROJECT-DEFINITION.md`: definición maestra, visión, objetivos, actores, alcance completo, principios, roadmap de producto y criterios de éxito.
+- `PRODUCT-CAPABILITY-CATALOG.md`: catálogo funcional completo y priorización P0/P1/P2.
+- `requirements/NONFUNCTIONAL-REQUIREMENTS.md`: requisitos de seguridad, fiabilidad, rendimiento, privacidad, operación y calidad.
+
 ## Arquitectura objetivo
 - `PROJECT-CHARTER.md`: visión, objetivos, alcance y actores.
 - `PRODUCT-REQUIREMENTS.md`: requisitos funcionales/no funcionales.
@@ -7,6 +12,8 @@
 - `architecture/TECHNICAL-STACK.md`: tecnologías.
 - `architecture/ADRS.md`: decisiones técnicas.
 - `architecture/ARCHITECTURE-INVARIANTS.md`: reglas arquitectónicas verificables y pruebas exigidas.
+- `architecture/REFERENCE-ARCHITECTURE.md`: planos, componentes, flujos, persistencia, eventos y topologías objetivo.
+- `architecture/DOMAIN-MODEL.md`: agregados, estados, versionado, constraints y ciclo de vida de datos.
 - `domain/DOMAIN-MODEL.md`: entidades, relaciones e invariantes.
 - `domain/LIFECYCLE.md`: ciclo de vida.
 - `agents/AGENT-SYSTEM.md`: modelo de agentes.
