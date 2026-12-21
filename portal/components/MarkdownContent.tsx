@@ -17,7 +17,7 @@ const GLOSSARY_TERMS = [
   "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OIDC", "OPA",
   "OAuth", "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
   "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
-  "TS", "UUID", "VPS", "YAML"
+  "TS", "UUID", "UTF-8", "VPS", "YAML"
 ];
 
 const NON_TEXT_NODES = new Set([
