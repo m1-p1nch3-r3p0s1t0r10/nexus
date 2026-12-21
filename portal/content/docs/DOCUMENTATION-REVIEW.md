@@ -76,3 +76,27 @@ Ante conflicto, ejemplo o referencia no sobrescribe un requisito o ADR aceptada.
 ## 7. Límites de la revisión
 
 Se revisó el contenido documental y estructura extraída. No se ejecutó CI, PostgreSQL, Docker, build Next.js ni prueba de penetración. Los resultados de tests citados por el estado de implementación deben confirmarse en el workflow asociado al commit promovido.
+
+
+## 8. Revisión ampliada de definición integral (20 de diciembre de 2026)
+
+Se amplió la definición de NEXUS AI para cubrir no sólo el MVP, sino también la visión futura del producto. Los documentos nuevos y actualizados describen alcance, capacidades, arquitectura objetivo, modelo de dominio, requisitos de calidad y evolución posterior al primer ciclo de doce sprints.
+
+### Entregables de esta revisión
+- `PROJECT-DEFINITION.md`: documento maestro con problema, visión, misión, objetivos, no-objetivos, usuarios, escenarios, alcance funcional, stack confirmado, opciones futuras, principios, roadmap de producto, métricas, restricciones y riesgos.
+- `PRODUCT-CAPABILITY-CATALOG.md`: catálogo de funcionalidades de Project OS, Agent OS, Planning, Execution, Intelligence, Tooling/MCP, Memory, approvals, artefactos, observabilidad e interfaces, priorizado P0/P1/P2.
+- `architecture/REFERENCE-ARCHITECTURE.md`: planos, límites de módulos, flujos de comandos, ejecución durable, persistencia, eventos, seguridad y topologías local/VPS/híbrida.
+- `architecture/DOMAIN-MODEL.md`: agregados, relaciones, estados propuestos, snapshots inmutables, constraints y ciclo de borrado/retención.
+- `requirements/NONFUNCTIONAL-REQUIREMENTS.md`: requisitos de seguridad, fiabilidad, rendimiento, escalabilidad, privacidad, observabilidad, compatibilidad y accesibilidad.
+- `DOCUMENT-INDEX.md` y `implementation/SPRINT-ROADMAP.md`: índice y relación entre doce sprints iniciales y evolución de largo plazo.
+
+### Hallazgos que quedan como decisiones futuras
+1. Seleccionar motor durable de workflows mediante ADR.
+2. Elegir object storage, identity provider, policy engine, sandbox y sistema de colas con análisis comparativo.
+3. Definir estrategia formal de tenancy y residencia de datos antes de SaaS multi-tenant.
+4. Aprobar SLO cuantitativos sólo después de obtener benchmarks y línea base.
+5. Especificar modelo de evaluación de agentes, datasets y gates de publicación.
+6. Definir contratos de exportación/importación, borrado coordinado y retención.
+
+### Límite de esta revisión
+Es una ampliación documental y de diseño. No implementa por sí misma los módulos futuros, no cambia el estado de seguridad del runtime, no despliega backend/workers ni declara producción lista. El documento `implementation/IMPLEMENTATION-STATUS.md` sigue siendo la referencia para el estado del código observado.

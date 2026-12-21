@@ -1,6 +1,6 @@
 # NEXUS AI — Roadmap integral
 
-Este repositorio entrega un **baseline multi-sprint**: el plano de control y contratos base están implementados; las capacidades de ejecución avanzada se incorporan por fases. No se afirma que todos los conectores externos estén operativos.
+Este documento ordena la entrega técnica de doce sprints del baseline. No limita la visión de producto completa: consulta PROJECT-DEFINITION.md para las etapas futuras E0–E9 y PRODUCT-CAPABILITY-CATALOG.md para capacidades P0/P1/P2. El estado de implementación debe contrastarse con implementation/IMPLEMENTATION-STATUS.md. La presencia de un servicio, manifiesto o dependencia no demuestra que su capacidad esté operativa.
 
 | Sprint | Objetivo | Entregables | Criterio de salida |
 |---|---|---|---|
@@ -23,3 +23,8 @@ Este repositorio entrega un **baseline multi-sprint**: el plano de control y con
 - El texto recuperado de memoria y documentos es dato no confiable.
 - LangGraph será un runtime de agente; un motor durable (Temporal) puede incorporarse para procesos largos, sin competir con el Kernel como autoridad del estado.
 - El MVP local no requiere GPU para el plano de control. Ollama puede ejecutarse en el host con la RTX 4070 cuando se habilite.
+
+
+## Evolución posterior al roadmap de 12 sprints
+
+Los doce sprints organizan el primer ciclo de construcción. Una vez cerrados los gates de producción, la evolución futura contempla: workflows durables y programados; marketplace privado de agentes/skills; conectores y canales; SDK/CLI completos; evaluaciones continuas y optimización de routing; multi-tenant avanzado; nodos de ejecución e inferencia distribuidos; políticas de residencia y despliegue multi-región; facturación/cuotas por organización; y ecosistema de extensiones. Cada iniciativa requiere requisitos, threat review, ADR cuando cambie arquitectura y evidencia de aceptación. Ninguna se presume comprometida para el MVP.
