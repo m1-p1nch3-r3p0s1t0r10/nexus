@@ -44,5 +44,8 @@ La carpeta `implementation/` preserva la documentación del paquete `nexus-ai-pl
 
 La documentación de `implementation/` describe el baseline recibido; no reemplaza la arquitectura objetivo. Consulta primero `implementation/IMPLEMENTATION-STATUS.md` para distinguir capacidades implementadas, parciales y pendientes.
 
+## Glosario
+- [Glosario de acrónimos y términos técnicos](GLOSSARY.md): definiciones de los acrónimos utilizados en la documentación. El portal enlaza automáticamente cada aparición en el texto explicativo.
+ 
 ## Gobierno documental
 - `DOCUMENTATION-REVIEW.md`: hallazgos de la revisión integral, prioridades, jerarquía normativa y estados de implementación.
