@@ -124,7 +124,7 @@ def main() -> int:
     for match in MARKDOWN_LINK.finditer(control_text):
         target = match.group(1) or match.group(2) or ""
         dest, _ = resolve_link(CONTROL_REGISTER, target)
-        if dest and dest.is_file() and dest.resolve() in docs:
+        if dest and dest.is_file():
             controlled.add(dest.resolve())
     all_markdown = {path.resolve() for path in files}
     for missing in sorted(all_markdown - controlled):
