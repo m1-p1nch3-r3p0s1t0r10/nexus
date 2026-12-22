@@ -1,5 +1,7 @@
 # Arquitectura de memoria — especificación objetivo
 
+**Estado:** referencia heredada; la arquitectura canónica de memoria está en [Memory Architecture](../memory/MEMORY-ARCHITECTURE.md). Este archivo se conserva por trazabilidad y no describe implementación vectorial disponible.
+
 **Estado:** diseño de evolución. El baseline actual implementa almacenamiento relacional y búsqueda textual; no implementa embeddings, retrieval vectorial ni sincronización de índices. Consultar [Implementation Status](IMPLEMENTATION-STATUS.md).
 
 ## Modelo objetivo de almacenamiento
