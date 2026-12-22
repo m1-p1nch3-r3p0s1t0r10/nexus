@@ -96,5 +96,5 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 3. Corregir enlaces, anchors, términos y referencias históricas.
 4. Registrar el resultado como `Revisión cerrada`, junto con PR/commit y evidencia.
 5. Ejecutar `python scripts/audit_docs.py` y el build del portal.
-6. Actualizar este registro y [Documentation Review](DOCUMENTATION-REVIEW.md).
+6. Actualizar este registro y [Documentation Review](../DOCUMENTATION-REVIEW.md).
 7. No fusionar la auditoría mientras existan filas pendientes, errores automáticos o contradicciones abiertas.
