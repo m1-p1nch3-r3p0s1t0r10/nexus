@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | Local | Desarrollo individual | Datos sintéticos | Desarrollador | Puede usar Compose y credenciales locales |
 | CI | Tests reproducibles | Fixtures efímeros | Workflow de confianza | Sin secretos de producción en PRs no confiables |
-| Preview | Revisión aislada de portal/cambios | Datos no productivos | Equipo autorizado | No asumir que comparte configuración Production |
+| Preview | Revisión aislada de portal/cambios | Datos no productivos | Equipo autorizado | OAuth/secrets pueden estar limitados a un `gitBranch` concreto; confirmar callback y scope antes de probar login |
 | Production | Portal/documentación y, en el futuro, servicios aprobados | Datos reales según clasificación | Acceso restringido | Cambios mediante PR, gates y despliegue auditado |
 
 El portal Next.js alojado en Vercel es el portal documental. No equivale al backend agentic, workers, PostgreSQL, Redis ni Qdrant desplegados en producción.
