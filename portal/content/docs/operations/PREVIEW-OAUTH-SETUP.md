@@ -50,7 +50,9 @@ Después de guardar los cuatro secrets:
 4. Crear un nuevo deployment Preview de esa rama para incorporar las variables.
 5. Probar login y callback.
 
-El workflow escribe variables únicamente para el target Preview y la rama indicada. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
+El workflow escribe variables únicamente para el target Preview y la rama `docs/enterprise-completion-review`. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
+
+**Alcance de rama:** estos secrets y esta OAuth App no habilitan automáticamente otros branches Preview. Cada branch alias adicional requiere registrar su callback exacto en una OAuth App compatible y ampliar de forma revisada el scope de `gitBranch` del workflow. No reutilizar el callback de `docs/enterprise-completion-review` para `docs/documentation-integrity-audit` ni para URLs de deployment efímero.
 
 ## Seguridad y limitaciones
 
