@@ -43,6 +43,8 @@ Cambios realizados en esta auditoría:
 - Creación de `scripts/audit_docs.py` y job de CI para enlaces relativos, anchors, cobertura del índice y correspondencia del glosario.
 - Registro central de responsables funcionales, clasificación y estado de revisión de los 69 documentos.
 - Corrección de IDs de encabezados H1–H6 y etiquetas de todas las categorías de navegación del portal.
+- Reconciliación de la configuración documentada con `.env.example`, `Settings`, `docker-compose.yml` y los servicios realmente definidos; Redis/Qdrant quedan descritos como dependencias presentes pero sin colas/embeddings funcionales.
+- Encabezados de estado/alcance añadidos a catálogos, contratos, modelos, políticas, guías operativas y plantillas para distinguir especificaciones de implementación.
 
 ## 5. Coherencia arquitectónica
 
