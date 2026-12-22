@@ -8,6 +8,7 @@ type MarkdownNode = {
   value?: string;
   url?: string;
   children?: MarkdownNode[];
+  data?: { hProperties?: Record<string, unknown> };
 };
 
 const GLOSSARY_TERMS = [
@@ -56,15 +57,31 @@ function splitTextNode(value: string, pattern: RegExp): MarkdownNode[] | null {
 }
 
 function remarkGlossary() {
-  const alternatives = [...GLOSSARY_TERMS]
-    .sort((a, b) => b.length - a.length);
+  const alternatives = [...GLOSSARY_TERMS].sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
-    `(^|[^\\p{L}\\p{N}_])(${alternatives.join("|")})(?=$|[^\\p{L}\\p{N}_])`,
+    "(^|[^\\\\p{L}\\\\p{N}_])(" + alternatives.join("|") + ")(?=$|[^\\\\p{L}\\\\p{N}_])",
     "giu"
   );
 
   return (tree: MarkdownNode) => {
+    const headingCounts = new Map<string, number>();
+    const collectText = (node: MarkdownNode): string => {
+      if (node.type === "text") return node.value ?? "";
+      return (node.children ?? []).map(collectText).join("");
+    };
     const visit = (node: MarkdownNode) => {
+      if (node.type === "heading") {
+        const base = glossarySlug(collectText(node));
+        const count = headingCounts.get(base) ?? 0;
+        headingCounts.set(base, count + 1);
+        node.data = {
+          ...node.data,
+          hProperties: {
+            ...node.data?.hProperties,
+            id: count === 0 ? base : base + "-" + count
+          }
+        };
+      }
       if (!node.children || NON_TEXT_NODES.has(node.type)) return;
       const next: MarkdownNode[] = [];
       for (const child of node.children) {
@@ -80,7 +97,6 @@ function remarkGlossary() {
     visit(tree);
   };
 }
-
 function textFromReactNode(node: React.ReactNode): string {
   return React.Children.toArray(node).map(child => {
     if (typeof child === "string" || typeof child === "number") return String(child);
@@ -92,7 +108,7 @@ function textFromReactNode(node: React.ReactNode): string {
 export default function MarkdownContent({ content }: { content: string }) {
   return (
     <article className="markdown-body">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]} components={{ h3: ({ children, ...props }) => <h3 id={glossarySlug(textFromReactNode(children))} {...props}>{children}</h3> }}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]} >
         {content}
       </ReactMarkdown>
     </article>
