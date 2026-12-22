@@ -126,8 +126,9 @@ def main() -> int:
         dest, _ = resolve_link(CONTROL_REGISTER, target)
         if dest and dest.is_file() and dest.resolve() in docs:
             controlled.add(dest.resolve())
-    for missing in sorted(docs - controlled):
-        errors.append(f"DOCUMENT-CONTROL-REGISTER.md: documento sin registro: {missing.relative_to(ROOT)}")
+    all_markdown = {path.resolve() for path in files}
+    for missing in sorted(all_markdown - controlled):
+        errors.append(f"DOCUMENT-CONTROL-REGISTER.md: archivo Markdown sin registro: {missing.relative_to(ROOT)}")
 
     category_dirs = {
         p.parent.relative_to(DOCS).parts[0]
