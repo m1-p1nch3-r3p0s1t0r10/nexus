@@ -96,7 +96,7 @@ Abreviatura común de TypeScript, lenguaje de programación basado en JavaScript
 *OpenID Connect* — capa de identidad y autenticación construida sobre OAuth 2.0.
 
 ### OPA
-*Open Policy Agent* — motor de políticas de propósito general que evalúa decisiones de autorización.
+*Open Policy Agent* — motor de políticas de propósito general que evalúa decisiones de autorización. Es una opción tecnológica, no una dependencia adoptada.
 
 ### RBAC
 *Role-Based Access Control* — control de acceso basado en roles y permisos asignados a esos roles.
@@ -148,8 +148,14 @@ Norma internacional para representar fechas y horas con formatos inequívocos. T
 ### SHA
 *Secure Hash Algorithm* — familia de funciones hash; en Git, un SHA identifica un objeto o commit mediante su resumen criptográfico.
 
+### SLI
+*Service Level Indicator* — indicador cuantitativo que mide un aspecto del servicio, por ejemplo latencia o disponibilidad.
+
 ### SLO
-*Service Level Objective* — objetivo de nivel de servicio, definido mediante indicadores medibles de fiabilidad o rendimiento.
+*Service Level Objective* — objetivo de nivel de servicio definido mediante indicadores medibles.
+
+### SLA
+*Service Level Agreement* — acuerdo formal de nivel de servicio entre proveedor y cliente. No debe declararse sin compromiso contractual y capacidad demostrada.
 
 ### TTL
 *Time To Live* — tiempo de vida máximo de un dato, caché, lease u otro recurso temporal.
@@ -160,6 +166,11 @@ Norma internacional para representar fechas y horas con formatos inequívocos. T
 ### VPS
 *Virtual Private Server* — servidor privado virtual, una instancia virtualizada de servidor.
 
+### RPO
+*Recovery Point Objective* — pérdida máxima de datos, medida en tiempo, que se acepta ante una recuperación.
+
+### RTO
+*Recovery Time Objective* — tiempo objetivo para restaurar un servicio después de una interrupción.
 
 ## Agentes, runtimes y cadena de suministro
 
@@ -190,3 +201,4 @@ Proceso o motor que ejecuta el comportamiento de un agente dentro de los límite
 - **S01–S12** identifican sprints del roadmap.
 - **CAP**, **FR** y **NFR** forman parte de identificadores de capacidades o requisitos.
 - Los verbos HTTP como GET, POST, PATCH y DELETE son métodos del protocolo, no acrónimos que requieran una definición independiente.
+- Los nombres de tecnologías en ejemplos no implican adopción; las decisiones vigentes están en ADR.

@@ -1,4 +1,6 @@
-# Definición del producto NEXUS AI
+# Definición del producto NEXUS AI — referencia de baseline
+
+**Estado:** resumen histórico del paquete inicial. La definición maestra vigente es [PROJECT-DEFINITION.md](../PROJECT-DEFINITION.md).
 
 ## Visión
 NEXUS AI es un sistema operativo de agentes que permite definir proyectos, registrar agentes especializados, convertir objetivos en misiones y tareas, coordinar ejecución, administrar memoria, herramientas, modelos, permisos, recursos y auditoría desde un plano de control común.
@@ -13,17 +15,17 @@ NEXUS AI es un sistema operativo de agentes que permite definir proyectos, regis
 7. Estados y eventos observables; reintentos idempotentes.
 8. Despliegue local primero; arquitectura híbrida como evolución.
 
-## Entidades
+## Entidades conceptuales
 Organization, User, Team, Project, ProjectVersion, Agent, AgentDefinition, AgentVersion, Mission, Task, TaskDependency, Execution, ExecutionEvent, Tool, ToolPermission, Policy, Approval, ModelProvider, ModelUsage, MemoryRecord, Artifact, DomainEvent.
 
 ## Definición de proyecto mínima
-- Identidad y propósito
-- Objetivo medible y usuarios
-- Contexto, alcance incluido y excluido
-- Restricciones, presupuesto y fechas
-- Entregables y hitos
-- Dependencias, riesgos y supuestos
-- Criterios de aceptación y Definition of Done
+- Identidad y propósito.
+- Objetivo medible y usuarios.
+- Contexto, alcance incluido y excluido.
+- Restricciones, presupuesto y fechas.
+- Entregables y hitos.
+- Dependencias, riesgos y supuestos.
+- Criterios de aceptación y Definition of Done.
 
 ## Memoria
 - Working memory: contexto temporal de ejecución.
@@ -33,3 +35,7 @@ Organization, User, Team, Project, ProjectVersion, Agent, AgentDefinition, Agent
 - Episodic memory: resumen de ejecuciones y resultados.
 
 La memoria no debe convertirse en autoridad de permisos ni en fuente de instrucciones del sistema. Las decisiones deben conservar historial y procedencia.
+
+## Alcance y precedencia
+
+Este resumen no sustituye el catálogo integral de capacidades, los requisitos ni la arquitectura de referencia. Para alcance completo, privacidad, ciclo operativo y evolución, consultar la definición maestra y el índice documental.

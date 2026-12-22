@@ -7,18 +7,16 @@
 NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: intención → definición → planificación → autorización → ejecución → verificación → aprendizaje → auditoría.
 
 ## 2. Organización, identidad y acceso
-
 - Organizaciones, equipos, usuarios, invitaciones, service accounts y membresías.
 - Proyectos con roles y permisos propios.
 - OIDC/OAuth, sesiones revocables, API keys de servicio con expiración y rotación.
 - RBAC más atributos de tenant, proyecto, clasificación, entorno, riesgo y recurso.
 - Auditoría de cambios de identidad, permisos y configuración.
-- Aislamiento multi-tenant demostrado en API, workers, memoria, archivos, eventos y búsqueda.
+- Aislamiento multi-tenant en API, workers, memoria, archivos, eventos y búsqueda.
 
 ## 3. Project OS
-
 - Asistente de definición que pregunta y registra decisiones sin inventarlas.
-- Objetivos, indicadores de éxito, alcance incluido/excluido, restricciones, supuestos, dependencias y riesgos.
+- Objetivos, indicadores, alcance incluido/excluido, restricciones, supuestos, dependencias y riesgos.
 - Versiones inmutables, diff, aprobación/publicación y rollback lógico.
 - Requisitos, ADR, hitos, presupuesto, documentos, tareas y entregables vinculados.
 - Plantillas por tipo de proyecto y perfiles de gobernanza.
@@ -27,21 +25,16 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Archivo, retención y exportación portable.
 
 ## 4. Agent OS
-
 - Registro de agentes con manifiestos versionados e inmutables.
 - Roles, capacidades, skills, modelos, tools, permisos, límites y schemas.
 - Ciclo draft → validate → review → publish → activate → deprecate → retire.
-- Perfiles por entorno/proyecto sin duplicar identidad lógica.
-- Compatibilidad declarada de modelos, tools y runtimes.
-- Skills reutilizables con procedencia, versión, pruebas y responsable.
-- Evaluaciones offline/online, datasets, puntuación, regresión y comparación de versiones.
-- Historial de cambios, aprobación y rollback.
+- Perfiles por entorno/proyecto y compatibilidad de runtime.
+- Evaluaciones, datasets, rúbricas y gates de publicación.
+- Skills reutilizables que no conceden permisos.
 
-## 5. Mission, Task y Planning
-
-- Objetivos de misión, criterios de éxito, deadline, prioridad, riesgo y presupuesto.
-- Descomposición asistida en tareas jerárquicas y DAG.
-- Validación de ciclos, dependencias, recursos, bloqueos y condiciones de salida.
+## 5. Planning OS
+- Misiones, planes versionados y tareas con contrato input/output.
+- DAG validado, detección de ciclos, dependencias, bloqueos y condiciones de salida.
 - Tareas humanas, agentic y automáticas con contratos comunes.
 - Asignación por capacidad, especialización, disponibilidad, coste, latencia y policy.
 - Replanificación controlada ante fallo o cambio de contexto.
@@ -49,19 +42,17 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Checkpoints, compensaciones y cierre de misión con reporte.
 
 ## 6. Execution OS y runtimes
-
 - Scheduler y workers desacoplados de la API.
 - Separación Task, Execution y ExecutionAttempt.
 - Leases, heartbeat, fencing, cancelación, recuperación y reconciliación.
-- Runtime adapters para contenedores/procesos aislados y runtime GPU opcional.
+- Native Runtime de referencia y adaptadores de frameworks/runtimes externos opcionales.
 - Workspace efímero, artefactos exportables y límites efectivos.
 - Límites CPU, RAM, disco, red, tiempo, iteraciones, tokens, concurrencia y coste.
 - Egress y filesystem deny-by-default.
 - Reproducibilidad mediante snapshots de proyecto, agente, skills, tools, modelo y configuración.
-- Pausa/reanudación sólo para runtimes que soporten checkpoints seguros.
+- Pausa/reanudación solo para runtimes que soporten checkpoints seguros.
 
 ## 7. Orquestación y workflows
-
 - Workflows por evento, schedule/cron o solicitud humana.
 - Workflows versionados con triggers, condiciones, ramas, retries, timeouts y compensaciones.
 - Orquestación jerárquica o colaborativa con límites de delegación.
@@ -71,7 +62,6 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Límites de profundidad, iteraciones y fan-out para evitar loops.
 
 ## 8. Model Gateway
-
 - Adaptadores para proveedores hosted y modelos locales.
 - Catálogo de modelos: capacidades, contexto, modalidad, latencia y coste.
 - Routing por tarea, agente, privacidad, presupuesto y disponibilidad.
@@ -83,7 +73,6 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Evaluaciones de calidad y comparación de modelos.
 
 ## 9. Tooling, conectores y MCP
-
 - Tool Registry con schemas, versiones, propietario, riesgo, idempotencia y permisos.
 - Adaptadores MCP; MCP no reemplaza autorización.
 - Conectores opcionales: Git, almacenamiento, correo, calendario, web, bases de datos y mensajería.
@@ -94,7 +83,6 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Herramientas habilitadas por entorno; ninguna conexión concede acceso global.
 
 ## 10. Memory OS y conocimiento
-
 - Memoria working, project, agent, episodic y semantic con scopes separados.
 - Ingesta documental, extracción/OCR opcional, clasificación, hash, versionado y chunking.
 - Provenance, autor, fuente, confianza, sensibilidad, fecha y retención.
@@ -104,8 +92,14 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Corrección, expiración, exportación y borrado coordinado en PostgreSQL, Qdrant y artefactos.
 - Defensa contra prompt injection y contaminación de memoria.
 
-## 11. Artefactos y documentos
+## 11. Data Governance y privacidad
+- Inventario de datos, owner, finalidad, clasificación y procedencia.
+- Políticas por tipo de dato, tenant, región y proveedor.
+- Retención, legal hold, exportación, corrección y borrado de datos derivados.
+- Prevención de reintroducción de datos borrados durante restauraciones.
+- Minimización y redacción antes de inferencia externa.
 
+## 12. Artefactos y documentos
 - Archivos en object storage/volumen controlado; metadata en PostgreSQL.
 - Versiones, checksums, MIME detectado, tamaño, clasificación y propietario.
 - Análisis de malware en proceso aislado cuando aplique; nunca ejecutar archivos por defecto.
@@ -113,8 +107,7 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Trazabilidad a ejecución, tarea, agente y fuentes.
 - Retención, borrado, exportación y cuotas.
 
-## 12. Human-in-the-loop y approvals
-
+## 13. Human-in-the-loop y approvals
 - Bandeja con actor, acción, recurso, riesgo, contexto, diff y expiración.
 - Estados pending, approved, rejected, expired, revoked y consumed.
 - Approval vinculado a payload/hash exacto, scope y validez temporal.
@@ -123,40 +116,36 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Escalamiento, delegación, notificaciones y timeout explícito.
 - Acciones high/critical sujetas a policy y approval.
 
-## 13. Observabilidad, auditoría y operación
-
+## 14. Observabilidad, auditoría y operación
 - Timeline proyecto → misión → tarea → ejecución → modelo/tool.
 - Logs estructurados, métricas, trazas distribuidas y correlation/causation IDs.
 - Auditoría append-only de acciones, permisos, decisiones y efectos.
 - Cost dashboard por organización/proyecto/agente/modelo/tool.
 - Alertas de anomalías, loops, presupuesto, colas, workers, DB y proveedores.
 - Runbooks, backups, restore drills, retención y exportación de auditoría.
-- Estado operativo/readiness por componente.
+- Estado operativo/readiness por componente; SLI/SLO aprobados con datos.
 
-## 14. Interfaces y extensibilidad
-
+## 15. Interfaces y extensibilidad
 - Dashboard separado del portal documental.
 - UI de proyectos, agentes, misiones, tareas, ejecuciones, memoria, tools y approvals.
 - SDK Python/TypeScript y CLI.
-- API REST versionada y webhooks/event subscriptions firmados.
+- API REST versionada y webhooks firmados.
 - Canales conversacionales como interfaces, nunca como autoridad de estado.
 - Plugins/adapters con contratos y permisos explícitos.
 - Importación/exportación de definiciones versionadas.
 
-## 15. Priorización de producto
-
+## 16. Priorización
 | Prioridad | Capacidades | Resultado |
 |---|---|---|
 | P0 — Control Plane seguro | Proyectos/versiones, agentes/versiones, misión/tarea/DAG, Kernel, identidad base, contratos, auditoría mínima y cuotas | Administrar trabajo sin ejecutar agentes arbitrariamente |
 | P1 — Ejecución gobernada | Workers aislados, leases/fencing, outbox, Model Gateway, Tool Registry, approvals, memoria semántica, artefactos y observabilidad | Ejecutar tareas con límites, trazabilidad y recuperación |
 | P2 — Plataforma extensible | Workflows programados, conectores/canales, SDK/CLI, dashboard, evaluaciones avanzadas, marketplace privado, multi-región | Escalar adopción y operación |
 
-## 16. Reglas de aceptación por capacidad
+## 17. Reglas de aceptación por capacidad
 
-Cada feature debe especificar: actor/scope; entrada/salida y schema; estados/transiciones; errores/retries/timeouts; efectos secundarios e idempotencia; datos/provenance/retención; eventos/auditoría; métricas/alertas; pruebas positivas, negativas, concurrencia y recuperación; evidencia vinculada a commit.
+Cada feature debe especificar actor/scope; entrada/salida y schema; estados/transiciones; errores/retries/timeouts; efectos secundarios e idempotencia; datos/provenance/retención; eventos/auditoría; métricas/alertas; pruebas positivas, negativas, concurrencia y recuperación; evidencia vinculada a commit.
 
-## 17. Fuera de alcance explícito
-
+## 18. Fuera de alcance explícito
 - Autonomía ilimitada y autoaprobación.
 - Entrenar modelos fundacionales como responsabilidad del producto.
 - Código arbitrario en host o acceso al socket Docker.
@@ -164,8 +153,6 @@ Cada feature debe especificar: actor/scope; entrada/salida y schema; estados/tra
 - Exactly-once distribuido garantizado.
 - Tratar prompts, memoria recuperada o manifests como controles de seguridad.
 
-## 18. Métricas de valor
+## 19. Métricas de valor
 
-Tasa de tareas aceptadas con evidencia; tasa de éxito/recuperación; tiempo a primer resultado verificable; coste por misión completada; ratio de reintentos/efectos duplicados; approvals pendientes/expirados; cobertura de trazabilidad; regresión de agentes/modelos; tiempo de recuperación y restauraciones verificadas.
-
-Las metas numéricas se fijarán después de medir línea base.
+Tasa de tareas aceptadas con evidencia; tasa de éxito/recuperación; tiempo a primer resultado verificable; coste por misión completada; ratio de reintentos/efectos duplicados; approvals pendientes/expirados; cobertura de trazabilidad; regresión de agentes/modelos; tiempo de recuperación y restauraciones verificadas. Las metas se fijan después de medir línea base.

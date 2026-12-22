@@ -1,45 +1,45 @@
-# Roadmap — 12 sprints
+# Roadmap de entrega — NEXUS AI
 
-Este roadmap representa la **arquitectura objetivo**. Para el estado observado en el baseline de código recibido, consulta [Estado de implementación](../implementation/IMPLEMENTATION-STATUS.md). La presencia de un servicio, manifiesto, dependencia o documento no demuestra por sí sola que la capacidad esté operativa.
+**Tipo:** secuencia de implementación objetivo. **Fuente de estado:** [Implementation Status](../implementation/IMPLEMENTATION-STATUS.md).  
+Los sprints son unidades de entrega y pueden dividirse en PRs pequeños. Ninguna tecnología opcional constituye una dependencia obligatoria salvo ADR aceptada.
 
-## S01 Foundation & Kernel
-Monorepo, FastAPI, configuración, Compose, DB, health, contratos y reglas iniciales. Aceptación: entorno reproducible y reglas probadas. El baseline recibido incluye API de control, modelos, ciclo de vida básico y pruebas; consulta el informe de implementación para sus límites.
+## Principios de planificación
 
-## S02 Project Definition
-Project Manager, schema, plantillas, versiones y validación. Aceptación: crear, validar, publicar snapshot y consultar historial.
+- Priorizar un monolito modular y límites claros antes de distribuir servicios.
+- Entregar primero contratos, persistencia, autoridad del Kernel y pruebas.
+- Construir un Native Runtime de referencia neutral a frameworks; integrar runtimes externos solo mediante adaptadores conformes y cuando exista caso de uso.
+- Tratar seguridad, privacidad, observabilidad, documentación y pruebas como trabajo transversal.
+- No promover una capacidad por estar en Compose, manifiesto o documentación: requiere evidencia.
 
-## S03 Agent Registry
-Manifiestos, schemas, prompts, skills, versiones y catálogo. Aceptación: validar/publicar/activar/retirar y fijar versión en ejecución. El baseline contiene manifiestos declarativos y catálogo; no ejecuta agentes.
+## Secuencia de doce sprints
 
-## S04 Mission & Task Manager
-Misiones, tareas, DAG, detector de ciclos, asignación y aceptación. Aceptación: ciclo rechazado y dependencias respetadas. El baseline contiene tareas y dependencias básicas; el DAG completo y la detección de ciclos permanecen como trabajo por completar.
-
-## S05 Memory System
-Store canónico, Qdrant, clasificación, provenance y retención. Aceptación: DB sobrevive fallo de Qdrant; búsqueda respeta scope. El baseline aporta memoria relacional y búsqueda textual; embeddings e indexación semántica real quedan pendientes.
-
-## S06 Runtime & Workers
-Protocolo, runtime adapter, heartbeat, timeout, límites y sandbox. Aceptación: ejecutar tarea y detener timeout sin acceso host.
-
-## S07 Multi-agent Orchestration
-Scheduler, colas, outbox, retries, cancelación y recuperación. Aceptación: misión multiagente y reanudación sin duplicados.
-
-## S08 Model Gateway
-Model Manager, routing, fallback, usage metering y adaptador local. Aceptación: cambiar proveedor sin cambiar dominio y medir uso.
-
-## S09 Tools & Governance
-Tool Manager, MCP, Policy Engine, risk levels, approvals y audit. Aceptación: denegación por defecto y aprobación high-risk. Las políticas YAML del baseline son declarativas y todavía no hacen enforcement dentro de un runtime aislado.
-
-## S10 Observability
-Logs, OpenTelemetry, métricas, trazas y paneles. Aceptación: traza completa de ejecución.
-
-## S11 Dashboard & SDK
-UI, proyectos, agentes, misiones, tareas, ejecuciones, approvals y SDKs. Aceptación: flujo MVP desde UI/API. El portal documental no equivale al dashboard operativo.
-
-## S12 Hardening & Release
-Pruebas carga, threat review, backup/restore, docs y release automation. Aceptación: checklist producción, sin vulnerabilidades críticas y restore probado.
+| Sprint | Resultado | Entregables principales | Gate de salida |
+|---|---|---|---|
+| S01 Foundation | Base reproducible del Control Plane | API, configuración, DB, migraciones, health, CI, Kernel y contratos base | Arranque limpio y pruebas de dominio/API |
+| S02 Project OS | Definición versionada de proyectos | snapshots, requisitos, riesgos, decisiones, ownership y validación | Versiones inmutables y trazabilidad |
+| S03 Agent Registry | Catálogo gobernado | manifiestos, schemas, capabilities, skills, perfiles y lifecycle | Validación, versionado y publicación controlada |
+| S04 Planning OS | Planes ejecutables verificables | misiones, tareas, DAG, dependencias, asignación y aceptación | Ciclos rechazados y plan versionado |
+| S05 Memory & Data Governance | Memoria segura y datos gobernados | store canónico, provenance, clasificación, retención, búsqueda textual y adapter vectorial | ACL, borrado y fallo de índice probados |
+| S06 Native Runtime & Workers | Primera ejecución aislada | schemas runtime versionados, Native Runtime, worker, lease, heartbeat, cancelación y sandbox | Conformidad, aislamiento y límites demostrados |
+| S07 Durable Orchestration | Ejecución recuperable | scheduler, outbox, cola/dispatcher, fencing, retries, reconciliación y workflows | Caídas/reintentos no duplican efectos |
+| S08 Model Gateway | Inferencia gobernada | interfaz de proveedor, adaptadores local/hosted, routing, privacidad, cuotas y metering | Proveedor sustituible y coste medido |
+| S09 Tools & Governance | Acciones autorizadas | Tool Registry, adaptadores MCP opcionales, Policy Engine, approvals y auditoría | Deny-by-default y pruebas negativas |
+| S10 Observability & Evaluation | Calidad y operación medibles | logs, métricas, trazas, datasets, evaluaciones y alertas | Evidencia de regresión y diagnóstico end-to-end |
+| S11 Experience & Developer Platform | Interfaces de operación | dashboard, SDK, CLI, webhooks y documentación API | Flujos completos con autorización |
+| S12 Production Readiness | Release controlado | threat review, hardening, backups/restore, carga, runbooks, gates y rollback | Gates aplicables aprobados y restore probado |
 
 ## Dependencias
-S02 depende S01; S03 depende contratos S01; S04 depende S02/S03; S05 tras modelo de dominio; S06 depende S03/S04; S07 depende S04/S06; S08 puede avanzar paralelo a S06; S09 integra S06/S07; S10 transversal; S11 APIs estables; S12 integra todo.
 
-## Trazabilidad del mapa de capacidades
-La referencia `../reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md` agrupa capacidades transversales por sprint: S01 infraestructura/configuración; S03 prompts, skills y perfiles; S05 memoria/archivos; S06–S07 sandbox y workflows; S08 modelos/medición; S09 tools, MCP y conectores; S10 observabilidad; S11 canales/UI/SDK; S12 hardening. No altera el orden ni las dependencias de los doce sprints.
+S01 precede a los demás. S02 y S03 pueden avanzar en paralelo tras los contratos base. S04 requiere proyectos y agentes declarativos. S05 define los límites de datos antes de retrieval. S06 requiere contratos de agente y tareas. S07 depende de ejecución básica. S08 puede desarrollarse en paralelo con S06 siempre que no eluda budgets ni políticas. S09 integra tools con runtime y policy. S10 es transversal; S11 consume APIs estables; S12 verifica el conjunto.
+
+## Frameworks y motores opcionales
+
+No se selecciona ni se exige LangGraph, LangChain, Temporal, LiteLLM, OPA ni otro producto por este roadmap. Se podrán evaluar como adaptadores o componentes opcionales mediante ADR, con criterios de coste, seguridad, operación, compatibilidad y salida. La implementación de referencia comienza sin framework externo.
+
+## Evolución posterior
+
+Después del primer ciclo, la evolución puede incluir workflows programados avanzados, marketplace privado, canales, nodos distribuidos, multi-región, facturación, políticas de residencia, evaluación continua y catálogo de extensiones. Cada iniciativa requiere requisito, owner, análisis de riesgos, decisión técnica y capacidad operativa demostrada.
+
+## Gestión del roadmap
+
+El backlog detallado es el [Sprint Backlog](../implementation/SPRINT-BACKLOG.md). Los cambios de prioridad requieren registrar motivo, dependencias, impacto y aprobación del product owner. Las fechas se fijan solo cuando capacidad y disponibilidad del equipo sean conocidas.
