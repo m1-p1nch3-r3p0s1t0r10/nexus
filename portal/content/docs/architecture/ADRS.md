@@ -27,3 +27,7 @@ Proveedores, frameworks y runtimes se integran mediante adaptadores para reducir
 ## ADR-007 — Denegación por defecto
 **Estado:** Aceptado.  
 Herramientas y acciones se autorizan explícitamente; las acciones sensibles pueden requerir aprobación humana.
+
+## ADR-008 — Runtime de agentes independiente de frameworks
+**Estado:** Aceptado.  
+NEXUS no impone un framework de agentes. Los runtimes nativos, frameworks externos y runtimes remotos se integran mediante adaptadores que implementan contratos versionados propiedad de NEXUS. Kernel, estado canónico, identidad, autorización, memoria, presupuestos, auditoría y gateways permanecen bajo autoridad de NEXUS. Las capacidades específicas se exponen mediante extensiones declaradas; no se filtran tipos ni dependencias de framework al dominio. La conformidad y habilitación de cada adaptador requieren pruebas, revisión de seguridad y aprobación por entorno. Véase [Framework-Agnostic Agent Architecture](FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md), [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md) y [Adapter Conformance](../agents/ADAPTER-CONFORMANCE.md).
