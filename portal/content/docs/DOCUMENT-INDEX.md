@@ -28,7 +28,8 @@
 - `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `memory/MEMORY-ARCHITECTURE.md`: modelos y memoria.
 
 ## API, integración y datos
-- `api/API-STANDARDS.md`: convenciones generales de API.
+- `api/API-STANDARDS.md`: convenciones normativas objetivo de API.
+- `implementation/API-CONTRACTS.md`: inventario de rutas y comportamiento del baseline actualmente implementado.
 - `api/API-AND-EVENT-CONTRACTS.md`: errores, idempotencia, eventos, webhooks y compatibilidad.
 - `platform/INTEGRATION-AND-EXTENSIBILITY.md`: adapters, conectores, SDK, CLI y ciclo de vida de extensiones.
 - `product/DATA-GOVERNANCE-AND-PRIVACY.md`: clasificación, provenance, privacidad, retención y borrado.
