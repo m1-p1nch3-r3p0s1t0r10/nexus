@@ -18,11 +18,11 @@ cp .env.example .env
 
 Completa `.env`:
 
-- `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET`: credenciales de la OAuth App.
+- `AUTH_GITHUB_ID` y `AUTH_GITHUB_SECRET`: credenciales de la OAuth App.
 - `AUTH_SECRET`: secreto generado con `openssl rand -base64 32`.
 - `AUTH_URL`: URL base del portal.
 - `AUTH_TRUST_HOST=true`: confianza en el host reenviado por proxy/plataforma.
-- `GITHUB_ALLOWED_USERS`: logins GitHub autorizados separados por coma. Si está vacío, el acceso se deniega.
+- `NEXUS_ALLOWED_USERS`: logins GitHub autorizados separados por coma. Si está vacío, el acceso se deniega.
 
 En GitHub configura el callback como `<AUTH_URL>/api/auth/callback/github`. Para local: `http://localhost:3000/api/auth/callback/github`.
 
@@ -62,11 +62,11 @@ El workflow `.github/workflows/portal-auth-secrets.yml` valida la configuración
 
 Configura estos secretos en **Settings → Secrets and variables → Actions → Repository secrets**:
 
-- `GITHUB_CLIENT_ID`
-- `GITHUB_CLIENT_SECRET`
+- `AUTH_GITHUB_ID`
+- `AUTH_GITHUB_SECRET`
 - `AUTH_SECRET`
 - `AUTH_URL`
-- `GITHUB_ALLOWED_USERS`
+- `NEXUS_ALLOWED_USERS`
 
 `AUTH_TRUST_HOST=true` se establece en el workflow. Los valores secretos no se imprimen, no se guardan en archivos y no se suben como artefactos. Si falta una variable obligatoria, el job falla indicando únicamente el nombre de la variable.
 
