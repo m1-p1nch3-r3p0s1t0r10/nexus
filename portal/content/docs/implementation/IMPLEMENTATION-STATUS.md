@@ -1,96 +1,180 @@
-# Estado de implementación — baseline integrado
+# Estado de implementación — inspección del monorepo
 
-## Fuente y alcance
-Este documento registra la inspección del paquete `nexus-ai-platform.zip` recibido el 20 de diciembre de 2026 y su incorporación al monorepo en la rama `feat/nexus-nextjs-docs-portal`. La integración incluye código fuente, manifiestos, contratos, prompts, plantillas, ejemplos y pruebas. No incluye la base de datos SQLite ni cachés/bytecode del ZIP. La integración no implica que todas las capacidades estén listas para producción.
+**Última inspección:** 22 de diciembre de 2026.  
+**Commit inspeccionado en `main`:** `34130347f910a08b0860b5012a3b7d779b1c56d2`.  
+**Alcance:** inspección estática de rutas, modelos, servicios, configuración, Compose, pruebas y workflows. No equivale a una auditoría de seguridad, prueba de carga ni validación de producción del backend.
 
-## Resumen
-El monorepo contiene ahora una base funcional del plano de control NEXUS AI con FastAPI, SQLAlchemy, configuración local y Docker Compose. Incluye modelos y rutas para agentes, misiones, tareas, proyectos, definiciones de agentes, memorias y eventos; seis manifiestos YAML y sus skills; esquemas JSON; prompts; plantillas; ejemplos y pruebas automatizadas.
+## 1. Resumen ejecutivo
 
-La suite del paquete original reportó 8 pruebas aprobadas antes de la integración; la suite actual tiene 35. La versión integrada debe validarse de nuevo mediante el workflow `NEXUS CI` (jobs de plataforma y portal) antes de fusionar el PR. El baseline sigue fuera de alcance para runtime aislado, embeddings reales, autenticación, enforcement de políticas a nivel de proceso y dashboard operativo.
+El repositorio contiene un **baseline local de Control Plane** basado en FastAPI y SQLAlchemy, un portal documental Next.js con autenticación GitHub OAuth y una especificación amplia de la arquitectura objetivo.
 
-## Componentes observados
+El backend **no está desplegado como servicio productivo**. Vercel aloja el portal documental; ese deployment no incluye ni acredita el despliegue del API FastAPI, PostgreSQL, Redis, Qdrant, workers o runtimes.
 
-| Área | Evidencia en el repositorio | Estado documentado |
+La implementación actual permite operaciones CRUD parciales sobre agentes, proyectos, misiones, tareas y definiciones de agentes, almacenamiento/búsqueda textual de memorias y registro relacional de eventos. No es todavía un Agent Operating System ejecutor: no hay scheduler, workers, runtime de agentes, sandbox ni orquestación durable.
+
+## 2. Evidencia de inspección y validación
+
+| Elemento | Evidencia observada | Resultado / límite |
 |---|---|---|
-| API | FastAPI, OpenAPI y rutas bajo `/api/v1`; sondas `/health/live` y `/health/ready`; sobre de error estándar y `X-Correlation-ID`; `Idempotency-Key`; paginación por cursor; `PATCH`; asignación de tareas; clave de API opcional; logs JSON por petición | Implementado como API de control; autenticación real (OIDC/RBAC) pendiente |
-| Persistencia | SQLAlchemy; Agent, Mission, Task, Project, AgentDefinition, MemoryRecord y DomainEvent | Modelos presentes |
-| Kernel | `apps/api/app/services/kernel.py`, transiciones, validación de dependencias y `find_cycle` (detección de ciclos al crear tareas) | Reglas básicas implementadas; DAG completo (replanificación, asignación por capacidades) pendiente |
-| Agent Registry | Seis manifiestos YAML y JSON Schema | Catálogo declarativo; no ejecuta agentes |
-| Project Registry | CRUD de proyectos, `PATCH`, versiones inmutables (snapshots) y schema/plantilla | Base de registro presente; sin diff entre versiones ni publicación con aprobación |
-| Mission / Task Manager | Modelos, rutas, asignación y dependencias | Gestión básica; DAG completo pendiente |
-| Memory | Tabla relacional y búsqueda textual | Persistencia textual; embeddings y recuperación vectorial aún no habilitados |
-| Eventos | Entidad y endpoint de consulta; el Kernel registra `agent.created`, `mission.created`, `task.created` y `task.transitioned` en la misma transacción que el cambio | Registro básico transaccional; no equivale a event bus durable |
-| Infraestructura | Compose para API, PostgreSQL, Redis, Qdrant y `migrate` (Alembic); imagen de la API sin root y con `HEALTHCHECK` | Servicios declarados; Redis/Qdrant no implican que todos los flujos los utilicen |
-| Migraciones | Alembic con migración baseline `0001`; prueba que falla si los modelos divergen de las migraciones; verificación contra PostgreSQL en CI | Implementado; la migración se generó y probó en SQLite localmente y en PostgreSQL solo mediante CI |
-| Seguridad | Política YAML, permisos declarativos y baseline | No constituye enforcement de sandbox o autorización real |
-| Pruebas | pytest en `tests/` (35 pruebas: API, Kernel, eventos, contrato HTTP, ciclos, paginación, idempotencia, versiones, asignación, API key, logs, migraciones y validación de manifiestos contra JSON Schema); Ruff en CI | Suite incluida; validación de cada PR mediante `NEXUS CI` |
-| UI | Portal Next.js en `portal/` | Portal documental; no es dashboard operativo |
+| Commit inspeccionado | `34130347f910a08b0860b5012a3b7d779b1c56d2` en `main` | Fuente de esta revisión |
+| PR #9 | [PR #9](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/pull/9) | Integrado mediante squash |
+| CI de PR #9 | [Workflow 51150391069](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51150391069) | 11 pruebas aprobadas; jobs de API y portal exitosos en el SHA de PR `79e2172f61afd22cc43e58c1f741b5bc3dd04ca0` |
+| Advertencias CI | Logs del job FastAPI | 1 advertencia de deprecación Starlette/httpx; Actions reportó advertencia de Node.js 20 en acciones |
+| Vercel | Deployment `dpl_3L1f5rcwSEHDjTf4T72huQzLCipF` | `READY` para el portal Next.js en Production, asociado al commit de merge |
+| Backend en Production | No se encontró deployment de FastAPI/worker en esta revisión | No desplegado ni verificado como servicio productivo |
 
-## API expuesta
-Prefijo: `/api/v1`. El código incluye rutas para:
-- Health de PostgreSQL, Redis y Qdrant.
-- Crear, listar, consultar y actualizar agentes.
-- Crear y consultar misiones y tareas.
-- Transiciones de estado de tareas.
-- Crear, listar y consultar proyectos.
-- Crear y listar definiciones de agentes.
-- Guardar y buscar memorias por texto.
-- Consultar eventos de dominio.
+La CI de PR se ejecutó sobre el SHA de la rama antes del merge. El deployment READY de Vercel corresponde al portal, no al backend.
 
-La lista de endpoints se conserva en [API Contracts](API-CONTRACTS.md). OpenAPI en ejecución es la referencia de schemas de la versión desplegada.
+## 3. Componentes y estado real
 
-## Modelo de dominio observado
-- `Agent`: identidad, rol, descripción, estado y configuración.
-- `Mission`: título, objetivo, estado, prioridad y límite presupuestario.
-- `Task`: misión, padre opcional, agente asignado, estado, prioridad, inputs y resultados.
-- `TaskDependency`: prerequisitos entre tareas.
-- `Project`: key, nombre, descripción, objetivo, estado y definición JSON.
-- `AgentDefinition`: key, versión, manifiesto y estado activo.
-- `MemoryRecord`: scope, kind, contenido, metadatos y referencia opcional a punto Qdrant.
-- `DomainEvent`: agregado, tipo, payload y timestamp.
+| Área | Implementación observada | Estado |
+|---|---|---|
+| API | FastAPI, prefijo `/api/v1`, OpenAPI generado, rutas descritas abajo | Parcial; solo baseline local |
+| Persistencia | Modelos SQLAlchemy para agentes, proyectos, definiciones, misiones, tareas, dependencias, memorias y eventos | Implementado como modelos locales |
+| Kernel | Validación de transiciones de tareas; creación de agentes, misiones y tareas; asignación básica de agente activo | Parcial |
+| Dependencias de tareas | Valida existencia, misma misión, referencia propia y duplicados | Parcial; no detecta ciclos ni calcula orden topológico |
+| Concurrencia de transición | `SELECT ... FOR UPDATE` al cargar tarea | Implementado en código; no existe prueba concurrente dedicada |
+| Eventos | Registros relacionales creados en la misma sesión/transacción para comandos implementados | Registro transaccional básico; no hay outbox ni dispatcher |
+| Proyectos | Crear, listar y consultar | Parcial; no hay edición, archivo ni versiones inmutables |
+| Agentes | Crear, listar, consultar y actualizar parcialmente | Parcial; no hay publicación/versionado de agente |
+| Agent Definitions | Crear y listar; validación mínima de presencia de `name`, `role` y `system_prompt` | Catálogo declarativo básico |
+| Misiones | Crear, listar y consultar | Parcial; no hay comandos de transición de misión |
+| Tareas | Crear/listar por misión, consultar y solicitar transición | Parcial |
+| Memoria | Almacenamiento relacional y búsqueda textual | Parcial; sin embeddings ni retrieval vectorial funcional |
+| Redis | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa como cola/scheduler en los flujos inspeccionados |
+| Qdrant | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa para embeddings/retrieval en los flujos inspeccionados |
+| Portal | Next.js 15 / React 19, Auth.js, GitHub OAuth y allowlist | Implementado para documentación; no es dashboard operativo |
+| Agentes iniciales | Manifiestos YAML y skills declarativas | Catálogo; no ejecuta agentes |
+| CI | Workflow NEXUS CI con pruebas FastAPI y typecheck/build del portal | Validación del PR #9 aprobada |
 
-## Ciclo de vida del trabajo
-El Kernel declara transiciones para `DRAFT`, `PENDING`, `READY`, `RUNNING`, `BLOCKED`, `FAILED`, `COMPLETED` y `CANCELLED`. Para pasar una tarea a `READY`, verifica que las dependencias registradas estén completadas. Las transiciones ilegales se rechazan. Al crear una tarea, el Kernel rechaza con 422 las dependencias que formarían un ciclo (`find_cycle`). Hoy las dependencias solo se declaran al crear la tarea, por lo que el guard protege futuros endpoints que permitan editarlas. Cada creación y transición emite un evento de dominio.
+## 4. API observada
 
-## Stack y ejecución local
-- Python 3.11 o superior.
-- FastAPI y Uvicorn.
-- SQLAlchemy y psycopg.
-- PostgreSQL 16, Redis 7 y Qdrant 1.13.2 declarados en Compose.
-- Pydantic Settings y PyYAML.
-- pytest y Ruff como dependencias de desarrollo.
-- Next.js 15 y React 19 para el portal documental.
+Prefijo: `/api/v1`.
 
-El monorepo incluye `.env.example`, Dockerfile, Docker Compose y Makefile. La configuración por defecto de la aplicación contiene SQLite como fallback; Compose configura PostgreSQL. Fuera de Compose, la API crea tablas al iniciar si `AUTO_CREATE_TABLES=true` (por defecto, solo para desarrollo). Compose lo desactiva y aplica las migraciones Alembic mediante el servicio `migrate`.
+| Método | Ruta | Comportamiento observado |
+|---|---|---|
+| GET | `/health` | Comprueba PostgreSQL, Redis y Qdrant; devuelve estado agregado |
+| POST / GET | `/agents` | Crear y listar agentes |
+| GET / PATCH | `/agents/{agent_id}` | Consultar y actualizar parcialmente un agente |
+| POST / GET | `/agent-definitions` | Crear y listar definiciones declarativas |
+| POST / GET | `/projects` | Crear y listar proyectos |
+| GET | `/projects/{project_id}` | Consultar proyecto |
+| POST / GET | `/missions` | Crear y listar misiones |
+| GET | `/missions/{mission_id}` | Consultar misión |
+| POST / GET | `/missions/{mission_id}/tasks` | Crear y listar tareas de una misión |
+| GET | `/tasks/{task_id}` | Consultar tarea |
+| POST | `/tasks/{task_id}/transition` | Solicitar transición de tarea |
+| POST | `/memories` | Guardar memoria relacional |
+| GET | `/memories/search?q=...` | Buscar texto; permite filtro opcional por project_id |
+| GET | `/events` | Consultar eventos con filtros por agregado y límite acotado |
 
-## Seguridad y límites conocidos
-- Esta entrega es para desarrollo local; no exponerla a Internet.
-- Los manifiestos describen permisos y límites, pero no aplican una sandbox real.
-- No hay autenticación OIDC ni autorización RBAC/ABAC aplicada.
-- No se implementa aislamiento multi-tenant/RLS.
-- No se incluye runtime de ejecución de agentes, worker sandbox ni gateway de modelos.
-- Qdrant está en Compose, pero los embeddings reales se posponen.
-- Las credenciales de ejemplo son solo locales; no subir `.env`.
-- Se excluyeron `nexus.db`, `__pycache__`, `.pyc` y `.pytest_cache` del control de versiones.
+No se observaron en el código inspeccionado endpoints de actualización/archivo de proyectos, transición de misiones, planificación/versionado de planes, ejecuciones, intentos, workers, approvals, tools ni Model Gateway.
 
-## Relación con la arquitectura objetivo
-Esta entrega concreta una primera capa del Control Plane y algunos contratos iniciales. No sustituye la arquitectura objetivo ni cierra los sprints posteriores. Mantener como pendientes explícitos:
-1. Versionado y publicación inmutable de definiciones de **agentes** (las versiones inmutables de proyecto ya existen).
-2. Reglas de asignación por capacidades y replanificación del DAG (la detección de ciclos ya existe).
-3. Persistencia de memoria con procedencia y embeddings configurables.
-4. Runtime, workers y sandbox de herramientas.
-5. Orquestación durable, leases, heartbeats, cancelación y reintentos idempotentes.
-6. Model Gateway y medición de tokens/costos.
-7. Tool Registry, MCP, Policy Engine y approvals con enforcement real.
-8. Observabilidad distribuida, dashboard y SDK.
-9. Autenticación real, aislamiento multi-tenant, backups y hardening de producción (las migraciones Alembic ya existen).
+## 5. Kernel, misiones, tareas y dependencias
 
-## Regla de trazabilidad
-Cuando el código y la arquitectura objetivo difieran, registrar el estado real como **implementado**, **parcial**, **planeado** o **no implementado**. No elevar una capacidad a implementada solo porque exista un manifiesto, un servicio en Compose, una dependencia instalada o un documento de diseño.
+- Las misiones se crean con estado `PENDING`; las tareas se crean con estado inicial `PENDING`.
+- Las transiciones de tareas se validan contra `ALLOWED_TRANSITIONS`.
+- Al solicitar `READY`, el Kernel comprueba que todas las dependencias estén completadas.
+- Al crear una tarea, las dependencias deben existir, pertenecer a la misma misión y no repetirse. El código también rechaza una referencia a la propia tarea.
+- **No hay detección de ciclos en el código actual.** Tampoco hay orden topológico, plan reproducible, versionado de planes ni replanificación.
+- No hay lifecycle de misión ni reconciliación del estado de misión a partir de sus tareas.
+- `SELECT ... FOR UPDATE` reduce carreras en motores que soportan bloqueo de filas; la suite actual no demuestra concurrencia real en PostgreSQL.
 
-## Revisión documental complementaria
-La revisión integral del paquete extraído identificó riesgos y precisó criterios de arquitectura, seguridad, recuperación y promoción. Consulta [DOCUMENTATION-REVIEW](../DOCUMENTATION-REVIEW.md), [Invariantes arquitectónicos](../architecture/ARCHITECTURE-INVARIANTS.md), [Modelo de amenazas](../governance/THREAT-MODEL.md), [Fiabilidad y recuperación](../operations/RELIABILITY-AND-RECOVERY.md) y [Release gates](../delivery/RELEASE-GATES.md). Estos documentos son mejoras de especificación: no implican que outbox, fencing, sandbox, OIDC, RBAC/ABAC o multi-tenancy ya estén implementados.
+## 6. Eventos de dominio
 
-## Gobierno obligatorio de cambios
+El servicio `record_event` añade un registro `DomainEvent` a la sesión SQLAlchemy. En los flujos inspeccionados se registran estos tipos:
 
-Toda implementación nueva debe cumplir [Gobierno de implementación](IMPLEMENTATION-GOVERNANCE.md), registrar evidencia por sprint y superar los criterios de [Definition of Done](../delivery/DEFINITION-OF-DONE.md). El cierre de sprint no equivale a autorización de producción.
+- `project.created`
+- `agent_definition.created`
+- `agent.created`
+- `mission.created`
+- `task.created`
+- `task.transitioned`
+- `memory.stored`
+
+Los eventos creados dentro de la misma transacción de negocio se confirman junto con esa mutación. Sin embargo:
+
+- No existe tabla/flujo Outbox demostrado.
+- No existe dispatcher, cola de publicación ni consumidor.
+- No existe garantía de entrega a sistemas externos.
+- No debe llamarse a este registro un event bus durable.
+- La cobertura de rollback/evento fallido y la deduplicación de consumidores están pendientes.
+
+## 7. Persistencia y migraciones
+
+- SQLAlchemy define los modelos relacionales.
+- `pyproject.toml` declara la dependencia de Alembic, pero en el árbol inspeccionado no se encontraron `alembic.ini`, directorio de migraciones ni scripts de migración.
+- `docker-compose.yml` no define un servicio migrator.
+- `apps/api/app/main.py` ejecuta `Base.metadata.create_all(bind=engine)` durante el startup de la aplicación.
+- Por tanto, **no debe afirmarse que las migraciones Alembic estén implementadas o verificadas**. La dependencia instalada no constituye un sistema de migraciones.
+- La estrategia de migraciones revisadas, upgrade desde cero/versión anterior y promoción de esquema sigue pendiente antes de producción.
+
+## 8. API: límites y controles no observados
+
+En los archivos inspeccionados no se encontró implementación de:
+
+- autenticación OIDC/JWT del backend ni autorización RBAC/ABAC;
+- aislamiento multi-tenant o RLS;
+- middleware de `X-Correlation-ID`;
+- paginación por cursor;
+- procesamiento de `Idempotency-Key`;
+- endpoints separados de liveness y readiness;
+- rate limiting por actor/tenant;
+- auditoría append-only resistente a alteración.
+
+La ruta `/api/v1/health` es un único chequeo agregado de dependencias; no equivale a liveness/readiness separadas. La autenticación GitHub OAuth del portal protege el portal documental y no autentica la API FastAPI.
+
+## 9. Infraestructura local
+
+`docker-compose.yml` declara API, PostgreSQL 16, Redis 7 y Qdrant 1.13.2. Los puertos de las dependencias y API están enlazados a localhost. No hay worker, scheduler, dispatcher ni migrator declarados en el Compose inspeccionado.
+
+El Compose es una base de desarrollo local, no una topología productiva endurecida. El backend no debe exponerse públicamente: no tiene autenticación/autorización efectiva ni sandbox.
+
+## 10. Pruebas verificadas y brechas
+
+La suite ejecutada por CI en el PR #9 reportó **11 passed, 1 warning**. Las pruebas actuales cubren creación/listado básico de agentes, duplicados, dependencias completadas antes de READY, transiciones inválidas, registro de eventos en comandos seleccionados, ausencia de evento en transición rechazada, dependencias duplicadas, proyectos, definiciones y memoria textual.
+
+No se observaron pruebas dedicadas para:
+1. detección de ciclos directos o indirectos;
+2. concurrencia de transiciones en PostgreSQL;
+3. rollback atómico cuando falla la escritura del evento;
+4. migraciones Alembic;
+5. aislamiento tenant/cross-project y autorización;
+6. idempotencia concurrente;
+7. outbox, dispatcher, retries o recuperación;
+8. runtime, sandbox, workers y límites;
+9. embeddings, Qdrant retrieval o borrado de derivados;
+10. lifecycle y reconciliación de misiones.
+
+No afirmar que esas pruebas existen hasta que estén en el repositorio y pasen en CI.
+
+## 11. Portal y autenticación
+
+El portal Next.js está desplegado en Vercel y utiliza GitHub OAuth con Auth.js y allowlist de logins. Production y Preview tienen configuración OAuth separada. Esta autenticación protege el acceso al portal; no debe confundirse con identidad/autorización de la plataforma backend.
+
+Deployment de portal verificado en Production para el commit inspeccionado: `dpl_3L1f5rcwSEHDjTf4T72huQzLCipF`, estado `READY`. El deployment no ejecuta el backend FastAPI.
+
+## 12. Pendientes que bloquean nuevas fases
+
+Antes de iniciar una fase funcional nueva, mantener la documentación alineada y definir evidencia para, como mínimo:
+
+1. migraciones reales Alembic y estrategia de upgrade;
+2. detección de ciclos y plan DAG determinista;
+3. lifecycle de misión y relación con tareas;
+4. contratos API reales frente a contratos objetivo;
+5. identidad, autorización y aislamiento;
+6. idempotencia y atomicidad demostrables;
+7. outbox/dispatcher si se requiere publicación durable;
+8. runtime, workers y sandbox antes de ejecución agentic;
+9. pruebas reproducibles y matriz de trazabilidad;
+10. estado de producción separado del estado del portal.
+
+## 13. Regla de interpretación
+
+- **Implementado:** el código existe en el commit inspeccionado.
+- **Verificado:** el criterio correspondiente pasó en una prueba identificable y reproducible; indicar commit, workflow y entorno.
+- **Parcial:** existe una parte, pero no satisface el requisito completo.
+- **Planeado:** aparece en arquitectura, requisitos o backlog sin implementación demostrada.
+- **No implementado:** no se encontró implementación en el alcance inspeccionado.
+
+La arquitectura objetivo, un manifiesto, una dependencia declarada, un servicio en Compose o un documento no demuestran por sí solos que una capacidad funcione.
