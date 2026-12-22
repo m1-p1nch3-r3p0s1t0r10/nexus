@@ -73,15 +73,14 @@ Añadir estos cuatro Repository secrets adicionales; no sobrescribir los secrets
 | `AUTH_AUDIT_PREVIEW_SECRET` | Secreto aleatorio independiente, de al menos 32 bytes |
 | `NEXUS_AUDIT_PREVIEW_ALLOWED_USERS` | Logins GitHub autorizados separados por coma |
 
-El workflow `.github/workflows/vercel-audit-preview-env-sync.yml` tiene únicamente el disparador manual `workflow_dispatch`. Además, solo ejecuta su job cuando el ref es `docs/documentation-integrity-audit`. Reutiliza el `VERCEL_TOKEN` ya existente, pero escribe exclusivamente variables con target `preview` y `gitBranch=docs/documentation-integrity-audit`. No escribe variables Production ni modifica la rama Preview anterior.
+El workflow `.github/workflows/vercel-audit-preview-env-sync.yml` admite `workflow_dispatch` y un disparador de Pull Request limitado al evento de añadir una etiqueta. Para que funcione antes de integrar este cambio en `main`, la ejecución se habilita mediante la etiqueta explícita `run-audit-preview-sync` aplicada al PR #10; el job valida además que el PR provenga de `docs/documentation-integrity-audit`. Si el workflow ya está disponible desde la rama por defecto, también puede iniciarse con `workflow_dispatch` seleccionando la rama de auditoría. Reutiliza el `VERCEL_TOKEN` ya existente, pero escribe exclusivamente variables con target `preview` y `gitBranch=docs/documentation-integrity-audit`. No escribe variables Production ni modifica la rama Preview anterior.
 
 Después de registrar la OAuth App y guardar los cuatro secrets:
 
-1. Abrir GitHub → Actions → **Sync NEXUS audit Preview OAuth to Vercel**.
-2. Seleccionar la rama `docs/documentation-integrity-audit` en **Run workflow**.
-3. Ejecutar manualmente y comprobar que el job termina correctamente.
-4. Crear o volver a desplegar un deployment Preview desde el último commit de esa rama para que tome las variables.
-5. Probar el login y la navegación autenticada en el alias de auditoría.
+1. Abrir el PR #10 y añadir la etiqueta `run-audit-preview-sync` (crear esa etiqueta si aún no existe).
+2. Comprobar que el workflow **Sync NEXUS audit Preview OAuth to Vercel** termina correctamente.
+3. Crear o volver a desplegar un deployment Preview desde el último commit de esa rama para que tome las variables.
+4. Probar el login y la navegación autenticada en el alias de auditoría.
 
 No ejecutar el workflow antes de configurar los cuatro secrets. No copiar credenciales entre Production, Preview existente y Preview de auditoría.
 
