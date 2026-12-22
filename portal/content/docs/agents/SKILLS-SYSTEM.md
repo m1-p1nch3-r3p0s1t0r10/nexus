@@ -1,5 +1,7 @@
 # Sistema de Skills
 
+**Estado:** estándar objetivo para skills; no existe un motor de ejecución de skills verificado. **Alcance:** estructura, versionado y controles de contenido.
+
 Una Skill es un procedimiento reutilizable; no concede permisos. Estructura recomendada:
 ```text
 agents/<agent>/
