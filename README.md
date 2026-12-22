@@ -57,9 +57,10 @@ The documentation integrity audit runs in GitHub Actions and can be executed loc
 
 ~~~powershell
 python scripts/audit_docs.py
+python scripts/audit_docs.py --check-external
 ~~~
 
-It validates relative Markdown links, anchors, index coverage and glossary auto-link terms. Document ownership and review status are tracked in [Document Control Register](portal/content/docs/governance/DOCUMENT-CONTROL-REGISTER.md). A passing automated check does not replace semantic review or external URL verification.
+It validates relative Markdown links, anchors, index coverage, glossary auto-link terms, navigation categories and coverage of all repository Markdown files in the Document Control Register. The external mode probes public URLs; access-controlled or rate-limited responses are reported as inconclusive. Document ownership and review status are tracked in [Document Control Register](portal/content/docs/governance/DOCUMENT-CONTROL-REGISTER.md). Automated checks do not replace semantic review or authenticated browser review.
 
 ## Tests
 
