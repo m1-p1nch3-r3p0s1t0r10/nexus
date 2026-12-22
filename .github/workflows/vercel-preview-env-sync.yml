@@ -2,6 +2,12 @@ name: Sync GitHub Secrets to Vercel Preview
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/vercel-preview-env-sync.yml"
+      - "portal/content/docs/operations/PREVIEW-OAUTH-SETUP.md"
 
 permissions:
   contents: read
