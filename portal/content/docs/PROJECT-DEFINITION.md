@@ -111,6 +111,8 @@ Portal documental, dashboard operativo, consola de proyectos/agentes/misiones, S
 - Kernel como autoridad única de estado.
 - Denegación por defecto y approvals según riesgo.
 
+Las responsabilidades de Redis (colas/coordinación/caché) y Qdrant (índices vectoriales) describen la arquitectura objetivo. En el baseline actual ambos servicios están en Compose y se verifican mediante health checks; no hay colas de dominio en Redis ni embeddings/retrieval vectorial en Qdrant.
+
 ### Opciones futuras sujetas a ADR
 Motor durable de workflows; adaptadores de proveedores; motor de políticas; object storage S3-compatible; observabilidad; proveedor OIDC; nodos GPU; Kubernetes solo si escala y operación lo justifican. Ningún framework de agentes es obligatorio. La primera implementación de runtime será nativa y neutral; un framework externo solo podrá incorporarse mediante adapter conforme.
 
