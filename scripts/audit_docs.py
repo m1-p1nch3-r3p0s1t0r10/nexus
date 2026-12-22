@@ -128,6 +128,19 @@ def main() -> int:
         if heading not in terms and heading not in allowed_manual:
             errors.append(f"MarkdownContent.tsx: término sin autoenlace: {heading}")
 
+    warnings: list[str] = []
+    if args.check_external and external_urls:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            results = list(pool.map(check_external_url, sorted(external_urls)))
+        for url, status, code in results:
+            if status == "broken":
+                errors.append(f"URL externa rota ({code}): {url}")
+            elif status == "inconclusive":
+                warnings.append(f"URL externa no verificable automáticamente ({code or 'network'}): {url}")
+        print(f"External URLs checked: {len(results)}; reachable: {sum(1 for _, status, _ in results if status == 'ok')}; inconclusive: {len(warnings)}")
+    for warning in warnings:
+        print(f"WARNING: {warning}")
+
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         print(f"\nDocument audit failed: {len(errors)} issue(s) across {len(files)} Markdown files.")
