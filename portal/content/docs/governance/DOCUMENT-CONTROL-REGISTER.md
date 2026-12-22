@@ -55,22 +55,22 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/AGENT-CONTRACT.md`](../implementation/AGENT-CONTRACT.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/API-CONTRACTS.md`](../implementation/API-CONTRACTS.md) | Engineering Delivery | Observed status/audit | Revisión focalizada cerrada | 2026-12-22 |
-| [`implementation/IMPLEMENTATION-GOVERNANCE.md`](../implementation/IMPLEMENTATION-GOVERNANCE.md) | Engineering Delivery | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`implementation/IMPLEMENTATION-GOVERNANCE.md`](../implementation/IMPLEMENTATION-GOVERNANCE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/IMPLEMENTATION-STATUS.md`](../implementation/IMPLEMENTATION-STATUS.md) | Engineering Delivery | Observed status/audit | Revisión focalizada cerrada | 2026-12-22 |
-| [`implementation/LOCAL-DEVELOPMENT.md`](../implementation/LOCAL-DEVELOPMENT.md) | Engineering Delivery | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`implementation/LOCAL-DEVELOPMENT.md`](../implementation/LOCAL-DEVELOPMENT.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/MEMORY-ARCHITECTURE.md`](../implementation/MEMORY-ARCHITECTURE.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/PROJECT-DEFINITION.md`](../implementation/PROJECT-DEFINITION.md) | Product | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
-| [`implementation/SECURITY-BASELINE.md`](../implementation/SECURITY-BASELINE.md) | Engineering Delivery | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`implementation/SECURITY-BASELINE.md`](../implementation/SECURITY-BASELINE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-BACKLOG.md`](../implementation/SPRINT-BACKLOG.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-ROADMAP.md`](../implementation/SPRINT-ROADMAP.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
-| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Documentation Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`memory/MEMORY-ARCHITECTURE.md`](../memory/MEMORY-ARCHITECTURE.md) | Documentation Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`memory/MEMORY-ARCHITECTURE.md`](../memory/MEMORY-ARCHITECTURE.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DEPLOYMENT.md`](../operations/DEPLOYMENT.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`](../operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/ENVIRONMENT-MATRIX.md`](../operations/ENVIRONMENT-MATRIX.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
@@ -78,10 +78,10 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`operations/PREVIEW-OAUTH-SETUP.md`](../operations/PREVIEW-OAUTH-SETUP.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/SRE-OPERATIONS-AND-CAPACITY.md`](../operations/SRE-OPERATIONS-AND-CAPACITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`product/PRODUCT-OPERATING-MODEL.md`](../product/PRODUCT-OPERATING-MODEL.md) | Product | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`product/PRODUCT-OPERATING-MODEL.md`](../product/PRODUCT-OPERATING-MODEL.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`](../reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md) | Architecture & Research | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`requirements/NONFUNCTIONAL-REQUIREMENTS.md`](../requirements/NONFUNCTIONAL-REQUIREMENTS.md) | Quality & Requirements | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`templates/ADR.template.md`](../templates/ADR.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
