@@ -51,7 +51,18 @@ Para un efecto externo con resultado incierto, no se repite a ciegas: se consult
 - Los campos desconocidos críticos se rechazan; extensiones no críticas van en un namespace explícito.
 - Los timestamps se almacenan en UTC y se exponen en ISO-8601.
 
-## 7. Evidencia de cumplimiento
+## 7. Independencia de frameworks y runtimes
+
+- El dominio y Kernel no importan paquetes, tipos ni excepciones de frameworks de agentes.
+- Todo runtime se integra mediante contratos versionados propiedad de NEXUS.
+- Los adaptadores traducen protocolos y no autorizan operaciones ni mutan estado canónico.
+- Runtime Manager solo selecciona adaptadores habilitados y compatibles con capacidades, clasificación, región y policy.
+- Herramientas, modelos y memoria se consumen mediante gateways gobernados; no hay acceso directo desde frameworks a stores canónicos.
+- Las capacidades específicas se declaran como extensiones versionadas y pueden reducir portabilidad.
+- Cambiar runtime no cambia permisos, snapshots ni autoridad de estado.
+- Ningún adapter se habilita sin suite de conformidad, revisión de seguridad y aprobación por entorno.
+
+## 8. Evidencia de cumplimiento
 
 | Invariante | Prueba mínima exigida |
 |---|---|
@@ -66,6 +77,6 @@ Para un efecto externo con resultado incierto, no se repite a ciegas: se consult
 | Versiones fijadas | Ejecución reproducible con manifiestos inmutables |
 | Recuperación | Reinicio durante ejecución sin duplicar efectos |
 
-## 8. Cambios a estas reglas
+## 9. Cambios a estas reglas
 
 Una excepción requiere ADR con contexto, alternativa, riesgos, migración, impacto de seguridad y fecha de revisión. Una limitación temporal del baseline no se convierte en decisión arquitectónica implícita.
