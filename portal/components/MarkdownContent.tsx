@@ -11,7 +11,7 @@ type MarkdownNode = {
 };
 
 const GLOSSARY_TERMS = [
-  "CI/CD", "ISO-8601", "ISO 8601", "I/O", "OpenAPI",
+  "CI/CD", "ISO-8601", "ISO 8601", "I/O", "IA", "OpenAPI",
   "ABAC", "ACL", "ADR", "AI", "API", "CAP", "CI", "CLI",
   "CPU", "CORS", "CRUD", "DAG", "DB", "FR", "GPU", "HTTP",
   "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OIDC", "OPA",
