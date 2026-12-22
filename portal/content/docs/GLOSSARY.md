@@ -202,3 +202,33 @@ Proceso o motor que ejecuta el comportamiento de un agente dentro de los límite
 - **CAP**, **FR** y **NFR** forman parte de identificadores de capacidades o requisitos.
 - Los verbos HTTP como GET, POST, PATCH y DELETE son métodos del protocolo, no acrónimos que requieran una definición independiente.
 - Los nombres de tecnologías en ejemplos no implican adopción; las decisiones vigentes están en ADR.
+
+
+## Términos adicionales de ingeniería y operación
+
+### HMAC
+*Hash-based Message Authentication Code* — código de autenticación de mensajes basado en una función hash y una clave secreta; puede utilizarse para verificar integridad y autenticidad de webhooks.
+
+### IaC
+*Infrastructure as Code* — administración y aprovisionamiento de infraestructura mediante archivos declarativos y controlados por versiones.
+
+### JSON Schema
+Especificación para describir y validar la estructura, tipos, restricciones y campos de documentos JSON.
+
+### JWT
+*JSON Web Token* — formato compacto de token que transporta claims y puede protegerse mediante firma o cifrado. Su uso requiere validar emisor, audiencia, expiración y firma.
+
+### ORM
+*Object-Relational Mapping* — técnica que representa tablas y relaciones de una base de datos mediante objetos del lenguaje de programación.
+
+### PII
+*Personally Identifiable Information* — información que identifica o puede permitir identificar a una persona, directa o indirectamente.
+
+### RAG
+*Retrieval-Augmented Generation* — generación aumentada por recuperación; incorpora contexto recuperado de fuentes autorizadas antes de solicitar una respuesta a un modelo.
+
+### SRE
+*Site Reliability Engineering* — disciplina de ingeniería enfocada en fiabilidad, operación medible, automatización y gestión de riesgos de servicios.
+
+### SSE
+*Server-Sent Events* — mecanismo HTTP para transmitir eventos del servidor al cliente a través de una conexión persistente unidireccional.
