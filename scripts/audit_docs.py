@@ -15,6 +15,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "portal" / "content" / "docs"
 INDEX = DOCS / "DOCUMENT-INDEX.md"
+CONTROL_REGISTER = DOCS / "governance" / "DOCUMENT-CONTROL-REGISTER.md"
 GLOSSARY = DOCS / "GLOSSARY.md"
 RENDERER = ROOT / "portal" / "components" / "MarkdownContent.tsx"
 MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\((?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\)")
@@ -117,6 +118,16 @@ def main() -> int:
             indexed.add(dest.resolve())
     for missing in sorted(docs - indexed):
         errors.append(f"DOCUMENT-INDEX.md: documento no indexado: {missing.relative_to(ROOT)}")
+
+    control_text = clean_markdown(CONTROL_REGISTER.read_text(encoding="utf-8"))
+    controlled: set[Path] = set()
+    for match in MARKDOWN_LINK.finditer(control_text):
+        target = match.group(1) or match.group(2) or ""
+        dest, _ = resolve_link(CONTROL_REGISTER, target)
+        if dest and dest.is_file() and dest.resolve() in docs:
+            controlled.add(dest.resolve())
+    for missing in sorted(docs - controlled):
+        errors.append(f"DOCUMENT-CONTROL-REGISTER.md: documento sin registro: {missing.relative_to(ROOT)}")
 
     category_dirs = {
         p.parent.relative_to(DOCS).parts[0]
