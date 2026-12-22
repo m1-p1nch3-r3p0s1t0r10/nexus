@@ -63,7 +63,7 @@ El registro idempotente debe incluir scope (tenant/actor), método, ruta/operaci
 6. Confirmar resultado junto con el efecto local cuando sea posible.
 7. Definir recuperación de reservas abandonadas sin repetir efectos externos.
 
-El baseline documenta una condición de carrera con requests concurrentes de la misma clave. Hasta cerrarla, no usar la garantía actual para acciones externas irreversibles.
+No se encontró implementación de `Idempotency-Key` ni un registro idempotente en el baseline. Por tanto, no existe garantía de idempotencia para comandos y ninguna acción externa irreversible debe depender de una deduplicación que aún no está implementada.
 
 ## 7. Matriz de fallos
 
