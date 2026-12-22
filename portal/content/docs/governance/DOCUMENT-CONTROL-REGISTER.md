@@ -84,13 +84,13 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`](../reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md) | Architecture & Research | Historical/reference | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`requirements/NONFUNCTIONAL-REQUIREMENTS.md`](../requirements/NONFUNCTIONAL-REQUIREMENTS.md) | Quality & Requirements | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/ADR.template.md`](../templates/ADR.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/AGENT-MANIFEST.template.md`](../templates/AGENT-MANIFEST.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/MISSION.template.md`](../templates/MISSION.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/PROJECT-DEFINITION.template.md`](../templates/PROJECT-DEFINITION.template.md) | Product | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/SKILL.template.md`](../templates/SKILL.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/SPRINT-EXECUTION-RECORD.md`](../templates/SPRINT-EXECUTION-RECORD.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`templates/TASK.template.md`](../templates/TASK.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`templates/ADR.template.md`](../templates/ADR.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/AGENT-MANIFEST.template.md`](../templates/AGENT-MANIFEST.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/MISSION.template.md`](../templates/MISSION.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/PROJECT-DEFINITION.template.md`](../templates/PROJECT-DEFINITION.template.md) | Product | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/SKILL.template.md`](../templates/SKILL.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/SPRINT-EXECUTION-RECORD.md`](../templates/SPRINT-EXECUTION-RECORD.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
+| [`templates/TASK.template.md`](../templates/TASK.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
 
 ## Documentación fuera del portal
 
