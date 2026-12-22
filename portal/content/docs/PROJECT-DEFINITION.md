@@ -98,7 +98,7 @@ Identidad, RBAC/ABAC, Policy Engine, approvals, audit trail, cuotas, clasificaci
 ### Experience & Developer Platform
 Portal documental, dashboard operativo, consola de proyectos/agentes/misiones, SDK Python/TypeScript, CLI, API versionada, webhooks y extensiones.
 
-## 9. Arquitectura y stack confirmado
+## 9. Arquitectura de referencia y decisiones de stack
 
 - Monorepo único.
 - Python + FastAPI para backend inicial.
