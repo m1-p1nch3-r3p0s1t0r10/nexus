@@ -1,5 +1,7 @@
 # Tool Manager y MCP
 
+**Estado:** contrato y política objetivo; Tool Manager, MCP adapters y sandbox ejecutable no están implementados en el baseline.
+
 Una herramienta es una capacidad invocable. MCP es protocolo de integración, no autorización.
 
 ## ToolDefinition
