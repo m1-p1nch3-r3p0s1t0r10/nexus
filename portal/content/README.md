@@ -32,5 +32,9 @@ NEXUS AI administra el ciclo completo de trabajo de agentes: definición de proy
 7. `docs/governance/SECURITY-AND-POLICIES.md`
 8. `docs/delivery/ROADMAP.md`
 
+## Gobierno documental
+
+La cobertura, responsables funcionales y estado de revisión de cada documento se controlan en `docs/governance/DOCUMENT-CONTROL-REGISTER.md`. La auditoría automática se ejecuta con `python scripts/audit_docs.py` desde la raíz del repositorio. Un check verde no sustituye la revisión semántica ni la verificación de enlaces externos.
+
 ## Estado
 Esta documentación especifica el producto objetivo. No afirma que todos los módulos estén implementados. Cada requisito debe tener estado `planned`, `in_progress`, `implemented` o `verified`, con evidencia para `verified`.
