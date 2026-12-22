@@ -48,6 +48,9 @@ Prefijo de los identificadores de capacidades del producto (por ejemplo, CAP-001
 ### DB
 *Database* — base de datos. En NEXUS, PostgreSQL es la fuente principal de verdad.
 
+### IA
+*Inteligencia Artificial* — campo que estudia y desarrolla sistemas capaces de realizar tareas que normalmente requieren capacidades cognitivas humanas.
+
 ### ID
 *Identifier* — identificador utilizado para distinguir de forma única una entidad o recurso.
 
