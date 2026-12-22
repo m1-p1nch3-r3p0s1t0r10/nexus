@@ -118,6 +118,17 @@ def main() -> int:
     for missing in sorted(docs - indexed):
         errors.append(f"DOCUMENT-INDEX.md: documento no indexado: {missing.relative_to(ROOT)}")
 
+    category_dirs = {
+        p.parent.relative_to(DOCS).parts[0]
+        for p in DOCS.rglob("*.md")
+        if p.parent != DOCS
+    }
+    docs_source = (ROOT / "portal" / "lib" / "docs.ts").read_text(encoding="utf-8")
+    category_block = re.search(r"const CATEGORY_LABELS[^=]*= \\{(.*?)\\};", docs_source, re.S)
+    category_labels = set(re.findall(r'"([^"]+)"\\s*:', category_block.group(1))) if category_block else set()
+    for category in sorted(category_dirs - category_labels):
+        errors.append(f"portal/lib/docs.ts: categoría sin etiqueta de navegación: {category}")
+
     glossary = GLOSSARY.read_text(encoding="utf-8")
     headings = [m.group(1).strip() for m in re.finditer(r"^###\s+(.+)$", glossary, re.M)]
     renderer = RENDERER.read_text(encoding="utf-8")
