@@ -63,7 +63,7 @@ No copies el archivo de secretos dentro de la imagen ni lo incluyas en el contex
 
 ## Vercel y Preview
 
-Configura las variables en el proyecto Vercel para cada entorno. Para Production, AUTH_URL debe coincidir con el dominio estable registrado en GitHub. La URL callback correspondiente es https://<dominio>/api/auth/callback/github.
+Configura las variables en el proyecto Vercel para cada entorno. Para Production, AUTH_URL debe coincidir con el dominio estable registrado en GitHub. La URL callback correspondiente sigue el patrón `https://tu-dominio/api/auth/callback/github`.
 
 Preview requiere una OAuth App/callback y secretos compatibles con el dominio de Preview. El repositorio incluye el workflow .github/workflows/vercel-preview-env-sync.yml y la guía [Preview OAuth Setup](../operations/PREVIEW-OAUTH-SETUP.md). Usa credenciales Preview separadas; no copies las credenciales Production a Preview.
 
