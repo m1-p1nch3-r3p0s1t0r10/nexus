@@ -11,6 +11,7 @@
 - `architecture/SYSTEM-ARCHITECTURE.md`: planos y componentes.
 - `architecture/TECHNICAL-STACK.md`: tecnologías.
 - `architecture/ADRS.md`: decisiones técnicas.
+- `architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md`: arquitectura de runtimes de agentes independiente de frameworks y límites de autoridad.
 - `architecture/ARCHITECTURE-INVARIANTS.md`: reglas arquitectónicas verificables y pruebas exigidas.
 - `architecture/REFERENCE-ARCHITECTURE.md`: planos, componentes, flujos, persistencia, eventos y topologías objetivo.
 - `architecture/DOMAIN-MODEL.md`: agregados, estados, versionado, constraints y ciclo de vida de datos.
@@ -18,7 +19,9 @@
 - `domain/LIFECYCLE.md`: ciclo de vida.
 - `agents/AGENT-SYSTEM.md`: modelo de agentes.
 - `agents/AGENT-CATALOG.md`: roles iniciales.
-- `agents/AGENT-CONTRACT.md`: contrato de ejecución.
+- `agents/AGENT-CONTRACT.md`: contrato de ejecución del agente.
+- `agents/AGENT-RUNTIME-CONTRACTS.md`: manifiesto, envelope, eventos, errores, resultado y versionado del runtime.
+- `agents/ADAPTER-CONFORMANCE.md`: pruebas, seguridad, habilitación y evidencia exigida a adaptadores.
 - `agents/SKILLS-SYSTEM.md`: habilidades.
 - `memory/MEMORY-ARCHITECTURE.md`: arquitectura objetivo de memoria.
 - `governance/SECURITY-AND-POLICIES.md`: seguridad.
