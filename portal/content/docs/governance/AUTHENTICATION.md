@@ -25,7 +25,7 @@ No uses prefijo NEXT_PUBLIC_ para secretos. No agregues valores reales al reposi
 
 1. En GitHub abre Settings → Developer settings → OAuth Apps → New OAuth App.
 2. Define Homepage URL con la URL del portal.
-3. Define Authorization callback URL como <AUTH_URL>/api/auth/callback/github.
+3. Define Authorization callback URL como `${AUTH_URL}/api/auth/callback/github`.
 4. Guarda el Client ID y genera un Client Secret.
 5. Copia ambos valores al archivo de entorno local o al entorno correspondiente de Vercel.
 6. Añade los logins autorizados a NEXUS_ALLOWED_USERS.
