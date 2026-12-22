@@ -59,7 +59,7 @@ function splitTextNode(value: string, pattern: RegExp): MarkdownNode[] | null {
 function remarkGlossary() {
   const alternatives = [...GLOSSARY_TERMS].sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
-    "(^|[^\\\\p{L}\\\\p{N}_])(" + alternatives.join("|") + ")(?=$|[^\\\\p{L}\\\\p{N}_])",
+    "(^|[^A-Za-z0-9_])(" + alternatives.join("|") + ")(?=$|[^A-Za-z0-9_])",
     "giu"
   );
 
@@ -97,18 +97,11 @@ function remarkGlossary() {
     visit(tree);
   };
 }
-function textFromReactNode(node: React.ReactNode): string {
-  return React.Children.toArray(node).map(child => {
-    if (typeof child === "string" || typeof child === "number") return String(child);
-    if (React.isValidElement<{ children?: React.ReactNode }>(child)) return textFromReactNode(child.props.children);
-    return "";
-  }).join("");
-}
 
 export default function MarkdownContent({ content }: { content: string }) {
   return (
     <article className="markdown-body">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]} >
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkGlossary]} rehypePlugins={[rehypeHighlight]}>
         {content}
       </ReactMarkdown>
     </article>
