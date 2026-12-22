@@ -39,6 +39,7 @@
 - `governance/AUTHENTICATION.md`: autenticación del portal documental.
 - `governance/TOOLS-AND-MCP.md`: herramientas y MCP.
 - `operations/DEPLOYMENT.md`, `operations/ENVIRONMENT-MATRIX.md`: despliegue y entornos.
+- `operations/PREVIEW-OAUTH-SETUP.md`: configuración OAuth aislada para Vercel Preview.
 - `operations/OBSERVABILITY.md`, `operations/SRE-OPERATIONS-AND-CAPACITY.md`: telemetría, SLO, capacidad y costes.
 - `operations/RELIABILITY-AND-RECOVERY.md`, `operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`: resiliencia, backup y continuidad.
 
