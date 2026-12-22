@@ -78,7 +78,7 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 10. Obtener benchmarks para fijar SLO, capacidad y costes.
 11. Ejecutar restore drills y registrar RPO/RTO observados.
 12. Implementar evaluación continua y gates de publicación.
-13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobación ejecutada:** se revisaron los enlaces Markdown relativos de los 68 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Esta comprobación no valida anchors, URLs externas ni el comportamiento visual del portal.
+13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 68 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. Estas comprobaciones no validan anchors, URLs externas ni el comportamiento visual del portal.
 
 ## 8. Alcance y limitaciones de esta revisión
 
