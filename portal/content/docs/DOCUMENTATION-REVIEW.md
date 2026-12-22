@@ -10,7 +10,13 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 
 ## 2. Estado de cierre de la auditoría
 
-**La auditoría todavía no se declara completa.** Se inventariaron 69 documentos en `portal/content/docs/`; el índice cubre los otros 68 y el registro de control cubre los 86 archivos Markdown del repositorio, incluida su propia entrada. La auditoría automática de enlaces relativos, anchors, cobertura del índice y correspondencia del glosario está incorporada en CI. En el workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) se verificaron 5 URLs externas únicas: 5 accesibles y 0 inconclusas. El mismo run pasó la auditoría sobre los 86 archivos Markdown, incluida la cobertura del registro de control. Los 86 archivos Markdown del repositorio recibieron revisión focalizada y clasificación: 80 tienen revisión focalizada cerrada y 6 se conservaron como históricos/referencias con precedencia explícita. Esto no constituye auditoría legal, certificación de seguridad ni prueba de carga. El [Document Control Register](governance/DOCUMENT-CONTROL-REGISTER.md) centraliza responsable funcional, tipo, fecha de inspección y estado de revisión para los 86 archivos Markdown del repositorio. El registro distingue revisiones focalizadas cerradas de revisiones semánticas integrales pendientes; no se declara completo el corpus mientras existan filas pendientes. Quedan por cerrar la revisión semántica individual de documentos auxiliares/heredados y plantillas, la revisión semántica integral de documentos auxiliares/heredados y la navegación renderizada autenticada del portal; las siete plantillas ya tienen revisión focalizada. No fusionar ni iniciar nuevas fases mientras estos puntos sigan abiertos.
+La revisión cubrió los **86 archivos Markdown del repositorio**. El portal contiene 69 documentos y el índice incluye los otros 68; el registro central cubre los 86 archivos, incluida su propia entrada. El registro refleja **80 revisiones focalizadas cerradas y 6 documentos históricos/referenciales clasificados**.
+
+El workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) aprobó los controles automáticos sobre los 86 archivos: enlaces relativos, anchors, cobertura del índice, cobertura del registro, términos del glosario y categorías de navegación. También comprobó 5 URLs externas: 5 accesibles y 0 inconclusas.
+
+El único gate documental que permanece abierto es la **revisión visual autenticada del portal para este branch**. La OAuth App Preview existente está limitada a `docs/enterprise-completion-review`; no se debe reutilizar su callback en `docs/documentation-integrity-audit`. Hasta disponer de un callback OAuth específico o de un método de prueba autenticado aprobado, no afirmar que la navegación visual de este Preview está verificada.
+
+No fusionar el PR ni iniciar una nueva fase funcional hasta cerrar ese gate y obtener CI/build verdes sobre el SHA final. Esta auditoría no constituye auditoría legal, certificación de seguridad ni prueba de carga.
 
 ## 3. Hallazgos prioritarios de la auditoría contra código
 
@@ -33,20 +39,20 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 
 ## 4. Entregables de la revisión documental
 
-Los documentos de producto, datos, contratos, calidad, SRE, continuidad e integración añadidos en la revisión empresarial siguen siendo especificaciones objetivo. No implican que sus componentes estén implementados.
+Los documentos de producto, datos, contratos, calidad, SRE, continuidad e integración siguen siendo especificaciones objetivo. No implican que sus componentes estén implementados.
 
 Cambios realizados en esta auditoría:
 - Reescritura de `implementation/IMPLEMENTATION-STATUS.md` usando evidencia del código y del workflow.
 - Corrección del README raíz para separar baseline local, portal y backend.
 - Actualización de `implementation/API-CONTRACTS.md` como inventario de rutas reales.
-- Actualización del backlog S01/S04 para indicar brechas verificadas.
-- Actualización de Release Gates para reflejar que los gates no están aprobados.
-- Creación de `scripts/audit_docs.py` y job de CI para enlaces relativos, anchors, cobertura del índice y correspondencia del glosario.
-- Registro central de responsables funcionales, clasificación y estado de revisión de los 86 archivos Markdown del repositorio.
-- Corrección de IDs de encabezados H1–H6 y etiquetas de todas las categorías de navegación del portal.
-- Reconciliación de la configuración documentada con `.env.example`, `Settings`, `docker-compose.yml` y los servicios realmente definidos; Redis/Qdrant quedan descritos como dependencias presentes pero sin colas/embeddings funcionales.
-- Encabezados de estado/alcance añadidos a catálogos, contratos, modelos, políticas, guías operativas y plantillas para distinguir especificaciones de implementación.
-- Revisión focalizada cerrada para el inventario API, estado de implementación, backlog S01/S04, release gates, trazabilidad, stack/configuración, índice, glosario y registro de control; los demás documentos siguen abiertos.
+- Actualización del backlog S01/S04 y Release Gates para reflejar brechas y gates abiertos.
+- Creación de `scripts/audit_docs.py` y job CI para enlaces relativos, anchors, cobertura del índice, registro de control, glosario, categorías y URLs externas.
+- Registro central de responsables funcionales, clasificación y estado de revisión de los 86 archivos Markdown.
+- Corrección de IDs de encabezados H1–H6 y etiquetas de todas las categorías de navegación.
+- Reconciliación de configuración y servicios con `.env.example`, `Settings`, `docker-compose.yml` y workflows reales.
+- Clarificación de Redis/Qdrant como dependencias disponibles sin colas/embeddings funcionales.
+- Reescritura de Deployment Automation para reflejar los workflows reales y el estado verificado de Production/Preview OAuth.
+- Revisión focalizada de los 86 documentos: contratos, arquitectura, producto, seguridad, operaciones, skills, prompts, plantillas, referencias e inventarios de implementación.
 
 ## 5. Coherencia arquitectónica
 
