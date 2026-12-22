@@ -125,7 +125,7 @@ def main() -> int:
     }
     docs_source = (ROOT / "portal" / "lib" / "docs.ts").read_text(encoding="utf-8")
     category_block = re.search(r"const CATEGORY_LABELS[^=]*=\s*\{(.*?)\};", docs_source, re.S)
-    category_labels = set(re.findall(r'"([^"]+)"\s*:', category_block.group(1))) if category_block else set()
+    category_labels = {quoted or bare for quoted, bare in re.findall(r'"([^"]+)"\s*:|([A-Za-z_-]+)\s*:', category_block.group(1))} if category_block else set()
     for category in sorted(category_dirs - category_labels):
         errors.append(f"portal/lib/docs.ts: categoría sin etiqueta de navegación: {category}")
 
