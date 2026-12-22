@@ -1,5 +1,7 @@
 # Contrato de agente
 
+**Estado:** contrato lógico objetivo; schemas ejecutables, validación runtime y SDK pendientes. **Alcance:** intercambio de entrada/salida de un agente.
+
 ## Input
 ```json
 {
