@@ -51,10 +51,10 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`delivery/ROADMAP.md`](../delivery/ROADMAP.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`domain/DOMAIN-MODEL.md`](../domain/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`domain/LIFECYCLE.md`](../domain/LIFECYCLE.md) | Architecture & Kernel | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
-| [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
