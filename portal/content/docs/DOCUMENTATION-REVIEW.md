@@ -8,7 +8,11 @@ NEXUS AI especifica una plataforma modular de Project OS, Agent OS y Execution O
 
 La auditoría encontró que varias afirmaciones heredadas de estado de implementación eran más avanzadas que el código real. Se corrigieron los documentos de estado e inventario API para evitar que arquitectura objetivo se presente como funcionalidad disponible. La documentación sigue en revisión hasta validar todos los enlaces, referencias, contratos y documentos históricos.
 
-## 2. Hallazgos prioritarios de la auditoría contra código
+## 2. Estado de cierre de la auditoría
+
+**La auditoría todavía no se declara completa.** Se inventariaron los 68 documentos y se comprobaron sus enlaces relativos; el índice cubre los otros 67 documentos y la lista de autoenlaces cubre los acrónimos del glosario. La revisión semántica profunda se concentró en los documentos de arquitectura, implementación, API, producto, seguridad, operaciones y calidad que sustentan el baseline. Quedan por cerrar la revisión semántica individual de documentos auxiliares/heredados y plantillas, la consistencia de metadatos (responsable y fecha de revisión), los anchors/URLs externas y la navegación renderizada en el portal. No fusionar ni iniciar nuevas fases mientras estos puntos sigan abiertos.
+
+## 3. Hallazgos prioritarios de la auditoría contra código
 
 | Prioridad | Hallazgo | Tratamiento requerido |
 |---|---|---|
@@ -22,8 +26,10 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 | P1 | Redis y Qdrant aparecen en Compose y health checks, pero no se usan en los flujos funcionales inspeccionados | No afirmar colas o retrieval vectorial operativos |
 | P1 | OAuth del portal no autentica el backend | Mantener separación explícita |
 | P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
+| P2 | Metadatos de responsable y fecha de revisión no son consistentes en todo el corpus | Completar registro de control documental o encabezados normalizados |
+| P2 | Anchors, URLs externas y navegación renderizada aún no están validados de extremo a extremo | Ejecutar validación de anchors/URLs y revisión funcional del portal |
 
-## 3. Entregables de la revisión documental
+## 4. Entregables de la revisión documental
 
 Los documentos de producto, datos, contratos, calidad, SRE, continuidad e integración añadidos en la revisión empresarial siguen siendo especificaciones objetivo. No implican que sus componentes estén implementados.
 
@@ -34,7 +40,7 @@ Cambios realizados en esta auditoría:
 - Actualización del backlog S01/S04 para indicar brechas verificadas.
 - Actualización de Release Gates para reflejar que los gates no están aprobados.
 
-## 4. Coherencia arquitectónica
+## 5. Coherencia arquitectónica
 
 - ADR-008 gobierna la neutralidad de frameworks: Native Runtime como referencia futura; frameworks externos, si se requieren, son adapters opcionales.
 - Ningún adapter obtiene autoridad sobre Kernel, políticas, memoria canónica, presupuestos o auditoría.
@@ -44,7 +50,7 @@ Cambios realizados en esta auditoría:
 - El portal documental en Vercel no equivale a backend NEXUS productivo.
 - La autenticación GitHub OAuth del portal no proporciona identidad ni autorización al API FastAPI.
 
-## 5. Jerarquía normativa
+## 6. Jerarquía normativa
 
 1. Project Charter y Project Definition: propósito y alcance.
 2. Product Requirements y NFR: requisitos.
@@ -56,7 +62,7 @@ Cambios realizados en esta auditoría:
 
 Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna las afirmaciones de implementación. Un ejemplo nunca crea una decisión.
 
-## 6. Estados normalizados
+## 7. Estados normalizados
 
 **Decisión:** `proposed`, `accepted`, `deprecated`, `superseded`.  
 **Implementación:** `planned`, `in_progress`, `partial`, `implemented`, `verified`, `blocked`.  
@@ -64,7 +70,7 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 
 `implemented` requiere código integrado; `verified` exige evidencia reproducible, commit, entorno y pruebas. Una excepción `waived` no equivale a `passed`.
 
-## 7. Pendientes que requieren decisión o implementación
+## 8. Pendientes que requieren decisión o implementación
 
 1. Completar contratos JSON Schema versionados y fixtures de runtime.
 2. Implementar Native Runtime de referencia y suite ejecutable de conformidad.
@@ -80,6 +86,6 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 12. Implementar evaluación continua y gates de publicación.
 13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 68 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. Estas comprobaciones no validan anchors, URLs externas ni el comportamiento visual del portal.
 
-## 8. Alcance y limitaciones de esta revisión
+## 9. Alcance y limitaciones de esta revisión
 
 Esta auditoría corrige afirmaciones contra el código inspeccionado y armoniza parte de la documentación. No implementa workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
