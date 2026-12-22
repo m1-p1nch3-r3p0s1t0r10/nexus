@@ -24,3 +24,7 @@
 
 ## Reglas
 Runtime valida input/output. Campos críticos desconocidos se rechazan. Salidas son no confiables. Agente no determina estado final. Kernel verifica contrato y criterios. No incluir secretos ni datos innecesarios en contexto.
+
+## Frontera de runtime
+
+Este contrato de agente describe el objetivo y el resultado lógico de una tarea. No sustituye el envelope de ejecución ni define APIs de un framework. El adaptador transforma el envelope versionado de NEXUS a la interfaz del runtime y normaliza eventos, errores y resultados. El Kernel conserva la autoridad para aceptar/rechazar el resultado y modificar estados. Véase [Agent Runtime Contracts](AGENT-RUNTIME-CONTRACTS.md).
