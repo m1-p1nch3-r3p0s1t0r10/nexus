@@ -77,15 +77,19 @@ Perfil de runtime debe declarar:
 
 El contenedor por sí solo no es prueba suficiente de aislamiento. La implementación requiere threat review y pruebas negativas del runtime.
 
-## 7. Contrato mínimo de resultado
+## 7. Abstracción de runtime
+
+Execution Plane invoca runtimes mediante el contrato neutral de NEXUS y no mediante APIs directas de un framework. El Runtime Manager resuelve un adaptador elegible antes del inicio; la ejecución fija adapter ID/versión, runtime/build, contrato, extensiones y capacidades negociadas. El adaptador no puede cambiar permisos, estados canónicos, presupuestos ni políticas. Solicitudes de herramientas y memoria se enrutan por gateways gobernados. Capacidades no soportadas bloquean el inicio si son obligatorias. Véanse [Framework-Agnostic Agent Architecture](../architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md) y [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md).
+
+## 8. Contrato mínimo de resultado
 
 Todo resultado debe incluir `execution_id`, `attempt_id`, `fencing_token`, estado terminal, timestamps UTC, versión del contrato, resumen saneado, referencias de artefactos, métricas de uso, correlation ID y evidencia de validación. Validar schema, tamaño, MIME, checksum, ACL y criterios de aceptación antes de aceptar el resultado.
 
-## 8. Observabilidad y auditoría
+## 9. Observabilidad y auditoría
 
 Correlacionar Task → Execution → Attempt → Worker → Model/Tool → Artifact. Emitir eventos para claim, lease renewal/expiry, runtime start/stop, tool invocation, timeout, cancellation, retry, reconciliation y finalización. No registrar prompts, secretos ni documentos completos por defecto.
 
-## 9. Pruebas de aceptación obligatorias
+## 10. Pruebas de aceptación obligatorias
 
 - dos workers compiten por la misma Execution y solo uno obtiene claim válido;
 - worker antiguo no puede confirmar tras perder lease;
@@ -97,7 +101,7 @@ Correlacionar Task → Execution → Attempt → Worker → Model/Tool → Artif
 - resultado con schema inválido o artefacto no autorizado se rechaza;
 - PostgreSQL conserva historial si Redis o Qdrant no están disponibles.
 
-## 10. Secuencia de implementación
+## 11. Secuencia de implementación
 
 1. Separar Task, Execution y Attempt en dominio y migraciones.
 2. Implementar outbox transaccional y dispatcher deduplicable.
