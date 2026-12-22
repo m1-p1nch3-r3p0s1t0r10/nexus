@@ -1,5 +1,7 @@
 # API contracts — inventario del baseline actual
 
+**Estado:** inventario observado del baseline en `main`; no es contrato futuro ni garantía de disponibilidad productiva.
+
 **Alcance:** rutas FastAPI observadas en el commit \`34130347f910a08b0860b5012a3b7d779b1c56d2\`. Este documento es un inventario del comportamiento existente, no la especificación completa de la API objetivo. El OpenAPI generado por la aplicación es la referencia de schemas de la versión ejecutada.
 
 Base path: \`/api/v1\`.
