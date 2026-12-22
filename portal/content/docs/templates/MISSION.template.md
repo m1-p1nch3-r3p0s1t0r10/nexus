@@ -1,5 +1,7 @@
 # Mission Definition
 
+**Tipo:** plantilla de trabajo. **Uso:** copiar y completar con datos aprobados; no constituye un artefacto aprobado ni concede permisos.
+
 - Mission ID:
 - Project ID / Version:
 - Title / Owner / Priority / Status:

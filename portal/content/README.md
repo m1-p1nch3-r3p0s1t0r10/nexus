@@ -12,6 +12,8 @@ NEXUS AI administra el ciclo completo de trabajo de agentes: definición de proy
 - Prioridad: Kernel + Agent Manager + Task Manager.
 - Arquitectura desacoplada de frameworks, proveedores y runtimes.
 
+La descripción de Redis como coordinación/caché y Qdrant como índice vectorial expresa la arquitectura objetivo. En el baseline actual ambos servicios se incluyen en Compose y se consultan desde health checks; no hay colas/locks de dominio en Redis ni embeddings/retrieval vectorial de negocio en Qdrant.
+
 ## Principios
 1. El Kernel es autoridad sobre estados, contratos y políticas.
 2. Los agentes no son propietarios del estado global.
@@ -31,6 +33,10 @@ NEXUS AI administra el ciclo completo de trabajo de agentes: definición de proy
 6. `docs/memory/MEMORY-ARCHITECTURE.md`
 7. `docs/governance/SECURITY-AND-POLICIES.md`
 8. `docs/delivery/ROADMAP.md`
+
+## Gobierno documental
+
+La cobertura, responsables funcionales y estado de revisión de cada documento se controlan en `docs/governance/DOCUMENT-CONTROL-REGISTER.md`. La auditoría automática se ejecuta con `python scripts/audit_docs.py` desde la raíz del repositorio. Un check verde no sustituye la revisión semántica ni la verificación de enlaces externos.
 
 ## Estado
 Esta documentación especifica el producto objetivo. No afirma que todos los módulos estén implementados. Cada requisito debe tener estado `planned`, `in_progress`, `implemented` o `verified`, con evidencia para `verified`.

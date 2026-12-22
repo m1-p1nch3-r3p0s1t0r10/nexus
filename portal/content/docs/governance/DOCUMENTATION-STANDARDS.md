@@ -34,15 +34,9 @@ No usar `verified` por existencia de archivos, variables, workflow o deployment 
 
 ## 3. Encabezado mínimo de documentos normativos
 
-Cada documento normativo debe identificar:
-- estado y alcance;
-- responsable funcional o equipo;
-- última revisión;
-- referencias normativas;
-- decisiones pendientes;
-- criterios de verificación cuando aplique.
+Cada documento normativo debe identificar estado, alcance, referencias normativas, decisiones pendientes y criterios de verificación cuando aplique. El responsable funcional, clasificación documental y fecha/estado de revisión pueden residir en el [Document Control Register](DOCUMENT-CONTROL-REGISTER.md), que es la fuente central para estos metadatos. Si el documento se consume fuera del portal, debe conservar también metadatos esenciales en su propio encabezado.
 
-Los documentos de diseño deben declarar explícitamente que no implican implementación. Los documentos de estado deben indicar fecha, commit inspeccionado, rutas y pruebas observadas.
+Los documentos de diseño deben declarar explícitamente que no implican implementación. Los documentos de estado deben indicar fecha, commit inspeccionado, rutas y pruebas observadas. El registro central debe actualizarse junto con cada cambio documental relevante.
 
 ## 4. Identificadores y trazabilidad
 

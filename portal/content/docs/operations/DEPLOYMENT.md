@@ -1,13 +1,21 @@
 # Despliegue
 
+**Estado:** guía de despliegue objetivo y desarrollo local. La topología desplegada actualmente se limita al Compose descrito en este documento y en Implementation Status.
+
 ## Entornos
 `local`, `test`, `staging`, `production`.
 
 ## Servicios locales
-`api`, `worker`, `postgres`, `redis`, `qdrant`, `migrate`. Model gateway, observabilidad avanzada y runtime GPU como perfiles opcionales.
+El Compose observado incluye `api`, `postgres`, `redis` y `qdrant`. No incluye `worker` ni `migrate`; ambos son componentes objetivo pendientes. Model gateway, observabilidad avanzada y runtime GPU también son capacidades futuras, no perfiles actualmente disponibles.
 
 ## Variables
-`NEXUS_ENV`, `NEXUS_API_HOST`, `NEXUS_API_PORT`, `DATABASE_URL`, `REDIS_URL`, `QDRANT_URL`, `LOG_LEVEL`. Secretos fuera de `.env.example` y del repositorio.
+
+Configuración del backend presente en `.env.example` y `apps/api/app/core/config.py`:
+
+- `APP_NAME`, `APP_ENV`, `API_V1_PREFIX`
+- `DATABASE_URL`, `REDIS_URL`, `QDRANT_URL`, `CORS_ORIGINS`
+
+`NEXUS_API_HOST`, `NEXUS_API_PORT` y `LOG_LEVEL` no están definidos por el `Settings` actual; no configurarlos como si fueran opciones soportadas. El host/puerto de Uvicorn se definen en el comando del contenedor. Los secretos reales deben permanecer fuera del repositorio.
 
 ## Backups
 PostgreSQL diario y antes de migraciones; pruebas de restauración. Qdrant reconstruible desde memoria canónica; snapshots aceleran recuperación. Redis no almacena estado único. Artefactos respaldados según criticidad.

@@ -74,4 +74,4 @@ Clasificar como `critical`, `high`, `medium` o `low` según confidencialidad, in
 
 ## 7. Riesgos abiertos del baseline
 
-El baseline aún no demuestra OIDC, RBAC/ABAC efectivo, tenant isolation, sandbox, egress control, approval workflow ni audit append-only. La API key opcional es un mecanismo temporal y no satisface estos requisitos. No desplegar el baseline públicamente.
+El baseline aún no demuestra OIDC, RBAC/ABAC efectivo, tenant isolation, sandbox, egress control, approval workflow ni audit append-only. El baseline no implementa autenticación de API mediante API key ni OIDC; no satisface estos requisitos. No desplegar el baseline públicamente.

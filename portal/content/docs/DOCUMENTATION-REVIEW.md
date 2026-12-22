@@ -1,50 +1,70 @@
 # Revisión integral de documentación NEXUS AI
 
-**Última revisión:** 22 de diciembre de 2026. **Tipo:** revisión documental y de coherencia del repositorio. No implica pruebas de seguridad, auditoría legal ni cambios funcionales de código.
+**Última revisión:** 22 de diciembre de 2026. **Tipo:** auditoría documental de coherencia contra el código del commit `34130347f910a08b0860b5012a3b7d779b1c56d2`, rutas, modelos, configuración, Compose, pruebas y workflows. No implica auditoría legal, certificación de seguridad ni prueba de carga.
 
 ## 1. Resultado ejecutivo
 
-La documentación de NEXUS describe una plataforma modular de Project OS, Agent OS y Execution OS, con Control Plane, Execution Plane e Intelligence Plane. La autoridad del Kernel, persistencia canónica en PostgreSQL, seguridad deny-by-default y neutralidad de frameworks constituyen los principios rectores.
+NEXUS AI especifica una plataforma modular de Project OS, Agent OS y Execution OS, con Control Plane, Execution Plane e Intelligence Plane. La autoridad del Kernel, PostgreSQL como fuente de verdad, seguridad deny-by-default y neutralidad de frameworks son los principios rectores.
 
-La revisión busca cerrar la distancia entre visión de producto, requisitos verificables, operación empresarial y realidad del código. La especificación debe seguir siendo explícita sobre lo que todavía no está implementado.
+La auditoría encontró que varias afirmaciones heredadas de estado de implementación eran más avanzadas que el código real. Se corrigieron los documentos de estado e inventario API para evitar que arquitectura objetivo se presente como funcionalidad disponible. La documentación sigue en revisión hasta validar todos los enlaces, referencias, contratos y documentos históricos.
 
-## 2. Principales riesgos documentales
+## 2. Estado de cierre de la auditoría
 
-| Prioridad | Hallazgo | Tratamiento |
+La revisión cubrió los **86 archivos Markdown del repositorio**. El portal contiene 69 documentos y el índice incluye los otros 68; el registro central cubre los 86 archivos, incluida su propia entrada. El registro refleja **80 revisiones focalizadas cerradas y 6 documentos históricos/referenciales clasificados**.
+
+El workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) aprobó los controles automáticos sobre los 86 archivos: enlaces relativos, anchors, cobertura del índice, cobertura del registro, términos del glosario y categorías de navegación. También comprobó 5 URLs externas: 5 accesibles y 0 inconclusas.
+
+El único gate documental que permanece abierto es la **revisión visual autenticada del portal para este branch**. La OAuth App Preview existente está limitada a `docs/enterprise-completion-review`; no se debe reutilizar su callback en `docs/documentation-integrity-audit`. Hasta disponer de un callback OAuth específico o de un método de prueba autenticado aprobado, no afirmar que la navegación visual de este Preview está verificada.
+
+No fusionar el PR ni iniciar una nueva fase funcional hasta cerrar ese gate y obtener CI/build verdes sobre el SHA final. Esta auditoría no constituye auditoría legal, certificación de seguridad ni prueba de carga.
+
+## 3. Hallazgos prioritarios de la auditoría contra código
+
+| Prioridad | Hallazgo | Tratamiento requerido |
 |---|---|---|
-| P0 | Confusión entre arquitectura objetivo y capacidades existentes | Implementation Status como fuente del estado real; estados controlados |
-| P0 | Frameworks citados como dependencia en roadmap/backlog | Alinear S06/S07 con ADR-008 y runtime nativo neutral |
-| P0 | Seguridad y aislamiento descritos sin enforcement demostrado | Gates de ejecución y producción con pruebas negativas |
-| P1 | Privacidad, clasificación, retención y borrado distribuidos | Documento unificado de gobierno de datos |
-| P1 | Contratos API/eventos/webhooks no reunidos en una referencia | Estándar de contratos y compatibilidad |
-| P1 | Calidad de agentes sin ciclo formal de evaluación | Datasets, rúbricas, safety tests y gates |
-| P1 | SLO/capacidad/costes sin modelo operativo común | SRE, capacity planning y baseline medido |
-| P1 | Continuidad y restore no demostrados | DR plan y restore drills |
-| P2 | Extensiones y conectores sin lifecycle uniforme | Descriptor, conformidad, security review y desactivación |
+| P0 | Implementation Status afirmaba detección de ciclos, suite de 35 pruebas y migraciones Alembic; el código inspeccionado no demuestra esas capacidades | Corregir Implementation Status y README; mantener S04 y Gate 0/1 abiertos |
+| P0 | El API ejecuta `Base.metadata.create_all()` en startup; no se encontró configuración ni scripts Alembic, aunque la dependencia está declarada | Documentar limitación y no promover backend |
+| P0 | El portal Vercel podía confundirse con despliegue del backend | Separar explícitamente estado del portal y estado del backend |
+| P0 | La documentación de API mencionaba cursor pagination, correlation ID e idempotency como estándares sin distinguir que no están implementados | Separar contrato objetivo del inventario real |
+| P1 | El Kernel valida dependencias y transiciones, pero no detecta ciclos ni calcula orden topológico | Mantener criterios S04 pendientes |
+| P1 | La suite CI actual ejecutó 11 pruebas; no prueba concurrencia PostgreSQL, rollback de eventos, migraciones, tenant isolation ni DAG acíclico | Registrar brechas y exigir pruebas antes de cerrar gates |
+| P1 | Los eventos son filas relacionales; no hay Outbox/dispatcher ni entrega durable | Evitar llamarlo event bus |
+| P1 | Redis y Qdrant aparecen en Compose y health checks, pero no se usan en los flujos funcionales inspeccionados | No afirmar colas o retrieval vectorial operativos |
+| P1 | OAuth del portal no autentica el backend | Mantener separación explícita |
+| P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
+| P2 | Metadatos de responsable y fecha de revisión no eran consistentes en todo el corpus | Resuelto: Document Control Register cubre los 86 archivos Markdown con responsable funcional, clasificación, estado y fecha |
+| P2 | Los anchors de encabezados no se generaban de forma consistente en la vista Markdown | Se añadieron IDs estables para H1–H6 y un check automático de anchors en CI |
+| P2 | OAuth Preview está limitado al branch `docs/enterprise-completion-review`; no habilita automáticamente el branch de esta auditoría | Mantener explícito el scope por `gitBranch`; no declarar autenticación Preview verificada para otro branch sin callback y secrets dedicados |
+| P2 | La navegación visual en un Preview autenticado no se ha validado para el branch de auditoría | Ejecutar revisión funcional después de provisionar callback OAuth específico; no reutilizar callback de otro branch |
 
-## 3. Entregables de la revisión
+## 4. Entregables de la revisión documental
 
-- `product/PRODUCT-OPERATING-MODEL.md`: proceso de intake, definición, aprobación, planificación, ejecución, verificación y cierre.
-- `product/DATA-GOVERNANCE-AND-PRIVACY.md`: clasificación, provenance, retrieval, privacidad de proveedores, retención y borrado.
-- `api/API-AND-EVENT-CONTRACTS.md`: convenciones, errores, idempotencia, outbox, webhooks y compatibilidad.
-- `quality/AGENT-EVALUATION-AND-QUALITY.md`: evaluación determinista/semántica, datasets, seguridad y regresiones.
-- `operations/SRE-OPERATIONS-AND-CAPACITY.md`: SLI/SLO, capacidad, presupuestos, costes y degradación.
-- `operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`: backups, restauración, RPO/RTO y continuidad.
-- `platform/INTEGRATION-AND-EXTENSIBILITY.md`: catálogo de adapters, ciclo de vida, SDK y supply chain.
-- Roadmap y backlog revisados para evitar dependencias obligatorias de frameworks.
-- Índice documental actualizado para reflejar la nueva estructura.
+Los documentos de producto, datos, contratos, calidad, SRE, continuidad e integración siguen siendo especificaciones objetivo. No implican que sus componentes estén implementados.
 
-## 4. Coherencia arquitectónica
+Cambios realizados en esta auditoría:
+- Reescritura de `implementation/IMPLEMENTATION-STATUS.md` usando evidencia del código y del workflow.
+- Corrección del README raíz para separar baseline local, portal y backend.
+- Actualización de `implementation/API-CONTRACTS.md` como inventario de rutas reales.
+- Actualización del backlog S01/S04 y Release Gates para reflejar brechas y gates abiertos.
+- Creación de `scripts/audit_docs.py` y job CI para enlaces relativos, anchors, cobertura del índice, registro de control, glosario, categorías y URLs externas.
+- Registro central de responsables funcionales, clasificación y estado de revisión de los 86 archivos Markdown.
+- Corrección de IDs de encabezados H1–H6 y etiquetas de todas las categorías de navegación.
+- Reconciliación de configuración y servicios con `.env.example`, `Settings`, `docker-compose.yml` y workflows reales.
+- Clarificación de Redis/Qdrant como dependencias disponibles sin colas/embeddings funcionales.
+- Reescritura de Deployment Automation para reflejar los workflows reales y el estado verificado de Production/Preview OAuth.
+- Revisión focalizada de los 86 documentos: contratos, arquitectura, producto, seguridad, operaciones, skills, prompts, plantillas, referencias e inventarios de implementación.
 
-- ADR-008 gobierna la neutralidad de frameworks: Native Runtime como referencia; frameworks externos, si se requieren, son adapters opcionales.
+## 5. Coherencia arquitectónica
+
+- ADR-008 gobierna la neutralidad de frameworks: Native Runtime como referencia futura; frameworks externos, si se requieren, son adapters opcionales.
 - Ningún adapter obtiene autoridad sobre Kernel, políticas, memoria canónica, presupuestos o auditoría.
-- PostgreSQL conserva el estado canónico; Redis es efímero; Qdrant es un índice reconstruible.
-- El registro de eventos actual no debe describirse como bus durable hasta implementar outbox/dispatcher.
+- PostgreSQL es la fuente canónica; Redis está destinado a coordinación efímera; Qdrant es un índice reconstruible.
+- El registro actual de DomainEvent no es un bus durable y no tiene Outbox/dispatcher.
 - La presencia de Qdrant/Redis en Compose no demuestra que los flujos semánticos o colas estén operativos.
-- El portal documental no es el dashboard operativo.
-- El despliegue del portal en Vercel no equivale a backend NEXUS productivo.
+- El portal documental en Vercel no equivale a backend NEXUS productivo.
+- La autenticación GitHub OAuth del portal no proporciona identidad ni autorización al API FastAPI.
 
-## 5. Jerarquía normativa
+## 6. Jerarquía normativa
 
 1. Project Charter y Project Definition: propósito y alcance.
 2. Product Requirements y NFR: requisitos.
@@ -54,9 +74,9 @@ La revisión busca cerrar la distancia entre visión de producto, requisitos ver
 6. Roadmap y backlog: orden de entrega.
 7. Ejemplos, referencias y plantillas: material auxiliar.
 
-Una ADR aceptada gobierna decisiones técnicas; el estado de código gobierna las afirmaciones de implementación. Un ejemplo nunca crea una decisión.
+Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna las afirmaciones de implementación. Un ejemplo nunca crea una decisión.
 
-## 6. Estados normalizados
+## 7. Estados normalizados
 
 **Decisión:** `proposed`, `accepted`, `deprecated`, `superseded`.  
 **Implementación:** `planned`, `in_progress`, `partial`, `implemented`, `verified`, `blocked`.  
@@ -64,19 +84,22 @@ Una ADR aceptada gobierna decisiones técnicas; el estado de código gobierna la
 
 `implemented` requiere código integrado; `verified` exige evidencia reproducible, commit, entorno y pruebas. Una excepción `waived` no equivale a `passed`.
 
-## 7. Pendientes que requieren decisión o implementación
+## 8. Pendientes que requieren decisión o implementación
 
 1. Completar contratos JSON Schema versionados y fixtures de runtime.
 2. Implementar Native Runtime de referencia y suite ejecutable de conformidad.
-3. Resolver carrera de idempotencia para efectos externos.
-4. Implementar outbox, dispatcher, leases y fencing.
-5. Demostrar sandbox y autorización por invocación.
-6. Implementar identidad, RBAC/ABAC y aislamiento por tenant.
-7. Definir políticas legales de privacidad/retención por mercado y categoría.
-8. Obtener benchmarks para fijar SLO, capacidad y costes.
-9. Ejecutar restore drills y registrar RPO/RTO observados.
-10. Implementar evaluación continua y gates de publicación.
+3. Implementar migraciones Alembic reales y retirar create_all() del startup de producción.
+4. Completar DAG acíclico, orden topológico, lifecycle de misión y plan versionado.
+5. Implementar una garantía de idempotencia verificable antes de habilitar efectos externos; el baseline no tiene ledger ni `Idempotency-Key`.
+6. Implementar outbox, dispatcher, leases y fencing.
+7. Demostrar sandbox y autorización por invocación.
+8. Implementar identidad, RBAC/ABAC y aislamiento por tenant.
+9. Definir políticas legales de privacidad/retención por mercado y categoría.
+10. Obtener benchmarks para fijar SLO, capacidad y costes.
+11. Ejecutar restore drills y registrar RPO/RTO observados.
+12. Implementar evaluación continua y gates de publicación.
+13. Revisión de navegación autenticada del Preview de este branch. **Comprobaciones ejecutadas:** el workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) valida enlaces relativos, anchors, índice, glosario, cobertura del registro y categorías en los 86 archivos Markdown; además comprobó 5 URLs externas (5 accesibles, 0 inconclusas). El build de Next.js valida la generación estática. La autenticación Preview está configurada exclusivamente para `docs/enterprise-completion-review`; el branch `docs/documentation-integrity-audit` no dispone de callback OAuth dedicado, por lo que su navegación visual autenticada permanece pendiente y no se presenta como verificada.
 
-## 8. Alcance y limitaciones de esta revisión
+## 9. Alcance y limitaciones de esta revisión
 
-La actualización amplía y armoniza documentación. No implementa por sí misma workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
+Esta auditoría corrige afirmaciones contra el código inspeccionado y armoniza parte de la documentación. No implementa workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).

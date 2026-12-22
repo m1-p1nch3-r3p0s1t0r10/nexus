@@ -1,5 +1,7 @@
 # Seguridad y políticas
 
+**Estado:** política de seguridad objetivo. Los controles descritos requieren implementación y pruebas; no constituyen enforcement disponible en el baseline.
+
 ## Amenazas
 Usuario no autenticado; agente comprometido; prompt injection; tool maliciosa; exfiltración; loops/coste; acceso cruzado entre proyectos; secretos en logs/memoria.
 

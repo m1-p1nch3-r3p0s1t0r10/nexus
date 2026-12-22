@@ -1,213 +1,120 @@
 # Automatización de autenticación y despliegue del portal
 
-## Propósito
+**Estado:** procedimientos operativos vigentes para el portal documental. No despliegan ni habilitan el backend agentic de NEXUS.
 
-Documentar el flujo operativo que conecta GitHub OAuth, GitHub Actions y Vercel para proteger el portal documental de NEXUS AI, validar su configuración y mantener las variables de Production sincronizadas sin almacenar credenciales en el repositorio.
+## 1. Alcance y separación de entornos
 
-Este procedimiento cubre únicamente el portal Next.js. No despliega ni habilita por sí mismo el backend FastAPI, los workers, PostgreSQL, Redis, Qdrant ni el runtime de agentes.
+Este flujo administra GitHub OAuth, GitHub Actions y las variables del proyecto Vercel `nexus`. El portal Next.js y su autenticación son independientes del backend FastAPI, workers, PostgreSQL, Redis, Qdrant y runtimes.
 
-## Arquitectura del flujo
+- **Production:** credenciales OAuth propias, allowlist y variables sincronizadas al target Production.
+- **Preview:** credenciales OAuth separadas y variables limitadas por `gitBranch`.
+- **Local:** `portal/.env` creado desde `portal/.env.example`; nunca se versiona.
+- **CI:** valida presencia de secretos y construye el portal; no imprime valores.
+
+La protección SSO/Deployment Protection de Vercel es una capa independiente y permanece activa. No deshabilitarla para resolver errores OAuth.
+
+## 2. Variables administradas
+
+| Variable | Origen | Destino | Tipo | Función |
+|---|---|---|---|---|
+| `AUTH_GITHUB_ID` | GitHub Actions Secret | Vercel Production | encrypted | Client ID OAuth |
+| `AUTH_GITHUB_SECRET` | GitHub Actions Secret | Vercel Production | encrypted | Client Secret OAuth |
+| `AUTH_SECRET` | GitHub Actions Secret | Vercel Production | encrypted | Firma de sesión Auth.js |
+| `AUTH_URL` | GitHub Actions Secret | Vercel Production | encrypted | URL canónica del portal |
+| `NEXUS_ALLOWED_USERS` | GitHub Actions Secret | Vercel Production | encrypted | Allowlist de logins |
+| `AUTH_TRUST_HOST` | Definido por workflow | Vercel Production | plain | Proxy/host confiable |
+| `VERCEL_TOKEN` | GitHub Actions Secret | Solo workflow | — | Acceso API Vercel |
+
+La sincronización Preview usa secretos independientes: `AUTH_PREVIEW_GITHUB_ID`, `AUTH_PREVIEW_GITHUB_SECRET`, `AUTH_PREVIEW_SECRET` y `NEXUS_PREVIEW_ALLOWED_USERS`, además de `VERCEL_TOKEN`. No reutiliza secretos OAuth de Production.
+
+## 3. GitHub OAuth App
+
+La GitHub OAuth App debe tener una Homepage URL estable y un callback exacto:
 
 ```text
-GitHub OAuth App
-  └─ Client ID / Client Secret + callback URL
-       │
-       ▼
-GitHub Actions Repository Secrets
-  ├─ Portal Auth Secrets Validation
-  │    └─ valida variables → npm install → npm run check → npm run build
-  │
-  └─ Sync GitHub Secrets to Vercel
-       └─ Vercel REST API (upsert)
-            └─ Vercel Project / Production Environment
-                 └─ nuevo deployment para aplicar los cambios
+${AUTH_URL}/api/auth/callback/github
 ```
 
-GitHub Actions actúa como plano de validación y como origen de configuración. Vercel almacena las variables cifradas de producción y ejecuta el portal. Los valores no deben pasar por commits, archivos versionados, artefactos ni logs.
+La URL debe coincidir con el dominio público del entorno. No usar callbacks de deployment efímero. Preview necesita su propia OAuth App/callback o una estrategia explícita compatible con el proveedor.
 
-## Componentes y responsabilidades
+## 4. Workflows reales del repositorio
 
-| Componente | Responsabilidad |
-|---|---|
-| GitHub OAuth App | Identidad del proveedor OAuth y callback autorizado. |
-| Auth.js | Flujo OAuth, sesión JWT y callback del portal. |
-| `NEXUS_ALLOWED_USERS` | Allowlist de logins GitHub autorizados; autenticarse no implica autorización. |
-| GitHub Actions Secrets | Almacén de entrada para CI y sincronización. |
-| `portal-auth-secrets.yml` | Comprueba presencia de configuración y valida type check/build. |
-| `vercel-env-sync.yml` | Crea o actualiza variables del entorno Production en Vercel. |
-| Vercel | Almacena variables de entorno y sirve deployments del portal. |
+### 4.1 Validación del portal — `.github/workflows/portal-auth-secrets.yml`
 
-## Variables y clasificación
+- Trigger: `push` a `main` cuando cambia `portal/**` o el workflow; también `workflow_dispatch`.
+- Comprueba presencia de `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `AUTH_URL` y `NEXUS_ALLOWED_USERS`.
+- Configura `AUTH_TRUST_HOST=true` en el job.
+- Ejecuta Node.js 22, `npm install`, `npm run check` y `npm run build`.
+- No sincroniza variables a Vercel ni crea un deployment.
 
-| Variable | GitHub Actions Secret | Vercel Production | Tipo en Vercel | Uso |
-|---|---:|---:|---|---|
-| `AUTH_GITHUB_ID` | Sí | Sí | encrypted | Identificador de la OAuth App. |
-| `AUTH_GITHUB_SECRET` | Sí | Sí | encrypted | Credencial privada OAuth. |
-| `AUTH_SECRET` | Sí | Sí | encrypted | Firma/cifrado de sesiones Auth.js. |
-| `AUTH_URL` | Sí | Sí | encrypted | URL canónica pública del portal. |
-| `NEXUS_ALLOWED_USERS` | Sí | Sí | encrypted | Logins permitidos separados por coma. |
-| `AUTH_TRUST_HOST` | No; se define en workflow | Sí | plain | Confianza en el host reenviado por la plataforma. |
-| `VERCEL_TOKEN` | Sí | No | — | Autenticación del workflow ante la API de Vercel. |
+### 4.2 Sincronización Production — `.github/workflows/vercel-env-sync.yml`
 
-Aunque Client ID, AUTH_URL y allowlist no siempre se consideran secretos criptográficos, el flujo los mantiene en GitHub Actions Secrets y los sincroniza como `encrypted` para tener una única fuente operativa y evitar exponer configuración en logs. `AUTH_TRUST_HOST` no es secreto y se define como `plain`.
+- Trigger: `workflow_dispatch`; también `push` a `main` cuando cambia este workflow.
+- Requiere `VERCEL_TOKEN` y los cinco secretos OAuth de Production.
+- Hace upsert de cinco variables OAuth al target `production`.
+- Define `AUTH_TRUST_HOST=true` como variable `plain`.
+- No modifica Preview ni Development.
+- No inicia un deployment automáticamente.
 
-## Configuración inicial paso a paso
+Si se rota o cambia un secreto, ejecutar manualmente el workflow de sincronización. Después, generar un nuevo deployment Production y verificar el login; el upsert por sí solo no cambia las variables que consume un deployment existente.
 
-### 1. Crear o revisar la GitHub OAuth App
+### 4.3 Sincronización Preview — `.github/workflows/vercel-preview-env-sync.yml`
 
-En GitHub abre **Settings → Developer settings → OAuth Apps** y crea o selecciona la aplicación de NEXUS.
+- Trigger: `workflow_dispatch`; también PR hacia `main` cuando cambian el workflow o `PREVIEW-OAUTH-SETUP.md`.
+- Usa los cuatro secrets Preview dedicados y `VERCEL_TOKEN`.
+- Sincroniza solo target `preview`, con `gitBranch=docs/enterprise-completion-review`.
+- Usa el alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` como `AUTH_URL`.
+- No modifica Production y no despliega automáticamente.
 
-Configura:
-- **Homepage URL:** URL estable del portal.
-- **Authorization callback URL:** `<AUTH_URL>/api/auth/callback/github`.
+**Límite de rama:** el callback y los secrets Preview están configurados para `docs/enterprise-completion-review`. Otro branch Preview no queda autenticado automáticamente. Para otro branch se requiere callback OAuth exacto y ampliación revisada del scope; no reutilizar el callback de otro branch.
 
-Para desarrollo local:
-- Homepage: `http://localhost:3000`
-- Callback: `http://localhost:3000/api/auth/callback/github`
+## 5. Configuración inicial o rotación
 
-Para Production, el callback debe usar exactamente el dominio público configurado en `AUTH_URL`. La URL callback no debe contener comodines.
+1. Crear/revisar la OAuth App del entorno y registrar el callback exacto.
+2. Guardar los secretos con los nombres documentados en GitHub Actions Repository Secrets.
+3. Ejecutar **Portal Auth Secrets Validation** y confirmar check/build correctos.
+4. Ejecutar manualmente **Sync GitHub Secrets to Vercel** cuando sea necesario actualizar Production.
+5. Confirmar que el upsert terminó correctamente sin exponer valores.
+6. Crear un nuevo deployment del target correcto.
+7. Probar usuario permitido, usuario no permitido, callback, logout y acceso directo a rutas protegidas.
+8. Registrar workflow run, commit, deployment y resultado sin copiar secretos.
 
-Guarda el Client ID y genera un Client Secret. No pegues credenciales en issues, Pull Requests, chat, documentación ni archivos versionados.
+Para Preview, seguir [Preview OAuth Setup](../operations/PREVIEW-OAUTH-SETUP.md) y usar únicamente los secrets dedicados.
 
-### 2. Preparar los secretos del repositorio
+## 6. Estado operativo comprobado
 
-En GitHub abre:
+- PR #5 integró GitHub OAuth y workflows de validación/sincronización.
+- La sincronización Production fue ejecutada y verificada; el deployment posterior del portal quedó READY y el usuario confirmó el login GitHub y acceso a la documentación.
+- La configuración OAuth Preview se sincronizó para `docs/enterprise-completion-review`; el usuario confirmó que el login Preview funcionaba en ese alias.
+- Estas pruebas validan la autenticación del portal, no identidad ni autorización del backend FastAPI.
+- Los workflows no son una garantía de deployment: verificar siempre el estado real del deployment y su commit.
 
-**Repository → Settings → Secrets and variables → Actions → Repository secrets**
+## 7. Seguridad y recuperación
 
-Crea estos secretos con los nombres exactos:
+- No imprimir secretos, usar `set -x`, volcar el entorno ni adjuntar archivos `.env` a artifacts.
+- Usar un token Vercel con el alcance mínimo necesario y revocarlo cuando deje de necesitarse.
+- Mantener Production y Preview separados.
+- Ante exposición, rotar OAuth Client Secret, `AUTH_SECRET` y `VERCEL_TOKEN`; sincronizar y desplegar de nuevo.
+- Rotar `AUTH_SECRET` invalida sesiones existentes.
+- Para revocar un usuario, quitar su login de la allowlist, sincronizar el entorno correcto y desplegar.
+- No desactivar SSO/Deployment Protection como solución temporal.
+- No declarar sincronización o login verificado por la mera presencia de variables.
 
-1. `AUTH_GITHUB_ID`
-2. `AUTH_GITHUB_SECRET`
-3. `AUTH_SECRET`
-4. `AUTH_URL`
-5. `NEXUS_ALLOWED_USERS`
+## 8. Diagnóstico
 
-Genera un `AUTH_SECRET` robusto, por ejemplo:
-
-```bash
-openssl rand -base64 32
-```
-
-En `NEXUS_ALLOWED_USERS`, usa los logins de GitHub separados por comas, sin asumir que cualquier usuario autenticado está autorizado. Una lista vacía debe denegar el acceso.
-
-Añade también:
-
-6. `VERCEL_TOKEN`
-
-Crea el token desde **Vercel → Account Settings → Tokens** y limita su alcance y duración a lo necesario. El token debe tener acceso al proyecto NEXUS del equipo propietario. No lo guardes en el repositorio, en `.env`, ni lo compartas por chat.
-
-### 3. Configuración local
-
-Desde `portal/`:
-
-```bash
-cp .env.example .env
-```
-
-Completa las variables locales en `portal/.env`. Este archivo es solo para desarrollo y no debe versionarse. Para local, utiliza el callback localhost de la OAuth App correspondiente. Si se utiliza una OAuth App separada para desarrollo y producción, conserva credenciales y callbacks independientes.
-
-Ejecuta:
-
-```bash
-npm install
-npm run check
-npm run build
-npm run dev
-```
-
-### 4. Configurar Vercel
-
-El proyecto Vercel de NEXUS se identifica en el workflow mediante:
-- Project ID: `prj_zp4dm6t9RctaL2mFnFd09Uq4cXEH`
-- Team ID: `team_96QeO7WBav6SI0KEQ5QD70sN`
-
-No cambies esos identificadores salvo que el proyecto o equipo Vercel se migre. La protección SSO/Deployment Protection existente es una capa independiente; no debe deshabilitarse como parte de este procedimiento.
-
-## Workflows de GitHub Actions
-
-### Validación del portal: `.github/workflows/portal-auth-secrets.yml`
-
-Responsabilidades:
-1. Se ejecuta en `push` a `main` cuando cambian archivos de `portal/**` o el propio workflow.
-2. También admite ejecución manual mediante `workflow_dispatch`.
-3. Inyecta los cinco secretos OAuth como variables de entorno del job.
-4. Comprueba que estén presentes sin imprimir sus valores.
-5. Configura Node.js 22.
-6. Instala dependencias.
-7. Ejecuta `npm run check`.
-8. Ejecuta `npm run build`.
-
-Si falta una variable, el job falla mostrando únicamente el nombre de la variable ausente. Este workflow valida y compila; no publica ni sincroniza secretos con Vercel.
-
-### Sincronización Vercel: `.github/workflows/vercel-env-sync.yml`
-
-Responsabilidades:
-1. Se ejecuta manualmente mediante `workflow_dispatch`.
-2. También se ejecuta en `push` a `main` cuando cambia el propio archivo de workflow.
-3. Comprueba la presencia de `VERCEL_TOKEN` y los cinco valores OAuth.
-4. Llama a la API de Vercel para crear o actualizar las variables (`upsert=true`).
-5. Configura los cinco valores OAuth como `encrypted` y `AUTH_TRUST_HOST=true` como `plain`.
-6. Limita el target de las variables a `production`.
-7. Informa del resultado y cantidad de variables sin mostrar sus valores.
-
-El workflow no modifica Preview ni Development. Las URLs de callback OAuth son dependientes del entorno y deben configurarse de forma deliberada; copiar automáticamente el `AUTH_URL` de Production a Preview puede producir callbacks inválidos.
-
-## Procedimiento de publicación
-
-Una vez que los cambios de autenticación y workflows estén integrados en `main`:
-
-1. Confirma que los seis GitHub Actions Secrets están creados.
-2. Ejecuta **Actions → Portal Auth Secrets Validation → Run workflow** y verifica que el job termine correctamente.
-3. Ejecuta **Actions → Sync GitHub Secrets to Vercel → Run workflow**.
-4. Verifica que la sincronización termine correctamente.
-5. Inicia un nuevo deployment de Production en Vercel para que el runtime reciba las variables actualizadas.
-6. Comprueba el login GitHub, callback, acceso de un usuario permitido y denegación de un usuario no incluido en la allowlist.
-7. Verifica el logout y el acceso directo a rutas protegidas.
-
-La sincronización de variables no equivale a un deployment. El workflow actual no inicia automáticamente un nuevo deployment después del upsert.
-
-## Estado operativo y dependencias pendientes
-
-El flujo descrito está implementado en la rama de trabajo asociada al PR **#5 — `feat/docs-github-oauth`**. La integración requiere que dicho PR sea revisado e integrado en `main` antes de que los workflows estén disponibles en la rama de producción.
-
-La configuración del secreto `VERCEL_TOKEN` es una acción manual del administrador del repositorio. Hasta que se cree y agregue:
-- la validación de OAuth puede ejecutarse si los cinco secretos OAuth están presentes;
-- la sincronización Vercel fallará en su validación inicial;
-- no debe afirmarse que las variables están sincronizadas ni que Production fue actualizado.
-
-No se considera completado el despliegue de autenticación hasta que se verifique un deployment posterior a la sincronización y se prueben los flujos de acceso.
-
-## Seguridad, rotación y recuperación
-
-- Nunca imprimas valores de secretos ni uses comandos de depuración que los expandan.
-- No uses `echo $SECRET`, volcados de entorno, `set -x` ni artefactos con archivos de configuración.
-- Mantén `.env` fuera de Git y no incluyas secretos en imágenes Docker.
-- Usa tokens Vercel de mínimo privilegio y revócalos al dejar de necesitarlos.
-- Ante exposición, rota inmediatamente el Client Secret OAuth, `AUTH_SECRET` y `VERCEL_TOKEN`; actualiza los GitHub Actions Secrets y vuelve a ejecutar la sincronización.
-- Rotar `AUTH_SECRET` invalida sesiones existentes; informa de ese efecto operativo.
-- Para revocar a un usuario, retíralo de `NEXUS_ALLOWED_USERS`, sincroniza y despliega de nuevo.
-- Conserva GitHub branch protection y revisiones antes de integrar cambios de autenticación o workflows.
-- No compartas secretos en Pull Request, comentarios, capturas ni mensajes.
-- La protección SSO de Vercel permanece independiente y no debe deshabilitarse para resolver errores OAuth.
-
-## Diagnóstico
-
-| Síntoma | Posible causa | Acción |
+| Síntoma | Causa probable | Acción |
 |---|---|---|
-| Validation workflow indica secreto ausente | Nombre incorrecto o secreto no configurado | Revisar Repository Secrets y coincidencia exacta del nombre. |
-| OAuth devuelve callback mismatch | Callback URL y `AUTH_URL` no coinciden | Corregir Authorization callback URL en GitHub OAuth App. |
-| Login funciona local pero no en Production | Variables no configuradas o deployment anterior | Revisar Production env y generar deployment nuevo. |
-| Sync devuelve HTTP 401/403 | Token inválido, expirado o sin permisos | Rotar/recrear `VERCEL_TOKEN` con acceso al equipo/proyecto. |
-| Sync no encuentra proyecto | Project ID o Team ID incorrectos | Confirmar el proyecto Vercel vinculado antes de editar el workflow. |
-| Usuario autenticado recibe acceso denegado | Login no está en allowlist o variable mal formada | Revisar `NEXUS_ALLOWED_USERS` y volver a sincronizar/desplegar. |
-| Preview no completa OAuth | Callback de Preview no registrado | Definir estrategia OAuth específica para Preview; no copiar ciegamente Production. |
+| Secret ausente | Nombre incorrecto o no configurado | Revisar Repository Secrets sin revelar valores |
+| Callback mismatch | Callback OAuth y `AUTH_URL` distintos | Corregir URL exacta en la OAuth App |
+| Login funciona local, no en Production | Variables o deployment desactualizados | Verificar target Production y crear deployment nuevo |
+| Sync HTTP 401/403 | Token inválido o permisos insuficientes | Rotar token y revisar acceso al proyecto/equipo |
+| Preview callback falla | Branch no coincide con `gitBranch` configurado | Usar OAuth App/callback del branch correspondiente |
+| Usuario autenticado es denegado | Login fuera de allowlist | Revisar allowlist del entorno correcto |
 
-## Referencias internas
+## Referencias
 
-- [Autenticación del portal](./AUTHENTICATION.md)
-- [README del portal](../../../README.md)
-- [GitHub Actions: validación OAuth](../../../../.github/workflows/portal-auth-secrets.yml)
-- [GitHub Actions: sincronización Vercel](../../../../.github/workflows/vercel-env-sync.yml)
-- [Documentación de variables de entorno de Vercel](https://vercel.com/docs/projects/environment-variables)
-- [API de Vercel para crear/actualizar variables](https://vercel.com/docs/rest-api/projects/create-one-or-more-environment-variables)
+- [Portal Authentication](./AUTHENTICATION.md)
+- [Portal README](../../../README.md)
+- [Preview OAuth Setup](../operations/PREVIEW-OAUTH-SETUP.md)
+- [Vercel environment variables](https://vercel.com/docs/projects/environment-variables)
+- [Vercel environment variable API](https://vercel.com/docs/rest-api/projects/create-one-or-more-environment-variables)

@@ -123,7 +123,7 @@ Snapshot de ejecución: project version, mission plan version, agent version, sk
 
 | Perfil | Diseño |
 |---|---|
-| Local MVP | Docker Compose: API, worker, PostgreSQL, Redis, Qdrant, migrator y portal opcional |
+| Local MVP objetivo | Docker Compose objetivo: API, worker, PostgreSQL, Redis, Qdrant, migrator y portal opcional. El Compose observado hoy contiene solo API, PostgreSQL, Redis y Qdrant; worker y migrator siguen pendientes. |
 | VPS single-node | Contenedores separados, TLS reverse proxy, firewall, backups externos y monitorización |
 | Híbrido | Control Plane central; workers y GPU nodes separados; inferencia local/privada |
 | Escala futura | Separación por dominio, colas durables, réplicas, object storage y orquestación cuando métricas lo justifiquen |

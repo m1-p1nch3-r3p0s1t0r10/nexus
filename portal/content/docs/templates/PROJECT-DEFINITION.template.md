@@ -1,5 +1,7 @@
 # Project Definition
 
+**Tipo:** plantilla de trabajo. **Uso:** copiar y completar con datos aprobados; no constituye un artefacto aprobado ni concede permisos.
+
 ## Metadata
 - Project ID:
 - Name:

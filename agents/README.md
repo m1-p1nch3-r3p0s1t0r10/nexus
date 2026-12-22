@@ -1,5 +1,7 @@
 # Catálogo de agentes
 
+**Estado:** catálogo declarativo de referencia; los manifiestos y skills no constituyen procesos ejecutables ni enforcement de permisos.
+
 Los seis manifiestos YAML son definiciones declarativas versionadas; no ejecutan procesos por sí mismos ni conceden permisos efectivos.
 
 - Project Manager: define alcance, entregables y aceptación.

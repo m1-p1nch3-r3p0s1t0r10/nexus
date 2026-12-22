@@ -1,5 +1,7 @@
 # Ciclo de vida
 
+**Estado:** flujo de negocio objetivo; no implica que la orquestación, asignación o ejecución estén implementadas.
+
 ```mermaid
 flowchart TD
  A[Project Definition] --> B[Review]

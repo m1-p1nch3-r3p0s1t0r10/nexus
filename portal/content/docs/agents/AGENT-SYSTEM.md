@@ -1,5 +1,7 @@
 # Sistema de agentes
 
+**Estado:** especificación objetivo; manifiestos y skills declarativos no ejecutan agentes ni hacen cumplir permisos. **Alcance:** identidad, configuración y lifecycle de agentes.
+
 ## Definición
 Agente = identidad de ejecución versionada con rol, propósito, instrucciones, capacidades, skills, modelo, tools, permisos, límites, schemas de entrada/salida y política de memoria. No es autoridad del sistema ni puede autoampliar permisos.
 

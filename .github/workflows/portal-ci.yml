@@ -28,6 +28,19 @@ jobs:
       - name: Run platform tests
         run: python -m pytest -q
 
+  documentation:
+    name: Documentation integrity audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Markdown links, anchors, index and glossary
+        run: python scripts/audit_docs.py --check-external
+
   portal:
     name: Next.js documentation portal
     runs-on: ubuntu-latest

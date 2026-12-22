@@ -1,5 +1,7 @@
 # Contrato de agente
 
+**Estado:** contrato lógico objetivo; schemas ejecutables, validación runtime y SDK pendientes. **Alcance:** intercambio de entrada/salida de un agente.
+
 ## Input
 ```json
 {
@@ -7,7 +9,7 @@
   "project_id":"uuid", "project_version_id":"uuid",
   "agent_id":"uuid", "agent_version_id":"uuid",
   "objective":"string", "instructions":"string", "context":[],
-  "allowed_tools":[],
+  "tool_grants":[],
   "constraints":{"max_iterations":8,"timeout_seconds":300,"max_input_tokens":20000,"max_output_tokens":4000,"max_cost_usd":1.0},
   "acceptance_criteria":[]
 }
@@ -23,7 +25,7 @@
 ```
 
 ## Reglas
-Runtime valida input/output. Campos críticos desconocidos se rechazan. Salidas son no confiables. Agente no determina estado final. Kernel verifica contrato y criterios. No incluir secretos ni datos innecesarios en contexto.
+Runtime valida input/output. Campos críticos desconocidos se rechazan. Salidas son no confiables. Agente no determina estado final. Kernel verifica contrato y criterios. Los `tool_grants` son emitidos por NEXUS, acotados a ejecución y se revalidan por invocación; no son permisos autoasignados por el agente. No incluir secretos ni datos innecesarios en contexto.
 
 ## Frontera de runtime
 

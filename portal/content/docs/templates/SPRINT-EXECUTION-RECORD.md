@@ -1,5 +1,7 @@
 # Registro de ejecución de sprint
 
+**Tipo:** plantilla de trabajo. **Uso:** copiar y completar con datos aprobados; no constituye un artefacto aprobado ni concede permisos.
+
 - Sprint: `Sxx — nombre`
 - Periodo: `YYYY-MM-DD` a `YYYY-MM-DD`
 - Responsable: `rol/persona`

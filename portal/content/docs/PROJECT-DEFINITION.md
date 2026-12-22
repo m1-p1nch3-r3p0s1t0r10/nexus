@@ -1,7 +1,7 @@
 # NEXUS AI — Definición integral del proyecto
 
 **Estado:** visión objetivo y especificación evolutiva. Este documento no afirma que todas las capacidades estén implementadas.  
-**Versión documental:** 2.1.
+**Versión documental:** 2.2. **Estado del código:** consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md), que se actualiza contra commits y pruebas observados.
 
 ## 1. Resumen ejecutivo
 
@@ -98,7 +98,7 @@ Identidad, RBAC/ABAC, Policy Engine, approvals, audit trail, cuotas, clasificaci
 ### Experience & Developer Platform
 Portal documental, dashboard operativo, consola de proyectos/agentes/misiones, SDK Python/TypeScript, CLI, API versionada, webhooks y extensiones.
 
-## 9. Arquitectura y stack confirmado
+## 9. Arquitectura de referencia y decisiones de stack
 
 - Monorepo único.
 - Python + FastAPI para backend inicial.
@@ -110,6 +110,8 @@ Portal documental, dashboard operativo, consola de proyectos/agentes/misiones, S
 - Adaptadores para modelos, frameworks, runtimes y tools.
 - Kernel como autoridad única de estado.
 - Denegación por defecto y approvals según riesgo.
+
+Las responsabilidades de Redis (colas/coordinación/caché) y Qdrant (índices vectoriales) describen la arquitectura objetivo. En el baseline actual ambos servicios están en Compose y se verifican mediante health checks; no hay colas de dominio en Redis ni embeddings/retrieval vectorial en Qdrant.
 
 ### Opciones futuras sujetas a ADR
 Motor durable de workflows; adaptadores de proveedores; motor de políticas; object storage S3-compatible; observabilidad; proveedor OIDC; nodos GPU; Kubernetes solo si escala y operación lo justifican. Ningún framework de agentes es obligatorio. La primera implementación de runtime será nativa y neutral; un framework externo solo podrá incorporarse mediante adapter conforme.

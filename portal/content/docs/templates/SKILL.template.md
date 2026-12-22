@@ -1,5 +1,7 @@
 # Skill: <name>
 
+**Tipo:** plantilla de trabajo. **Uso:** copiar y completar con datos aprobados; no constituye un artefacto aprobado ni concede permisos.
+
 ## Purpose
 ## When to use / When not to use
 ## Prerequisites

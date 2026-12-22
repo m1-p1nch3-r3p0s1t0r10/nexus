@@ -1,5 +1,7 @@
 # Modelo de dominio
 
+**Estado:** modelo conceptual objetivo; no todos los agregados o invariantes están representados en el esquema actual.
+
 ## Entidades principales
 - **Project:** contenedor de objetivos, alcance, restricciones y configuración.
 - **ProjectVersion:** snapshot inmutable de una definición publicada.

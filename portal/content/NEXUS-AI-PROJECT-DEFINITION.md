@@ -1,83 +1,59 @@
-# NEXUS AI — Definición integral del proyecto
+# NEXUS AI — Documento maestro de navegación (referencia histórica)
 
-> Documento maestro de navegación. La especificación mantenible se encuentra dividida en documentos especializados dentro de `docs/`.
+**Estado:** documento heredado de definición inicial. No usar como fuente normativa para arquitectura, roadmap, backlog ni estado de implementación. La documentación especializada actual está indexada en [Document Index](docs/DOCUMENT-INDEX.md).
 
 ## Propósito
-NEXUS AI es una plataforma modular para coordinar proyectos realizados por personas y agentes de IA. Convierte objetivos en misiones y tareas, asigna agentes especializados, controla ejecuciones, valida resultados y conserva memoria institucional.
 
-## Decisiones técnicas aprobadas
+NEXUS AI es una plataforma modular para coordinar proyectos realizados por personas y agentes de IA. Su visión integra Project OS, Agent OS y Execution OS bajo la autoridad del Kernel, con contratos y adaptadores neutrales a frameworks.
+
+## Decisiones vigentes
+
 - Monorepo único.
-- Backend Python + FastAPI.
-- PostgreSQL como fuente de verdad; Redis para coordinación/caché efímera; Qdrant para índices vectoriales reconstruibles.
-- Docker Compose local primero.
-- Prioridad de implementación: Kernel + Agent Manager + Task Manager.
-- Proveedores de modelos, frameworks, runtimes y conectores mediante adaptadores.
-- Sin Kubernetes en el MVP.
+- Python + FastAPI como backend inicial.
+- PostgreSQL como fuente canónica; Redis para coordinación efímera; Qdrant como índice vectorial derivado.
+- Docker Compose primero para desarrollo local; Kubernetes no es requisito del MVP.
+- Kernel como autoridad única sobre estado de dominio.
+- Arquitectura independiente de frameworks de agentes; Native Runtime neutral como referencia futura y frameworks externos como adapters opcionales.
+- Seguridad deny-by-default y permisos/approvals gobernados por NEXUS.
 
-## Arquitectura
-Tres planos:
-1. **Control Plane:** API, Kernel, Project Manager, Agent Manager, Mission/Task Manager, Policy Engine y Audit Manager.
-2. **Execution Plane:** Execution Manager, Orchestrator, workers, Runtime Adapters y Tool Manager.
-3. **Intelligence Plane:** Model Gateway, Memory Manager, embeddings y recuperación semántica.
+La fuente normativa de decisiones es [ADRs](docs/architecture/ADRS.md), especialmente ADR-008.
 
-El Kernel es la autoridad sobre estados, contratos y políticas. Los agentes proponen acciones y resultados; no modifican directamente el estado global ni amplían sus permisos.
+## Arquitectura objetivo
 
-## Dominio
-Project y ProjectVersion; Agent y AgentVersion; Mission; Task y TaskDependency; Execution y ExecutionAttempt; Artifact; MemoryRecord; Tool; Approval; Policy; AuditEvent.
+La arquitectura lógica contempla:
+1. **Control Plane:** API, Kernel, proyectos, agentes, misiones, tareas, políticas, approvals, eventos y auditoría.
+2. **Execution Plane:** scheduler, workers, adapters, sandbox, tools y artefactos.
+3. **Intelligence Plane:** Model Gateway, memoria, embeddings, retrieval y proveedores de modelos.
 
-Las dependencias de tareas forman un DAG. Cada ejecución fija la versión del agente y la configuración efectiva. Las acciones externas requieren autorización y, según el riesgo, aprobación humana.
+Estos planos son objetivo arquitectónico; no implican que todos sus componentes existan en el código.
 
-## Agentes iniciales
-- Project Manager: definición y alcance del proyecto.
-- Planner: descomposición en misiones y DAG de tareas.
-- Researcher: investigación con fuentes y procedencia.
-- Developer: implementación en workspace autorizado.
-- Reviewer: validación basada en criterios y evidencia.
-- Memory Curator: clasificación y consolidación de memoria.
+## Agentes de referencia
 
-## Seguridad
-Denegación por defecto, mínimo privilegio, separación de funciones, validación de schemas, sandbox, secretos por referencia, límites de coste/tiempo/tokens/iteraciones, auditoría y aprobación humana para acciones sensibles. Prompts, resultados de modelos, documentos y datos externos son contenido no confiable.
+- Project Manager
+- Planner
+- Researcher
+- Developer
+- Reviewer
+- Memory Curator
 
-## Memoria
-PostgreSQL conserva los registros canónicos y su procedencia. Qdrant es un índice reconstruible y Redis es efímero. Los registros incluyen tipo, alcance, fuente, confianza, sensibilidad y retención. La recuperación siempre aplica permisos antes de devolver contenido.
+Los manifiestos son declarativos y no ejecutan agentes por sí mismos.
 
-## Roadmap
-1. Foundation & Kernel.
-2. Project Definition.
-3. Agent Registry.
-4. Mission & Task Manager.
-5. Memory System.
-6. Runtime & Workers.
-7. Multi-agent Orchestration.
-8. Model Gateway.
-9. Tools & Governance.
-10. Observability.
-11. Dashboard & SDK.
-12. Hardening & Release.
+## Documentación normativa
 
-## Índice de especificación
 - [Project Charter](docs/PROJECT-CHARTER.md)
-- [Requisitos del producto](docs/PRODUCT-REQUIREMENTS.md)
-- [Matriz de trazabilidad](docs/REQUIREMENT-TRACEABILITY.md)
-- [Arquitectura del sistema](docs/architecture/SYSTEM-ARCHITECTURE.md)
-- [Stack técnico](docs/architecture/TECHNICAL-STACK.md)
+- [Project Definition](docs/PROJECT-DEFINITION.md)
+- [Product Requirements](docs/PRODUCT-REQUIREMENTS.md)
+- [Capability Catalog](docs/PRODUCT-CAPABILITY-CATALOG.md)
+- [Requirement Traceability](docs/REQUIREMENT-TRACEABILITY.md)
+- [Document Index](docs/DOCUMENT-INDEX.md)
+- [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md)
 - [ADRs](docs/architecture/ADRS.md)
-- [Modelo de dominio](docs/domain/DOMAIN-MODEL.md)
-- [Ciclo de vida](docs/domain/LIFECYCLE.md)
-- [Sistema de agentes](docs/agents/AGENT-SYSTEM.md)
-- [Catálogo de agentes](docs/agents/AGENT-CATALOG.md)
-- [Contrato de agente](docs/agents/AGENT-CONTRACT.md)
-- [Skills](docs/agents/SKILLS-SYSTEM.md)
-- [Memoria](docs/memory/MEMORY-ARCHITECTURE.md)
-- [Seguridad y políticas](docs/governance/SECURITY-AND-POLICIES.md)
-- [Tools y MCP](docs/governance/TOOLS-AND-MCP.md)
-- [Estándares API](docs/api/API-STANDARDS.md)
-- [Despliegue](docs/operations/DEPLOYMENT.md)
-- [Observabilidad](docs/operations/OBSERVABILITY.md)
-- [Roadmap](docs/delivery/ROADMAP.md)
-- [Definition of Done](docs/delivery/DEFINITION-OF-DONE.md)
-- [Referencia de capacidades de asistente](docs/reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md)
-- [Plantillas](docs/templates/)
+- [Architecture Invariants](docs/architecture/ARCHITECTURE-INVARIANTS.md)
+- [Implementation Status](docs/implementation/IMPLEMENTATION-STATUS.md)
+- [Delivery Roadmap](docs/delivery/ROADMAP.md)
+- [Sprint Backlog](docs/implementation/SPRINT-BACKLOG.md)
+- [Glossary](docs/GLOSSARY.md)
 
-## Estado de implementación
-Esta definición describe el producto objetivo; no implica que todos los módulos estén implementados. Los requisitos empiezan como `planned` y sólo pasan a `verified` con evidencia reproducible.
+## Regla de estado
+
+La arquitectura describe el destino. El código, las pruebas y la evidencia asociada determinan qué está implementado y verificado. Consultar siempre [Implementation Status](docs/implementation/IMPLEMENTATION-STATUS.md) antes de asumir disponibilidad.

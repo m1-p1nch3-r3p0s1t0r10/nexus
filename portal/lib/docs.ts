@@ -4,9 +4,24 @@ import path from "node:path";
 const DOCS_ROOT = path.join(process.cwd(), "content", "docs");
 export type DocItem = { slug: string; title: string; category: string; categoryLabel: string; description: string };
 const CATEGORY_LABELS: Record<string, string> = {
-  "": "General", agents: "Agentes", api: "API", architecture: "Arquitectura",
-  delivery: "Entrega", domain: "Dominio", governance: "Gobernanza", implementation: "Implementación",
-  memory: "Memoria", operations: "Operaciones", reference: "Referencia", templates: "Plantillas"
+  "": "General",
+  agents: "Agentes",
+  api: "API",
+  architecture: "Arquitectura",
+  delivery: "Entrega",
+  domain: "Dominio",
+  execution: "Ejecución",
+  governance: "Gobernanza",
+  implementation: "Implementación",
+  intelligence: "Inteligencia",
+  memory: "Memoria",
+  operations: "Operaciones",
+  platform: "Plataforma",
+  product: "Producto",
+  quality: "Calidad",
+  reference: "Referencia",
+  requirements: "Requisitos",
+  templates: "Plantillas"
 };
 function titleFromFilename(filename: string) {
   return filename.replace(/\.md$/i, "").replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());

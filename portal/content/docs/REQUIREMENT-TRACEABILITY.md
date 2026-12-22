@@ -1,32 +1,37 @@
 # Matriz de trazabilidad
 
-**Regla:** esta matriz enlaza requisitos con entregas y evidencia esperada. No indica que un sprint o capacidad esté terminado. La evidencia real debe registrar commit, workflow, entorno y resultado.
+**Commit de referencia para el estado:** `34130347f910a08b0860b5012a3b7d779b1c56d2`.  
+**Regla:** esta matriz enlaza requisitos con entregas y evidencia esperada. El estado observado no equivale al cierre de sprint ni a aprobación de producción. La fuente técnica detallada es [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
 
-| Requisito/capacidad | Dominio | Sprint objetivo | Evidencia de aceptación |
-|---|---|---:|---|
-| FR-PRJ | Project | S02 | API, migraciones, snapshots y pruebas |
-| FR-AGT | Agent | S03 | Manifiestos, versionado, schema y publicación |
-| FR-TSK | Mission/Task | S04 | DAG, estados, asignación y retries |
-| FR-MEM / FR-GOV-005 | Memory/Data | S05 | Scope, provenance, clasificación, retención y borrado |
-| FR-EXE-005/006 | Runtime | S06 | Schemas, Native Runtime, adapter y suite de conformidad |
-| FR-EXE-007/008 | Execution | S06–S07 | Worker, lease, fencing, sandbox y recuperación |
-| FR-TOL | Tool | S09 | Schemas, policy, idempotencia y audit |
-| FR-GOV-001/002/004/006 | Governance | S09/S12 | Audit, deny-by-default, approvals y tests cross-tenant |
-| FR-QLT | Quality | S10 | Datasets, rúbricas, regresión y safety tests |
-| FR-OBS / FR-OPS | Operations | S10/S12 | Métricas, trazas, alertas, restore drill y runbooks |
-| FR-UX / FR-DEV | Experience | S11 | Flujos UI/SDK/CLI y pruebas de autorización |
-| NFR | Cross-cutting | S01–S12 | Evidencia por requisito y release gate |
-| Data governance | Privacy | S05/S12 | Matriz de clasificación, retención y borrado coordinado |
-| API/event contracts | Platform | S01/S07/S11 | OpenAPI, schemas, compatibilidad, dedupe y webhook tests |
-| Integration lifecycle | Extensibility | S06–S11 | Descriptor, SBOM, conformidad, security review y disable plan |
+| Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / brecha principal |
+|---|---|---:|---|---|
+| FR-PRJ | Project | S02 | `partial` | API crea/lista/consulta proyectos; no hay versiones inmutables, update/archive ni ownership por tenant. |
+| FR-AGT | Agent | S03 | `partial` | Manifiestos declarativos y Agent Definitions básicas; no hay ciclo completo de versionado/publicación/evaluación. |
+| FR-TSK | Mission/Task | S04 | `partial` | API de misión/tarea, transiciones y dependencias básicas; no hay detección de ciclos, orden topológico, plan versionado ni lifecycle de misión. |
+| FR-MEM / FR-GOV-005 | Memory/Data | S05 | `partial` | Almacenamiento relacional y búsqueda textual; embeddings, ACL, provenance completo, retención y borrado coordinado pendientes. |
+| FR-EXE-005/006 | Runtime | S06 | `planned` | No se encontró Native Runtime, SPI ejecutable ni adapters conformes. |
+| FR-EXE-007/008 | Execution | S06–S07 | `planned` | No hay workers, leases, fencing, sandbox ni recuperación durable. El bloqueo de fila de Task no sustituye estos controles. |
+| FR-TOL | Tool | S09 | `planned` | No existe Tool Registry con ejecución gobernada, Policy Enforcement ni adapters MCP operativos. |
+| FR-GOV-001 | Audit | S01/S09 | `partial` | Hay registros DomainEvent relacionales para operaciones seleccionadas; no hay auditoría append-only completa ni Outbox/dispatcher. |
+| FR-GOV-002 | Policy | S09 | `planned` | Deny-by-default está especificado, pero no se encontró enforcement backend por invocación. |
+| FR-GOV-004 | Approval | S09 | `planned` | No existe workflow de approvals implementado. |
+| FR-GOV-006 | Tenant isolation | S05/S09/S12 | `planned` | No hay organización/tenant enforcement ni pruebas negativas cross-tenant. |
+| FR-QLT | Quality | S10 | `planned` | CI ejecuta pruebas de plataforma y build del portal; no hay datasets/rúbricas ni evaluación continua de agentes. |
+| FR-OBS / FR-OPS | Operations | S10/S12 | `partial` | Existe un health agregado de dependencias; trazas, SLI/SLO medidos, alertas, backups y restore drills no están verificados. |
+| FR-UX / FR-DEV | Experience | S11 | `partial` | Portal documental Next.js disponible; dashboard operativo, SDK y CLI no implementados. |
+| NFR | Cross-cutting | S01–S12 | `partial` | La suite CI actual y la configuración local cubren una parte; seguridad, fiabilidad, aislamiento, rendimiento y recuperación requieren evidencia adicional por NFR. |
+| Data governance | Privacy | S05/S12 | `planned` | Existe especificación de clasificación, provenance, retención y borrado; no hay enforcement completo ni revisión jurídica por mercado. |
+| API/event contracts | Platform | S01/S07/S11 | `partial` | Hay rutas y registros de eventos básicos; paginación por cursor, correlation ID, idempotency, Outbox, schemas versionados y webhooks firmados pendientes. |
+| Integration lifecycle | Extensibility | S06–S11 | `planned` | No hay descriptor/conformance/security lifecycle ejecutable para extensiones. |
 
 ## Estados de trazabilidad
 
 - `unmapped`: requisito sin componente o entrega asignada.
-- `planned`: asignación definida, sin trabajo iniciado.
-- `in_progress`: existe PR/rama o trabajo activo.
-- `implemented`: código integrado.
+- `planned`: asignación definida, sin implementación demostrable.
+- `in_progress`: existe PR/rama o trabajo activo con alcance identificable.
+- `partial`: existe una parte, faltan criterios del requisito.
+- `implemented`: código integrado que satisface el alcance definido, aún sin verificación completa.
 - `verified`: criterios probados con evidencia reproducible.
 - `blocked`: impedimento y condición de desbloqueo documentados.
 
-La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura.
+La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.

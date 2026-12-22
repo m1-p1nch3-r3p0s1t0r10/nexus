@@ -20,7 +20,7 @@ Este documento convierte las decisiones arquitectónicas en reglas comprobables.
 - Para entrega fiable a procesos externos, escribir el mensaje outbox en la transacción de negocio. Un dispatcher entrega después con semántica al menos una vez; consumidores deduplican.
 - Redis puede perderse y reconstruirse. Ninguna operación se considera persistida si solo existe en Redis.
 - Qdrant es un índice derivado. Su indisponibilidad no debe borrar ni invalidar el registro canónico.
-- Alembic es el mecanismo de evolución del esquema en entornos compartidos. `create_all` solo es una comodidad local explícitamente habilitada.
+- **Objetivo normativo:** Alembic debe ser el mecanismo de evolución del esquema en entornos compartidos, con migraciones revisadas y pruebas de upgrade. **Estado observado:** el repositorio inspeccionado declara la dependencia Alembic, pero no contiene configuración ni scripts de migración; el startup actual ejecuta `Base.metadata.create_all()` sin un control de entorno. Esto es una brecha que debe cerrarse antes de compartir o desplegar el backend. `create_all` no sustituye migraciones.
 
 ## 3. Identidad, tenant y autorización
 

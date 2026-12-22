@@ -1,6 +1,17 @@
 # Release gates y criterios de promoción
 
-**Regla:** un sprint terminado no equivale a una release lista para producción. Cada gate requiere evidencia reproducible asociada a un commit.
+**Regla:** un sprint terminado no equivale a una release lista para producción. Cada gate requiere evidencia reproducible asociada a un commit. La ejecución de CI del portal o de pruebas de API no aprueba automáticamente un gate completo.
+
+## Estado observado al 22 de diciembre de 2026
+
+- **Gate 0 — Desarrollo local:** no aprobado. El baseline usa create_all() al iniciar y no contiene configuración ni scripts de migración Alembic; faltan evidencias de arranque limpio desde volúmenes nuevos y de migración desde una versión soportada.
+- **Gate 1 — Control Plane MVP:** no aprobado. El registro de eventos y transiciones básicas existe, pero la detección de ciclos, la idempotencia concurrente, la paginación y otras condiciones siguen pendientes.
+- **Gate 2 — Ejecución segura:** no iniciado; no hay workers/sandbox implementados.
+- **Gate 3 — Gobierno y multi-tenancy:** no iniciado; no hay authz backend, aislamiento tenant ni approvals efectivos.
+- **Gate 4 — Operación:** no iniciado; no hay restore drill, observabilidad end-to-end ni runbooks verificados para backend.
+- **Gate 5 — Producción:** no aprobado. El portal documental está desplegado en Vercel; esto no significa que el backend sea productivo.
+
+Estos estados se basan en la inspección documentada en [Implementation Status](../implementation/IMPLEMENTATION-STATUS.md). Deben actualizarse con evidencia nueva, no por inferencia.
 
 ## Gate 0 — Desarrollo local
 

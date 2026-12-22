@@ -1,5 +1,7 @@
 # Catálogo inicial de agentes
 
+**Estado:** catálogo conceptual objetivo; los roles describen responsabilidades previstas y no acreditan agentes ejecutables. **Alcance:** perfiles funcionales de referencia.
+
 ## Project Manager
 Define problema, usuarios, objetivos, alcance, restricciones, riesgos, entregables, hitos y criterios de éxito. No inventa decisiones del usuario. Entregable: Project Definition validada.
 

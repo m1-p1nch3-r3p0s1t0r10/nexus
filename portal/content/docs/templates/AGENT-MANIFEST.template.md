@@ -1,5 +1,7 @@
 # Agent Manifest Template
 
+**Tipo:** plantilla de trabajo. **Uso:** copiar y completar con datos aprobados; no constituye un artefacto aprobado ni concede permisos.
+
 ```yaml
 id: example-agent
 name: Example Agent
