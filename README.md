@@ -51,6 +51,16 @@ Portal: see portal/README.md.
 
 The Compose file binds service ports to localhost for local development. Do not expose the API or its dependencies to the Internet.
 
+## Documentation quality gate
+
+The documentation integrity audit runs in GitHub Actions and can be executed locally:
+
+~~~powershell
+python scripts/audit_docs.py
+~~~
+
+It validates relative Markdown links, anchors, index coverage and glossary auto-link terms. Document ownership and review status are tracked in [Document Control Register](portal/content/docs/governance/DOCUMENT-CONTROL-REGISTER.md). A passing automated check does not replace semantic review or external URL verification.
+
 ## Tests
 
 ~~~powershell
