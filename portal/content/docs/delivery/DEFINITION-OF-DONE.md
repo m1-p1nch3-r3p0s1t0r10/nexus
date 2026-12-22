@@ -1,5 +1,7 @@
 # Definition of Done
 
+**Estado:** criterio normativo de aceptación para futuras entregas; no certifica retrospectivamente los sprints anteriores.
+
 Una entrega no está terminada por existir código.
 
 ## Producto
