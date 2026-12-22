@@ -21,8 +21,8 @@
 | Tecnología | Responsabilidad | No debe ser |
 |---|---|---|
 | PostgreSQL | Fuente de verdad, entidades, estados, auditoría | Sustituida por caché |
-| Redis | Locks, colas efímeras, caché, coordinación | Única copia de estado |
-| Qdrant | Índices vectoriales y recuperación semántica | Fuente canónica |
+| Redis | Objetivo: coordinación/caché efímera; uso actual: comprobación de health, sin colas ni locks de dominio | Única copia de estado |
+| Qdrant | Objetivo: índices vectoriales/retrieval; uso actual: comprobación de health, sin embeddings ni consultas vectoriales de negocio | Fuente canónica |
 
 ## Despliegue inicial
 El Compose actual orquesta la API FastAPI y las dependencias PostgreSQL, Redis y Qdrant. No incluye workers ni servicio de migraciones. Los workers y el servicio migrator pertenecen a la topología objetivo y requieren implementación. La GPU es opcional para el Kernel. Los proveedores de modelos locales o comerciales se conectan mediante Model Gateway y pueden requerir credenciales/costes externos.
