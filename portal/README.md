@@ -24,7 +24,7 @@ Completa .env:
 - AUTH_TRUST_HOST=true: confianza en el host reenviado por proxy/plataforma.
 - NEXUS_ALLOWED_USERS: logins GitHub autorizados separados por coma. Si está vacío, el acceso se deniega.
 
-En GitHub configura el callback como <AUTH_URL>/api/auth/callback/github. Para local: http://localhost:3000/api/auth/callback/github.
+En GitHub configura el callback como `${AUTH_URL}/api/auth/callback/github`. Para local: http://localhost:3000/api/auth/callback/github.
 
 ## Ejecutar localmente
 
