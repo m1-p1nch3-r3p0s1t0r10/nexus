@@ -86,6 +86,7 @@ Este índice distingue documentos normativos, especificaciones objetivo, inventa
 - [Glossary](GLOSSARY.md): acrónimos y términos técnicos; el portal enlaza los términos configurados en MarkdownContent.
 - [Documentation Review](DOCUMENTATION-REVIEW.md): hallazgos y evolución de auditorías.
 - [Documentation Standards](governance/DOCUMENTATION-STANDARDS.md): jerarquía, estados, trazabilidad y revisión.
+- [Document Control Register](governance/DOCUMENT-CONTROL-REGISTER.md): responsables funcionales, clasificación y estado de revisión de cada documento.
 - [Repository Changelog](../../../CHANGELOG.md): historial de cambios del repositorio.
 
 La carpeta implementation conserva tanto el inventario actual como documentos heredados; cada documento se etiqueta según su alcance. El portal documental no es el dashboard operativo.
