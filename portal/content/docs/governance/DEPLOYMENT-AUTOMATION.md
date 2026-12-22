@@ -31,7 +31,7 @@ GitHub Actions actúa como plano de validación y como origen de configuración.
 |---|---|
 | GitHub OAuth App | Identidad del proveedor OAuth y callback autorizado. |
 | Auth.js | Flujo OAuth, sesión JWT y callback del portal. |
-| `GITHUB_ALLOWED_USERS` | Allowlist de logins GitHub autorizados; autenticarse no implica autorización. |
+| `NEXUS_ALLOWED_USERS` | Allowlist de logins GitHub autorizados; autenticarse no implica autorización. |
 | GitHub Actions Secrets | Almacén de entrada para CI y sincronización. |
 | `portal-auth-secrets.yml` | Comprueba presencia de configuración y valida type check/build. |
 | `vercel-env-sync.yml` | Crea o actualiza variables del entorno Production en Vercel. |
@@ -41,11 +41,11 @@ GitHub Actions actúa como plano de validación y como origen de configuración.
 
 | Variable | GitHub Actions Secret | Vercel Production | Tipo en Vercel | Uso |
 |---|---:|---:|---|---|
-| `GITHUB_CLIENT_ID` | Sí | Sí | encrypted | Identificador de la OAuth App. |
-| `GITHUB_CLIENT_SECRET` | Sí | Sí | encrypted | Credencial privada OAuth. |
+| `AUTH_GITHUB_ID` | Sí | Sí | encrypted | Identificador de la OAuth App. |
+| `AUTH_GITHUB_SECRET` | Sí | Sí | encrypted | Credencial privada OAuth. |
 | `AUTH_SECRET` | Sí | Sí | encrypted | Firma/cifrado de sesiones Auth.js. |
 | `AUTH_URL` | Sí | Sí | encrypted | URL canónica pública del portal. |
-| `GITHUB_ALLOWED_USERS` | Sí | Sí | encrypted | Logins permitidos separados por coma. |
+| `NEXUS_ALLOWED_USERS` | Sí | Sí | encrypted | Logins permitidos separados por coma. |
 | `AUTH_TRUST_HOST` | No; se define en workflow | Sí | plain | Confianza en el host reenviado por la plataforma. |
 | `VERCEL_TOKEN` | Sí | No | — | Autenticación del workflow ante la API de Vercel. |
 
@@ -77,11 +77,11 @@ En GitHub abre:
 
 Crea estos secretos con los nombres exactos:
 
-1. `GITHUB_CLIENT_ID`
-2. `GITHUB_CLIENT_SECRET`
+1. `AUTH_GITHUB_ID`
+2. `AUTH_GITHUB_SECRET`
 3. `AUTH_SECRET`
 4. `AUTH_URL`
-5. `GITHUB_ALLOWED_USERS`
+5. `NEXUS_ALLOWED_USERS`
 
 Genera un `AUTH_SECRET` robusto, por ejemplo:
 
@@ -89,7 +89,7 @@ Genera un `AUTH_SECRET` robusto, por ejemplo:
 openssl rand -base64 32
 ```
 
-En `GITHUB_ALLOWED_USERS`, usa los logins de GitHub separados por comas, sin asumir que cualquier usuario autenticado está autorizado. Una lista vacía debe denegar el acceso.
+En `NEXUS_ALLOWED_USERS`, usa los logins de GitHub separados por comas, sin asumir que cualquier usuario autenticado está autorizado. Una lista vacía debe denegar el acceso.
 
 Añade también:
 
@@ -186,7 +186,7 @@ No se considera completado el despliegue de autenticación hasta que se verifiqu
 - Usa tokens Vercel de mínimo privilegio y revócalos al dejar de necesitarlos.
 - Ante exposición, rota inmediatamente el Client Secret OAuth, `AUTH_SECRET` y `VERCEL_TOKEN`; actualiza los GitHub Actions Secrets y vuelve a ejecutar la sincronización.
 - Rotar `AUTH_SECRET` invalida sesiones existentes; informa de ese efecto operativo.
-- Para revocar a un usuario, retíralo de `GITHUB_ALLOWED_USERS`, sincroniza y despliega de nuevo.
+- Para revocar a un usuario, retíralo de `NEXUS_ALLOWED_USERS`, sincroniza y despliega de nuevo.
 - Conserva GitHub branch protection y revisiones antes de integrar cambios de autenticación o workflows.
 - No compartas secretos en Pull Request, comentarios, capturas ni mensajes.
 - La protección SSO de Vercel permanece independiente y no debe deshabilitarse para resolver errores OAuth.
@@ -200,7 +200,7 @@ No se considera completado el despliegue de autenticación hasta que se verifiqu
 | Login funciona local pero no en Production | Variables no configuradas o deployment anterior | Revisar Production env y generar deployment nuevo. |
 | Sync devuelve HTTP 401/403 | Token inválido, expirado o sin permisos | Rotar/recrear `VERCEL_TOKEN` con acceso al equipo/proyecto. |
 | Sync no encuentra proyecto | Project ID o Team ID incorrectos | Confirmar el proyecto Vercel vinculado antes de editar el workflow. |
-| Usuario autenticado recibe acceso denegado | Login no está en allowlist o variable mal formada | Revisar `GITHUB_ALLOWED_USERS` y volver a sincronizar/desplegar. |
+| Usuario autenticado recibe acceso denegado | Login no está en allowlist o variable mal formada | Revisar `NEXUS_ALLOWED_USERS` y volver a sincronizar/desplegar. |
 | Preview no completa OAuth | Callback de Preview no registrado | Definir estrategia OAuth específica para Preview; no copiar ciegamente Production. |
 
 ## Referencias internas
