@@ -1,7 +1,7 @@
 # NEXUS AI — Definición integral del proyecto
 
-**Estado:** visión objetivo y especificación evolutiva. Este documento no afirma que todas las capacidades estén implementadas.
-**Versión documental:** 2.0.
+**Estado:** visión objetivo y especificación evolutiva. Este documento no afirma que todas las capacidades estén implementadas.  
+**Versión documental:** 2.1.
 
 ## 1. Resumen ejecutivo
 
@@ -32,7 +32,7 @@ Los equipos que usan múltiples modelos y automatizaciones suelen tener prompts 
 2. Administrar agentes como artefactos versionados, no como prompts sueltos.
 3. Descomponer objetivos en misiones y DAG de tareas.
 4. Ejecutar tareas con límites, aislamiento, identidad y trazabilidad.
-5. Integrar modelos hosted y locales mediante un gateway.
+5. Integrar modelos locales y hosted mediante un gateway.
 6. Proporcionar memoria documental y semántica con ACL y provenance.
 7. Gobernar herramientas, conectores y acciones externas.
 8. Incorporar approvals humanos según riesgo.
@@ -106,13 +106,13 @@ Portal documental, dashboard operativo, consola de proyectos/agentes/misiones, S
 - Redis para colas, coordinación y caché efímera.
 - Qdrant para índices vectoriales reconstruibles.
 - Docker Compose para desarrollo y MVP local.
-- Next.js para portal y futura consola.
+- Next.js para portal documental y futura consola.
 - Adaptadores para modelos, frameworks, runtimes y tools.
 - Kernel como autoridad única de estado.
 - Denegación por defecto y approvals según riesgo.
 
 ### Opciones futuras sujetas a ADR
-Temporal u otro motor durable; LiteLLM u otro adapter; LangGraph u otro runtime; OPA u otro motor de políticas; object storage S3-compatible; OpenTelemetry y backend de métricas; proveedor OIDC; nodos GPU; Kubernetes sólo si escala y operación lo justifican.
+Motor durable de workflows; adaptadores de proveedores; motor de políticas; object storage S3-compatible; observabilidad; proveedor OIDC; nodos GPU; Kubernetes solo si escala y operación lo justifican. Ningún framework de agentes es obligatorio. La primera implementación de runtime será nativa y neutral; un framework externo solo podrá incorporarse mediante adapter conforme.
 
 Ninguna tecnología futura se considera elegida hasta documentar alternativas, coste total, complejidad operativa, seguridad, portabilidad y salida.
 
@@ -126,7 +126,7 @@ Ninguna tecnología futura se considera elegida hasta documentar alternativas, c
 6. Proyectos, agentes, skills, tools, modelos y workflows son versionables.
 7. Cada resultado se conecta con entradas, versiones, decisiones y evidencias.
 8. Efectos inciertos se reconcilian antes de reintentar.
-9. Proveedores y runtimes se integran mediante adapters.
+9. Proveedores y runtimes se integran mediante adapters; no hay framework obligatorio.
 10. El release depende de evidencia reproducible, no de declaraciones.
 
 ## 11. Roadmap de producto
@@ -137,7 +137,7 @@ Ninguna tecnología futura se considera elegida hasta documentar alternativas, c
 | E1 Project OS | Proyectos, versiones, requisitos y decisiones | Snapshots y trazabilidad |
 | E2 Agent OS | Registro y publicación de agentes/skills | Manifiestos y versiones validados |
 | E3 Planning OS | Misiones, planes y DAG | Plan sin ciclos y con límites |
-| E4 Execution Core | Workers, leases, attempts y sandbox | Ejecución aislada y recuperable |
+| E4 Execution Core | Native Runtime, workers y sandbox | Ejecución aislada y recuperable |
 | E5 Intelligence | Model Gateway y memoria | Routing medido, ACL y provenance |
 | E6 Governance | Tools, policy, approvals y auditoría | Acciones autorizadas y auditables |
 | E7 Experience | Dashboard, SDK, CLI y webhooks | Flujos principales utilizables |
@@ -177,7 +177,7 @@ Las metas numéricas se fijan después de medir una línea base.
 | Prompt injection | Separar instrucciones/datos y autorizar tools por llamada |
 | Fallos de proveedor | Timeouts, circuit breakers y reconciliación |
 | Duplicación de efectos | Idempotency keys y estados inciertos |
-| Fuga entre proyectos | ACL previa a retrieval y tests negativos |
+| Fuga entre proyectos | ACL antes de retrieval y tests negativos |
 | Lock-in | Adapters, contratos y ADR |
 | Acciones irreversibles | Approval ligado a payload, scope y expiración |
 
@@ -185,6 +185,10 @@ Las metas numéricas se fijan después de medir una línea base.
 
 Release productivo inicial requiere: proyectos versionados; agentes publicados; misiones con DAG validado; workers aislados; gateways gobernados para modelos/tools; approvals y auditoría; memoria y artefactos con ACL; recuperación probada; métricas, alertas, backups y restauración; release gates respaldados por evidencia.
 
-## 16. Jerarquía documental
+## 16. Modelo operativo, datos y calidad
+
+El ciclo completo de trabajo, responsabilidades humanas, aceptación y cierre se especifica en [Product Operating Model](product/PRODUCT-OPERATING-MODEL.md). La clasificación, privacidad, retención, provenance y borrado se definen en [Data Governance and Privacy](product/DATA-GOVERNANCE-AND-PRIVACY.md). La evaluación de agentes se gobierna mediante datasets y gates en [Agent Evaluation and Quality](quality/AGENT-EVALUATION-AND-QUALITY.md).
+
+## 17. Jerarquía documental
 
 Este documento expresa visión y alcance. ADR aceptadas gobiernan elecciones técnicas. Contratos y requisitos detallados definen comportamiento verificable. Threat Model y políticas gobiernan seguridad. Roadmap/backlog ordenan implementación. Código y pruebas determinan el estado implementado. Toda contradicción requiere cambio trazable; no se resuelve por interpretación informal.

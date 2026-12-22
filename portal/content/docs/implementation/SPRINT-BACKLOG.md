@@ -1,57 +1,62 @@
-# Sprint backlog and acceptance criteria
+# Backlog de sprints y criterios de aceptación
 
+**Norma:** aplicar [Implementation Governance](IMPLEMENTATION-GOVERNANCE.md), [Definition of Done](../delivery/DEFINITION-OF-DONE.md) y [Release Gates](../delivery/RELEASE-GATES.md). Los criterios deben convertirse en pruebas/evidencia registradas. El estado de cada elemento se consulta en [Implementation Status](IMPLEMENTATION-STATUS.md).
 
-> **Norma obligatoria:** ejecutar cada sprint conforme a [Gobierno de implementación](IMPLEMENTATION-GOVERNANCE.md), [Definition of Done](../delivery/DEFINITION-OF-DONE.md) y [Release Gates](../delivery/RELEASE-GATES.md). Los criterios de abajo son mínimos: cada uno debe convertirse en prueba/evidencia registrada en el [registro de sprint](../templates/SPRINT-EXECUTION-RECORD.md). No cerrar un sprint con criterios `not_run`.
+## S01 — Foundation & Kernel
+- API versionada, configuración por entorno, migraciones Alembic, Compose, health/readiness y CI.
+- Entidades iniciales y transiciones del Kernel.
+- Aceptación: arranque limpio, migración, pruebas de transición inválida/válida, lint y build.
 
-## Sprint 01 — Foundation
-- FastAPI application, DB session, Docker Compose and health checks.
-- Agent, mission, task models and state transition validation.
-- Acceptance: API starts from a clean environment; Alembic migration applies; live/ready behave correctly; unit/API tests and lint pass; evidence is attached to the sprint record.
+## S02 — Project OS
+- Definición, schema, plantillas, snapshots, ownership, riesgos, requisitos y decisiones.
+- Aceptación: versiones inmutables, validación estricta, historial y eventos atómicos.
 
-## Sprint 02 — Project Definition
-- Project entity, project template and JSON schema.
-- Store objective, context, scope, constraints, deliverables, risks and DoD.
-- Acceptance: create/list/read/update projects; reject duplicate keys and invalid payloads; event is atomic with mutation; API contract and tests are recorded.
+## S03 — Agent Registry
+- Manifiestos, JSON Schemas, roles, capabilities, skills, límites y ciclo de vida.
+- Aceptación: schemas positivos/negativos, versión inmutable y registro sin ejecutar contenido.
 
-## Sprint 03 — Agent Definitions
-- Versioned YAML manifests, JSON schema, role/capability/tool declarations.
-- Built-in project manager, planner, researcher, developer, reviewer and memory curator.
-- Acceptance: valid/invalid manifests are tested; versions are immutable; catalog registration never executes content; schema and security evidence are recorded.
+## S04 — Mission & Task Planning
+- Misiones, tareas, DAG, detección de ciclos, dependencias, asignación y criterios de aceptación.
+- Aceptación: ciclos rechazados, transiciones válidas, concurrencia y plan reproducible.
 
-## Sprint 04 — Mission and Task Planning
-- Mission templates, task contracts, DAG validation, task tree and assignment strategy.
-- Acceptance: cycles and illegal transitions are rejected; dependency readiness is enforced under concurrent requests; every task has measurable acceptance criteria.
+## S05 — Memory & Data Governance
+- Memoria canónica, scope, provenance, clasificación, retención, borrado y búsqueda.
+- Adapter vectorial opcional, reconstruible desde fuentes canónicas.
+- Aceptación: tests cross-scope, Qdrant no disponible sin pérdida, borrado de derivados y redacción.
 
-## Sprint 05 — Memory
-- Canonical relational store, scopes, metadata, provenance and textual search.
-- Qdrant collection lifecycle and embedding adapter (provider explicitly configured).
-- Acceptance: persistence survives restart; scope/tenant filters are enforced; vector failure cannot lose canonical memory; provenance and deletion behavior are tested.
+## S06 — Native Runtime & Workers
+- Contratos runtime versionados y fixtures; Native Runtime de referencia sin framework; worker, lease, heartbeat, cancelación y sandbox.
+- Aceptación: suite de conformidad, aislamiento de filesystem/red/privilegios, límites y fencing.
 
-## Sprint 06 — Runtime
-- Worker process, sandbox contract, task lease/heartbeat/cancel, artifact directory.
-- Acceptance: worker executes only allowlisted tools in a verified isolated runtime; network/filesystem/secrets are constrained; CPU/RAM/time limits and cancellation are tested.
+## S07 — Durable Orchestration
+- Scheduler, outbox, dispatcher, cola, recuperación, retries, reconciliación y deduplicación.
+- Aceptación: caída entre commit/publish/ack, entrega duplicada, worker obsoleto y efecto incierto probados.
+- El motor de workflows puede ser nativo o un adapter opcional aprobado; no se impone framework.
 
-## Sprint 07 — Orchestration
-- Redis queue, durable execution adapter, LangGraph runtime adapter, retry/idempotency.
-- Acceptance: concurrent retries do not duplicate side effects; leases, heartbeat, fencing, outbox delivery and restart recovery are tested.
+## S08 — Model Gateway
+- Contrato de proveedor, perfiles, routing, fallback gobernado, modelos locales/hosted y usage ledger.
+- Aceptación: cambio de proveedor por configuración/adaptador, clasificación, presupuesto, metering y timeout.
 
-## Sprint 08 — Model Gateway
-- Provider abstraction, Ollama/local and hosted model adapters, token/cost ledger.
-- Acceptance: provider switch is configuration-only; token/cost accounting is auditable; quotas, timeouts, redaction and runaway-call stops are tested.
+## S09 — Tools & Governance
+- Tool Registry, schemas, policy decision/enforcement, approvals, credenciales efímeras y adaptadores MCP opcionales.
+- Aceptación: denegación por defecto, scope, expiración, replay, aprobación ligada a payload y auditoría.
 
-## Sprint 09 — Tools and Governance
-- Tool registry, MCP adapter, RBAC/ABAC, approval inbox and policy decision point.
-- Acceptance: deny-by-default is enforced in code; RBAC/ABAC and approval paths have negative tests; every privileged action is auditable and attributable.
+## S10 — Observability & Evaluation
+- Logs, métricas, trazas, datasets, rúbricas, evaluaciones de seguridad y alertas.
+- Aceptación: correlación end-to-end, regresión por versión y ausencia de secretos en telemetría.
 
-## Sprint 10 — Observability
-- OpenTelemetry traces, structured logs, execution timeline and metrics.
-- Acceptance: traces correlate mission -> task -> agent -> model/tool calls; secrets are redacted; alerts and retention are verified.
+## S11 — Experience & Developer Platform
+- Dashboard operativo separado del portal documental, SDK Python/TypeScript, CLI, webhooks y OpenAPI.
+- Aceptación: operaciones por API/SDK, authz, paginación, idempotencia y compatibilidad.
 
-## Sprint 11 — Dashboard and SDK
-- Project/agent/mission/task/memory/approval screens; Python and TypeScript clients.
-- Acceptance: core operations work through documented APIs/SDKs without direct DB access; authz, errors, pagination and client compatibility are tested.
+## S12 — Production Readiness
+- Revisión de amenazas, aislamiento, hardening, backups, restore drill, carga, runbooks, release gates y rollback.
+- Aceptación: gates aplicables aprobados, restauración verificada, riesgos residuales aceptados y aprobación explícita de release.
 
-## Sprint 12 — Hardening and Release
-- Completar tenant isolation/RLS, backups, CI hardening, security review and deployment profiles.
-- Validar migraciones Alembic existentes en upgrades desde versiones soportadas, rollback ensayado en staging y restore drill.
-- Acceptance: reproducible build, isolation and cross-tenant negative tests, restore drill, migration/rollback rehearsal, threat-model sign-off, all applicable release gates passed and operational runbooks approved.
+## Reglas de ejecución
+
+1. Un sprint puede dividirse en varios PRs; cada PR debe tener un alcance revisable.
+2. Ningún PR debe combinar cambios de seguridad de alto riesgo con refactors no relacionados.
+3. Una capacidad puede permanecer parcial o bloqueada aunque el sprint avance.
+4. Las excepciones requieren owner, motivo, riesgo, mitigación y expiración.
+5. La selección de un framework o proveedor requiere ADR; no se asume por aparecer en ejemplos o conversaciones.

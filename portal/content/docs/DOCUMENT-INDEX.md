@@ -1,68 +1,59 @@
 # Índice documental
 
-## Definición integral del producto
-- `PROJECT-DEFINITION.md`: definición maestra, visión, objetivos, actores, alcance completo, principios, roadmap de producto y criterios de éxito.
-- `PRODUCT-CAPABILITY-CATALOG.md`: catálogo funcional completo y priorización P0/P1/P2.
-- `requirements/NONFUNCTIONAL-REQUIREMENTS.md`: requisitos de seguridad, fiabilidad, rendimiento, privacidad, operación y calidad.
+## Entrada y gobierno del producto
+- `PROJECT-CHARTER.md`: propósito, objetivos, alcance y actores.
+- `PROJECT-DEFINITION.md`: definición maestra, visión, objetivos, alcance, principios, roadmap y criterios de éxito.
+- `product/PRODUCT-OPERATING-MODEL.md`: ciclo operativo desde intake hasta cierre, roles, aprobaciones y métricas de producto.
+- `PRODUCT-CAPABILITY-CATALOG.md`: catálogo integral de capacidades y prioridades.
+- `PRODUCT-REQUIREMENTS.md`: requisitos funcionales y prioridades.
+- `requirements/NONFUNCTIONAL-REQUIREMENTS.md`: atributos de calidad y requisitos verificables.
+- `REQUIREMENT-TRACEABILITY.md`: relación entre requisitos, sprints y evidencia.
 
-## Arquitectura objetivo
-- `PROJECT-CHARTER.md`: visión, objetivos, alcance y actores.
-- `PRODUCT-REQUIREMENTS.md`: requisitos funcionales/no funcionales.
+## Arquitectura y dominio
 - `architecture/SYSTEM-ARCHITECTURE.md`: planos y componentes.
-- `architecture/TECHNICAL-STACK.md`: tecnologías.
-- `architecture/ADRS.md`: decisiones técnicas.
-- `architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md`: arquitectura de runtimes de agentes independiente de frameworks y límites de autoridad.
-- `architecture/ARCHITECTURE-INVARIANTS.md`: reglas arquitectónicas verificables y pruebas exigidas.
-- `architecture/REFERENCE-ARCHITECTURE.md`: planos, componentes, flujos, persistencia, eventos y topologías objetivo.
-- `architecture/DOMAIN-MODEL.md`: agregados, estados, versionado, constraints y ciclo de vida de datos.
-- `domain/DOMAIN-MODEL.md`: entidades, relaciones e invariantes.
-- `domain/LIFECYCLE.md`: ciclo de vida.
-- `agents/AGENT-SYSTEM.md`: modelo de agentes.
-- `agents/AGENT-CATALOG.md`: roles iniciales.
-- `agents/AGENT-CONTRACT.md`: contrato de ejecución del agente.
-- `agents/AGENT-RUNTIME-CONTRACTS.md`: manifiesto, envelope, eventos, errores, resultado y versionado del runtime.
-- `agents/ADAPTER-CONFORMANCE.md`: pruebas, seguridad, habilitación y evidencia exigida a adaptadores.
-- `agents/SKILLS-SYSTEM.md`: habilidades.
-- `memory/MEMORY-ARCHITECTURE.md`: arquitectura objetivo de memoria.
-- `governance/SECURITY-AND-POLICIES.md`: seguridad.
-- `governance/THREAT-MODEL.md`: amenazas STRIDE, límites de confianza y riesgos agentic.
-- `governance/AUTHENTICATION.md`: GitHub OAuth, sesiones, allowlist y configuración por entorno del portal documental.
-- `governance/TOOLS-AND-MCP.md`: herramientas.
-- `api/API-STANDARDS.md`: convenciones API.
-- `operations/DEPLOYMENT.md`: despliegue.
-- `operations/OBSERVABILITY.md`: observabilidad.
-- `operations/RELIABILITY-AND-RECOVERY.md`: outbox, leases, idempotencia, reintentos y recuperación.
-- `delivery/ROADMAP.md`: doce sprints de la arquitectura objetivo.
-- `delivery/DEFINITION-OF-DONE.md`: criterios de terminado.
-- `delivery/RELEASE-GATES.md`: gates de promoción con evidencia.
-- `templates/SPRINT-EXECUTION-RECORD.md`: registro obligatorio de aceptación, pruebas y evidencias por sprint.
-- `templates/`: plantillas operativas (`ADR`, `AGENT-MANIFEST`, `MISSION`, `PROJECT-DEFINITION`, `TASK`).
-- `../../../CHANGELOG.md`: historial de cambios del repositorio.
-- `reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`: mapa de capacidades de referencia; no es una dependencia adoptada.
+- `architecture/REFERENCE-ARCHITECTURE.md`: límites, flujos, persistencia, eventos y topologías.
+- `architecture/TECHNICAL-STACK.md`: stack base y criterios de selección.
+- `architecture/ADRS.md`: decisiones técnicas vigentes.
+- `architecture/ARCHITECTURE-INVARIANTS.md`: reglas arquitectónicas comprobables.
+- `architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md`: independencia de runtimes y frameworks.
+- `architecture/DOMAIN-MODEL.md`, `domain/DOMAIN-MODEL.md`, `domain/LIFECYCLE.md`: entidades, relaciones y ciclos de vida.
 
-## Baseline de implementación recibido
-La carpeta `implementation/` preserva la documentación del paquete `nexus-ai-platform.zip` e incluye:
-- `implementation/IMPLEMENTATION-GOVERNANCE.md`: proceso normativo, estados, matriz de pruebas y evidencia exigida para cada cambio.
-- `implementation/IMPLEMENTATION-STATUS.md`: inventario verificado de capacidades, componentes y límites del baseline.
-- `implementation/SPRINT-01.md`: objetivo, entregables y aceptación de Sprint 01.
-- `implementation/API-CONTRACTS.md`: rutas HTTP documentadas para el baseline.
-- `implementation/AGENT-CONTRACT.md`: contrato declarativo de agente.
-- `implementation/MEMORY-ARCHITECTURE.md`: almacenamiento y flujos de memoria previstos.
-- `implementation/LOCAL-DEVELOPMENT.md`: ejecución local.
-- `implementation/SECURITY-BASELINE.md`: límites de seguridad.
-- `implementation/PROJECT-DEFINITION.md`: definición de producto del paquete.
-- `implementation/SPRINT-BACKLOG.md` y `implementation/SPRINT-ROADMAP.md`: backlog y roadmap incluidos en el paquete.
+## Agentes, ejecución e inteligencia
+- `agents/AGENT-SYSTEM.md`, `agents/AGENT-CATALOG.md`: sistema y roles de agentes.
+- `agents/AGENT-CONTRACT.md`: contrato lógico del agente.
+- `agents/AGENT-RUNTIME-CONTRACTS.md`: manifiesto, envelope, eventos, errores y resultado.
+- `agents/ADAPTER-CONFORMANCE.md`: pruebas y habilitación de adaptadores.
+- `agents/SKILLS-SYSTEM.md`: skills y límites.
+- `execution/EXECUTION-PLANE.md`: Task/Execution/Attempt, leases, fencing, sandbox y recuperación.
+- `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `memory/MEMORY-ARCHITECTURE.md`: modelos y memoria.
 
-La documentación de `implementation/` describe el baseline recibido; no reemplaza la arquitectura objetivo. Consulta primero `implementation/IMPLEMENTATION-STATUS.md` para distinguir capacidades implementadas, parciales y pendientes.
+## API, integración y datos
+- `api/API-STANDARDS.md`: convenciones generales de API.
+- `api/API-AND-EVENT-CONTRACTS.md`: errores, idempotencia, eventos, webhooks y compatibilidad.
+- `platform/INTEGRATION-AND-EXTENSIBILITY.md`: adapters, conectores, SDK, CLI y ciclo de vida de extensiones.
+- `product/DATA-GOVERNANCE-AND-PRIVACY.md`: clasificación, provenance, privacidad, retención y borrado.
 
-## Glosario
-- [Glosario de acrónimos y términos técnicos](GLOSSARY.md): definiciones de los acrónimos utilizados en la documentación. El portal enlaza automáticamente cada aparición en el texto explicativo.
+## Seguridad y operación
+- `governance/SECURITY-AND-POLICIES.md`, `governance/THREAT-MODEL.md`: políticas, amenazas y límites de confianza.
+- `governance/AUTHENTICATION.md`: autenticación del portal documental.
+- `governance/TOOLS-AND-MCP.md`: herramientas y MCP.
+- `operations/DEPLOYMENT.md`, `operations/ENVIRONMENT-MATRIX.md`: despliegue y entornos.
+- `operations/OBSERVABILITY.md`, `operations/SRE-OPERATIONS-AND-CAPACITY.md`: telemetría, SLO, capacidad y costes.
+- `operations/RELIABILITY-AND-RECOVERY.md`, `operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`: resiliencia, backup y continuidad.
 
-## Gobierno documental
-- `DOCUMENTATION-REVIEW.md`: hallazgos de la revisión integral, prioridades, jerarquía normativa y estados de implementación.
-- `governance/DOCUMENTATION-STANDARDS.md`: jerarquía normativa, estados, trazabilidad, revisión y publicación documental.
+## Calidad, entrega y roadmap
+- `quality/AGENT-EVALUATION-AND-QUALITY.md`: datasets, rúbricas, regresión y gates de calidad.
+- `delivery/ROADMAP.md`: doce sprints objetivo.
+- `implementation/SPRINT-BACKLOG.md`: backlog y aceptación por sprint.
+- `delivery/DEFINITION-OF-DONE.md`, `delivery/RELEASE-GATES.md`: terminado y promoción.
+- `implementation/IMPLEMENTATION-GOVERNANCE.md`, `implementation/IMPLEMENTATION-STATUS.md`: gobierno y estado observado del código.
+- `templates/`: plantillas operativas.
+- `reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`: referencia de capacidades; no es una dependencia adoptada.
 
-## Planos operativos ampliados
-- `execution/EXECUTION-PLANE.md`: Task/Execution/Attempt, leases, fencing, sandbox, retries, reconciliación y pruebas de aceptación.
-- `intelligence/MODEL-GATEWAY-AND-MEMORY.md`: routing de modelos, presupuestos, provenance, ACL, retrieval, evaluación y borrado.
-- `operations/ENVIRONMENT-MATRIX.md`: separación Local/CI/Preview/Production, configuración, OAuth y procedimiento de cambios seguros.
+## Glosario y mantenimiento
+- `GLOSSARY.md`: acrónimos y términos técnicos.
+- `DOCUMENTATION-REVIEW.md`: hallazgos y evolución de revisiones.
+- `governance/DOCUMENTATION-STANDARDS.md`: jerarquía, estados, trazabilidad y revisión.
+- `../../../CHANGELOG.md`: historial del repositorio.
+
+La carpeta `implementation/` preserva el baseline recibido y sus limitaciones. Consultar siempre `implementation/IMPLEMENTATION-STATUS.md` antes de afirmar que una capacidad está implementada. El portal documental no es el dashboard operativo.

@@ -1,27 +1,30 @@
-# Estándares API
+# Estándares de API
 
-- Base path `/api/v1`; JSON UTF-8; UUID; timestamps ISO-8601 UTC.
-- OpenAPI es contrato publicable.
-- `Idempotency-Key` para comandos con efectos; `X-Correlation-ID` para trazabilidad.
-- Paginación por cursor en colecciones grandes.
+## Principios
+- API versionada bajo `/api/v1`.
+- Schemas Pydantic y OpenAPI como contrato verificable.
+- Validación estricta de entrada y salida.
+- Errores uniformes con código y correlation ID.
+- Paginación por cursor y límites máximos.
+- Idempotencia para comandos con efectos.
+- No exponer modelos internos ni secretos.
+- Autorización por recurso y acción, no solo autenticación.
 
-## Recursos previstos
-| Recurso | Endpoints |
-|---|---|
-| Projects | `GET/POST /projects`, `GET/PATCH /projects/{id}` |
-| Versions | `GET/POST /projects/{id}/versions` |
-| Agents | `GET/POST /agents`, `GET/PATCH /agents/{id}` |
-| Agent versions | `POST /agents/{id}/versions`, `POST /agents/{id}/publish` |
-| Missions | `GET/POST /missions`, `GET/PATCH /missions/{id}` |
-| Tasks | `GET/POST /tasks`, `POST /tasks/{id}/assign` |
-| Executions | `GET /executions`, `POST /executions/{id}/cancel` |
-| Memory | `GET/POST /memory`, `POST /memory/search` |
-| Tools | `GET/POST /tools`, `POST /tools/{id}/enable` |
-| Approvals | `GET /approvals`, `POST /approvals/{id}/resolve` |
-| Health | `GET /health/live`, `GET /health/ready` |
+## Convenciones
+- JSON UTF-8.
+- Timestamps UTC en ISO-8601.
+- IDs opacos y estables.
+- `PATCH` para actualizaciones parciales.
+- `409` para conflicto de estado/versión/idempotencia.
+- `422` para payload o regla de dominio inválida.
+- `429` para cuotas/rate limits.
+- `X-Correlation-ID` para seguimiento.
 
-## Error
-```json
-{"error":{"code":"TASK_INVALID_TRANSITION","message":"Transition not allowed","correlation_id":"uuid","details":{}}}
-```
-No stack traces, secrets ni datos internos. GET no produce efectos; status se cambia mediante comandos dedicados; DELETE lógico salvo policy explícita. Cambios incompatibles requieren versión nueva/deprecación.
+## Seguridad
+Cada request debe verificar identidad, scope y policy en servidor. No confiar en tenant/project IDs proporcionados por el cliente sin validar ownership. No devolver stack traces ni detalles internos.
+
+## Evolución
+Cambios incompatibles requieren nueva versión mayor o ruta versionada. Los cambios aditivos deben conservar compatibilidad. Documentar deprecación, ventana de migración y ejemplos.
+
+## Referencia normativa ampliada
+Para envelope de error, idempotencia concurrente, eventos, outbox, webhooks firmados y compatibilidad consumidor/proveedor, consultar [API and Event Contracts](API-AND-EVENT-CONTRACTS.md). La especificación no sustituye el OpenAPI generado por la versión realmente desplegada.
