@@ -1,5 +1,7 @@
 # Stack técnico
 
+**Estado:** decisiones de stack base y responsabilidades objetivo. El uso operativo actual de cada dependencia se distingue en Implementation Status.
+
 ## Decisiones base
 - **Backend:** Python + FastAPI.
 - **Persistencia relacional:** PostgreSQL.
