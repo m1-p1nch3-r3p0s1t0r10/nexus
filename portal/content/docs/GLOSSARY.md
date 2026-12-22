@@ -218,6 +218,10 @@ Especificación para describir y validar la estructura, tipos, restricciones y c
 ### JWT
 *JSON Web Token* — formato compacto de token que transporta claims y puede protegerse mediante firma o cifrado. Su uso requiere validar emisor, audiencia, expiración y firma.
 
+
+### MIME
+*Multipurpose Internet Mail Extensions* — estándar que identifica tipos de contenido de archivos y mensajes, por ejemplo application/json o image/png.
+
 ### ORM
 *Object-Relational Mapping* — técnica que representa tablas y relaciones de una base de datos mediante objetos del lenguaje de programación.
 
