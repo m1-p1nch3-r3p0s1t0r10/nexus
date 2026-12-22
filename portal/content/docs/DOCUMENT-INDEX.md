@@ -23,6 +23,7 @@
 - `memory/MEMORY-ARCHITECTURE.md`: arquitectura objetivo de memoria.
 - `governance/SECURITY-AND-POLICIES.md`: seguridad.
 - `governance/THREAT-MODEL.md`: amenazas STRIDE, límites de confianza y riesgos agentic.
+- `governance/AUTHENTICATION.md`: GitHub OAuth, sesiones, allowlist y configuración por entorno del portal documental.
 - `governance/TOOLS-AND-MCP.md`: herramientas.
 - `api/API-STANDARDS.md`: convenciones API.
 - `operations/DEPLOYMENT.md`: despliegue.
@@ -53,6 +54,6 @@ La documentación de `implementation/` describe el baseline recibido; no reempla
 
 ## Glosario
 - [Glosario de acrónimos y términos técnicos](GLOSSARY.md): definiciones de los acrónimos utilizados en la documentación. El portal enlaza automáticamente cada aparición en el texto explicativo.
- 
+
 ## Gobierno documental
 - `DOCUMENTATION-REVIEW.md`: hallazgos de la revisión integral, prioridades, jerarquía normativa y estados de implementación.

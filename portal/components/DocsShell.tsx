@@ -2,10 +2,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, FileText, Menu, Search, X } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
+import { BookOpen, ChevronDown, FileText, Menu, Search, X, LogOut } from "lucide-react";
 import type { DocItem } from "@/lib/docs";
+
 export default function DocsShell({ docs, children }: { docs: DocItem[]; children: React.ReactNode }) {
   const pathname = usePathname();
+  const { data: session, status } = useSession();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const groups = useMemo(() => {
@@ -26,5 +29,5 @@ export default function DocsShell({ docs, children }: { docs: DocItem[]; childre
     </nav><div className="sidebar-footer"><span className="status-dot"/> Documentación del proyecto<small>Monorepo · FastAPI · PostgreSQL</small></div>
   </aside>;
   return <div className="app-shell"><div className="mobile-topbar"><Link href="/" className="mobile-brand"><span className="brand-mark">N</span><strong>NEXUS AI</strong></Link><button className="icon-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Abrir menú">{mobileOpen ? <X size={20}/> : <Menu size={20}/>}</button></div>
-    {sidebar}{mobileOpen && <div className="mobile-overlay" onClick={() => setMobileOpen(false)}/>}<main className="main-area"><header className="topbar"><div className="crumb"><span>Knowledge Base</span><span className="crumb-slash">/</span><span>Proyecto NEXUS AI</span></div><div className="topbar-right"><span className="topbar-pill"><span className="status-dot"/> PROJECT DOCS</span></div></header><div className="content-area">{children}</div><footer className="page-footer"><span>NEXUS AI · Documentación técnica</span><span>Diseñado para evolucionar con el proyecto</span></footer></main></div>;
+    {sidebar}{mobileOpen && <div className="mobile-overlay" onClick={() => setMobileOpen(false)}/>}<main className="main-area"><header className="topbar"><div className="crumb"><span>Knowledge Base</span><span className="crumb-slash">/</span><span>Proyecto NEXUS AI</span></div><div className="topbar-right"><span className="topbar-pill"><span className="status-dot"/> PROJECT DOCS</span>{status === "authenticated" && <div className="session-controls"><span title={session.user?.githubLogin}>{session.user?.name || session.user?.githubLogin || "GitHub user"}</span><button className="logout-button" onClick={() => signOut({ redirectTo: "/login" })} aria-label="Cerrar sesión"><LogOut size={14}/> Salir</button></div>}</div></header><div className="content-area">{children}</div><footer className="page-footer"><span>NEXUS AI · Documentación técnica</span><span>Diseñado para evolucionar con el proyecto</span></footer></main></div>;
 }
