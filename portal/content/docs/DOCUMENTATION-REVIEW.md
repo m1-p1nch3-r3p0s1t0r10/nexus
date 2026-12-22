@@ -28,7 +28,8 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 | P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
 | P2 | Metadatos de responsable y fecha de revisión no son consistentes en todo el corpus | Completar registro de control documental o encabezados normalizados |
 | P2 | Los anchors de encabezados no se generaban de forma consistente en la vista Markdown | Se añadieron IDs estables para H1–H6 y un check automático de anchors en CI |
-| P2 | URLs externas y navegación renderizada aún no están validadas de extremo a extremo | Ejecutar comprobación de alcance HTTP y revisión funcional del portal |
+| P2 | OAuth Preview está limitado al branch `docs/enterprise-completion-review`; no habilita automáticamente el branch de esta auditoría | Mantener explícito el scope por `gitBranch`; no declarar autenticación Preview verificada para otro branch sin callback y secrets dedicados |
+| P2 | La navegación visual en un Preview autenticado no se ha validado para el branch de auditoría | Ejecutar revisión funcional después de provisionar callback OAuth específico; no reutilizar callback de otro branch |
 
 ## 4. Entregables de la revisión documental
 
@@ -91,7 +92,7 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 10. Obtener benchmarks para fijar SLO, capacidad y costes.
 11. Ejecutar restore drills y registrar RPO/RTO observados.
 12. Implementar evaluación continua y gates de publicación.
-13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 69 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. La comprobación de anchors ahora forma parte del script de CI; su resultado debe ser verde para el SHA final. La comprobación externa separa destinos accesibles de respuestas restringidas o rate-limited. El build de Next.js valida la generación estática de rutas; el comportamiento visual y la interacción deben revisarse en el Preview autenticado.
+13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 69 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. La comprobación de anchors ahora forma parte del script de CI; su resultado debe ser verde para el SHA final. La comprobación externa separa destinos accesibles de respuestas restringidas o rate-limited. El build de Next.js valida la generación estática de rutas. La autenticación Preview está configurada exclusivamente para `docs/enterprise-completion-review`; el branch `docs/documentation-integrity-audit` no dispone de callback OAuth dedicado, por lo que su navegación visual autenticada permanece pendiente y no se presenta como verificada.
 
 ## 9. Alcance y limitaciones de esta revisión
 
