@@ -32,7 +32,7 @@ No fusionar el PR ni iniciar una nueva fase funcional hasta cerrar ese gate y ob
 | P1 | Redis y Qdrant aparecen en Compose y health checks, pero no se usan en los flujos funcionales inspeccionados | No afirmar colas o retrieval vectorial operativos |
 | P1 | OAuth del portal no autentica el backend | Mantener separación explícita |
 | P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
-| P2 | Metadatos de responsable y fecha de revisión no son consistentes en todo el corpus | Completar registro de control documental o encabezados normalizados |
+| P2 | Metadatos de responsable y fecha de revisión no eran consistentes en todo el corpus | Resuelto: Document Control Register cubre los 86 archivos Markdown con responsable funcional, clasificación, estado y fecha |
 | P2 | Los anchors de encabezados no se generaban de forma consistente en la vista Markdown | Se añadieron IDs estables para H1–H6 y un check automático de anchors en CI |
 | P2 | OAuth Preview está limitado al branch `docs/enterprise-completion-review`; no habilita automáticamente el branch de esta auditoría | Mantener explícito el scope por `gitBranch`; no declarar autenticación Preview verificada para otro branch sin callback y secrets dedicados |
 | P2 | La navegación visual en un Preview autenticado no se ha validado para el branch de auditoría | Ejecutar revisión funcional después de provisionar callback OAuth específico; no reutilizar callback de otro branch |
