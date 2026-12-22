@@ -1,5 +1,7 @@
 # Arquitectura de memoria
 
+**Estado:** arquitectura objetivo. El baseline actual persiste memorias relacionales y permite búsqueda textual; no realiza embeddings ni retrieval vectorial.
+
 ## Tipos
 - Working: contexto temporal de ejecución.
 - Project: requisitos, decisiones y restricciones.
