@@ -1,5 +1,7 @@
 # Observabilidad
 
+**Estado:** estándar de observabilidad objetivo; los campos y métricas enumerados no implican instrumentación existente.
+
 ## Correlación
 `request_id`, `correlation_id`, `causation_id`, `project_id`, `mission_id`, `task_id`, `execution_id`, `agent_id`, `agent_version_id`.
 
