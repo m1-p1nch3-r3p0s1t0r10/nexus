@@ -7,7 +7,7 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Rewrote Implementation Status against the merged repository commit, actual API routes, SQLAlchemy models, Compose, tests and workflows.
 - Corrected the root README to distinguish the local backend baseline from the Vercel documentation portal.
 - Replaced the legacy API inventory with observed routes and explicit implementation gaps.
-- Updated S01/S04 backlog notes and release-gate status; cycle detection, Alembic migrations, durable event delivery and production backend remain unverified or unimplemented.
+- Updated S01/S04 backlog notes, release-gate status and requirement traceability with observed implementation states; cycle detection, Alembic migrations, durable event delivery and production backend remain unverified or unimplemented.
 - Added explicit evidence and limits for PR #9 CI and the Vercel portal deployment.
 
 ## 2026-12-22 — Kernel atomic domain events
