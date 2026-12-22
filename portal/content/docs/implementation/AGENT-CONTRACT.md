@@ -1,5 +1,7 @@
 # Contrato lógico de agente — especificación objetivo
 
+**Estado:** referencia heredada y auxiliar; no es una segunda fuente normativa. El contrato lógico vigente está en [Agent Contract](../agents/AGENT-CONTRACT.md) y el envelope interoperable en [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md).
+
 **Estado:** contrato conceptual de referencia. No existe todavía un runtime que entregue este sobre o ejecute agentes en el baseline actual. Para contratos futuros neutrales a frameworks, consultar [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md).
 
 Un agente es una definición versionada, no un prompt suelto. Campos conceptuales mínimos: key, version, name, role, system_prompt, model profile, capabilities, tools, permissions, limits y approvals.
