@@ -2,8 +2,12 @@
 """Deterministic local Markdown link, anchor, index and glossary audit."""
 from __future__ import annotations
 
+import argparse
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote
@@ -63,8 +67,25 @@ def resolve_link(source: Path, target: str) -> tuple[Path | None, str]:
     return candidate, fragment
 
 
+def check_external_url(url: str) -> tuple[str, str, int | None]:
+    request = Request(url, method="HEAD", headers={"User-Agent": "NEXUS-Documentation-Link-Audit/1.0"})
+    try:
+        with urlopen(request, timeout=12) as response:
+            return url, "ok", response.status
+    except HTTPError as exc:
+        if exc.code in {401, 403, 405, 429} or exc.code >= 500:
+            return url, "inconclusive", exc.code
+        return url, "broken", exc.code
+    except (URLError, TimeoutError, ValueError) as exc:
+        return url, "inconclusive", None
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-external", action="store_true", help="probe external HTTP links; restricted/rate-limited hosts are reported as inconclusive")
+    args = parser.parse_args()
     errors: list[str] = []
+    external_urls: set[str] = set()
     files = markdown_files()
     anchors_by_file = {p.resolve(): heading_anchors(p.read_text(encoding="utf-8")) for p in files}
 
@@ -72,7 +93,10 @@ def main() -> int:
         content = clean_markdown(source.read_text(encoding="utf-8"))
         for match in MARKDOWN_LINK.finditer(content):
             target = match.group(1) or match.group(2) or ""
-            if target.startswith(("http://", "https://", "mailto:", "tel:", "data:")):
+            if target.startswith(("http://", "https://")):
+                external_urls.add(target)
+                continue
+            if target.startswith(("mailto:", "tel:", "data:")):
                 continue
             dest, fragment = resolve_link(source, target)
             if dest is None:
