@@ -1,7 +1,7 @@
 # NEXUS AI — Definición integral del proyecto
 
 **Estado:** visión objetivo y especificación evolutiva. Este documento no afirma que todas las capacidades estén implementadas.  
-**Versión documental:** 2.1.
+**Versión documental:** 2.2. **Estado del código:** consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md), que se actualiza contra commits y pruebas observados.
 
 ## 1. Resumen ejecutivo
 
