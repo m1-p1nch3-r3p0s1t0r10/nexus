@@ -1,5 +1,7 @@
 # Despliegue
 
+**Estado:** guía de despliegue objetivo y desarrollo local. La topología desplegada actualmente se limita al Compose descrito en este documento y en Implementation Status.
+
 ## Entornos
 `local`, `test`, `staging`, `production`.
 
