@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Deterministic local Markdown link, anchor, index and glossary audit."""
+from __future__ import annotations
+
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "portal" / "content" / "docs"
+INDEX = DOCS / "DOCUMENT-INDEX.md"
+GLOSSARY = DOCS / "GLOSSARY.md"
+RENDERER = ROOT / "portal" / "components" / "MarkdownContent.tsx"
+MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\((?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\)")
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
+CODE_BLOCK = re.compile(r"(^|\n)(`{3,}|~{3,})[\s\S]*?\n\2[^\n]*(?=\n|$)")
+INLINE_CODE = re.compile(r"`[^`]*`")
+HTML_TAG = re.compile(r"<[^>]+>")
+PUNCT = re.compile(r"[^\w\- ]", re.UNICODE)
+
+
+def clean_markdown(text: str) -> str:
+    return INLINE_CODE.sub("", CODE_BLOCK.sub("", text))
+
+
+def slugify(value: str) -> str:
+    value = HTML_TAG.sub("", value).strip().lower()
+    value = PUNCT.sub("", value)
+    return re.sub(r"\s+", "-", value).strip("-")
+
+
+def heading_anchors(text: str) -> set[str]:
+    anchors: set[str] = set()
+    counts: defaultdict[str, int] = defaultdict(int)
+    for match in HEADING.finditer(clean_markdown(text)):
+        base = slugify(match.group(1))
+        count = counts[base]
+        counts[base] += 1
+        anchors.add(base if count == 0 else f"{base}-{count}")
+    # Explicit HTML anchors are also valid targets.
+    anchors.update(re.findall(r'<a\s+(?:id|name)="([^"]+)"', text, re.I))
+    return anchors
+
+
+def markdown_files() -> list[Path]:
+    excluded = {".git", "node_modules", ".next", ".venv", "venv"}
+    return [p for p in ROOT.rglob("*.md") if not any(part in excluded for part in p.parts)]
+
+
+def resolve_link(source: Path, target: str) -> tuple[Path | None, str]:
+    target = unquote(target.strip())
+    if not target or target.startswith(("http://", "https://", "mailto:", "tel:", "data:")):
+        return None, ""
+    path_part, _, fragment = target.partition("#")
+    if not path_part:
+        return source, fragment
+    candidate = (ROOT / path_part.lstrip("/")) if path_part.startswith("/") else (source.parent / path_part)
+    candidate = candidate.resolve()
+    if candidate.is_dir():
+        candidate = candidate / "README.md"
+    return candidate, fragment
+
+
+def main() -> int:
+    errors: list[str] = []
+    files = markdown_files()
+    anchors_by_file = {p.resolve(): heading_anchors(p.read_text(encoding="utf-8")) for p in files}
+
+    for source in files:
+        content = clean_markdown(source.read_text(encoding="utf-8"))
+        for match in MARKDOWN_LINK.finditer(content):
+            target = match.group(1) or match.group(2) or ""
+            if target.startswith(("http://", "https://", "mailto:", "tel:", "data:")):
+                continue
+            dest, fragment = resolve_link(source, target)
+            if dest is None:
+                continue
+            if not dest.is_file():
+                errors.append(f"{source.relative_to(ROOT)}: destino inexistente: {target}")
+                continue
+            if fragment and fragment not in anchors_by_file.get(dest.resolve(), set()):
+                errors.append(f"{source.relative_to(ROOT)}: anchor inexistente: {target}")
+
+    docs = {p.resolve() for p in DOCS.rglob("*.md") if p.resolve() != INDEX.resolve()}
+    index_text = clean_markdown(INDEX.read_text(encoding="utf-8"))
+    indexed: set[Path] = set()
+    for match in MARKDOWN_LINK.finditer(index_text):
+        target = match.group(1) or match.group(2) or ""
+        dest, _ = resolve_link(INDEX, target)
+        if dest and dest.is_file():
+            indexed.add(dest.resolve())
+    for missing in sorted(docs - indexed):
+        errors.append(f"DOCUMENT-INDEX.md: documento no indexado: {missing.relative_to(ROOT)}")
+
+    glossary = GLOSSARY.read_text(encoding="utf-8")
+    headings = [m.group(1).strip() for m in re.finditer(r"^###\s+(.+)$", glossary, re.M)]
+    renderer = RENDERER.read_text(encoding="utf-8")
+    block = re.search(r"const GLOSSARY_TERMS = \[(.*?)\];", renderer, re.S)
+    terms = set(re.findall(r'"([^"]+)"', block.group(1))) if block else set()
+    allowed_manual = {"Adapter (adaptador)", "Checkpoint", "Execution Envelope", "Runtime"}
+    for heading in headings:
+        if heading not in terms and heading not in allowed_manual:
+            errors.append(f"MarkdownContent.tsx: término sin autoenlace: {heading}")
+
+    if errors:
+        print("\n".join(f"ERROR: {item}" for item in errors))
+        print(f"\nDocument audit failed: {len(errors)} issue(s) across {len(files)} Markdown files.")
+        return 1
+    print(f"Documentation audit passed: {len(files)} Markdown files; relative links, anchors, index coverage and glossary terms verified.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
