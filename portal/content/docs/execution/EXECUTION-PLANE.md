@@ -1,0 +1,110 @@
+# Execution Plane — diseño operativo y contratos
+
+**Estado:** arquitectura objetivo. El baseline actual no incluye scheduler durable, workers aislados ni sandbox de producción. Este documento especifica el comportamiento requerido antes de habilitar ejecución autónoma.
+
+## 1. Propósito y límites
+
+El Execution Plane convierte tareas aprobadas en intentos controlados. No es autoridad de negocio: recibe trabajo elegible desde el Control Plane, ejecuta dentro de límites explícitos y devuelve resultados para validación del Kernel.
+
+Responsabilidades:
+- reclamar trabajo y administrar concurrencia;
+- crear Execution y ExecutionAttempt inmutables por intento;
+- fijar versiones de proyecto, agente, skill, tool, modelo y contratos;
+- provisionar y terminar runtimes aislados;
+- imponer límites de CPU, memoria, disco, red, tiempo, tokens, coste y llamadas;
+- capturar logs, métricas, artefactos y resultados;
+- recuperar fallos sin duplicar efectos externos.
+
+No debe:
+- modificar directamente estados canónicos;
+- recibir secretos globales o credenciales del operador;
+- montar el socket Docker, home del host o filesystem irrestricto;
+- confiar en prompts, output de modelos o mensajes de cola;
+- reintentar efectos externos inciertos sin reconciliación.
+
+## 2. Modelo de ejecución
+
+| Entidad | Significado | Mutabilidad |
+|---|---|---|
+| Task | Unidad lógica de trabajo dentro de una misión | Estado gobernado por Kernel |
+| Execution | Solicitud concreta de ejecutar una Task bajo snapshots fijados | Registro durable; identidad estable |
+| ExecutionAttempt | Un intento numerado de una Execution | Historial append-only |
+| RuntimeInstance | Proceso/contenedor efímero asignado a un intento | Ciclo de vida temporal |
+| Lease | Propiedad temporal de un intento por un worker | Renovable y expirable |
+| Artifact | Salida referenciada por metadata, checksum y ACL | Versionado/inmutable |
+| Checkpoint | Estado recuperable validado por runtime | Versionado y condicionado por capacidad |
+
+Una Task puede tener varias Executions por replanificación explícita. Una Execution puede tener varios Attempts por política de retry. No sobrescribir intentos previos.
+
+## 3. Máquina de estados propuesta
+
+Execution: `QUEUED → CLAIMED → STARTING → RUNNING → VALIDATING → SUCCEEDED`.
+
+Ramas terminales: `FAILED`, `CANCELLED`, `TIMED_OUT`, `REJECTED`, `EXPIRED`.
+
+Un intento fallido no cambia automáticamente la Task a READY. El Kernel aplica una transición autorizada según política, límite de intentos y resultado de reconciliación. La cancelación es una intención durable que debe propagarse al runtime y verificarse.
+
+## 4. Protocolo de claim y lease
+
+1. Dispatcher publica un identificador de trabajo, nunca autoridad ni secretos.
+2. Worker solicita claim con identidad de servicio.
+3. El Control Plane valida elegibilidad, policy, concurrencia y versión esperada.
+4. Se reserva el intento y se incrementa un fencing token monotónico.
+5. Worker recibe lease, expiración, snapshot y presupuesto mínimo.
+6. Heartbeat renueva lease si el worker sigue autorizado.
+7. Cada escritura de resultado incluye fencing token; tokens antiguos son rechazados.
+8. Al expirar lease, reconciliador inspecciona runtime y efectos antes de reasignar.
+
+La expiración no demuestra que el proceso anterior terminó. Nunca permitir que un worker con fencing token obsoleto confirme resultados.
+
+## 5. Retries, idempotencia y efectos inciertos
+
+Clasificar fallos como transitorios, permanentes, cancelación, timeout, límite de presupuesto o resultado incierto. Aplicar backoff exponencial con jitter y máximo de intentos; no reintentar errores de autorización, schema o policy sin cambio explícito.
+
+Cada llamada con efecto externo lleva operation ID e idempotency key vinculados a actor, tenant, tool, operación y hash canónico del payload. Si el proveedor no ofrece idempotencia, registrar estado `unknown` y ejecutar reconciliación (consulta de estado, búsqueda por referencia o intervención humana). Nunca asumir que timeout equivale a fallo.
+
+## 6. Sandbox y capacidades
+
+Perfil de runtime debe declarar:
+- identidad de servicio efímera;
+- usuario no privilegiado, root filesystem de solo lectura cuando sea viable;
+- workspace temporal por intento y límites de almacenamiento;
+- red saliente bloqueada por defecto con allowlist de destinos;
+- sin Docker socket, host mounts ni credenciales heredadas;
+- CPU, RAM, procesos, duración, concurrencia y tamaño de salida;
+- credenciales de alcance mínimo inyectadas por operación y retiradas al finalizar;
+- destrucción verificable y limpieza de temporales.
+
+El contenedor por sí solo no es prueba suficiente de aislamiento. La implementación requiere threat review y pruebas negativas del runtime.
+
+## 7. Contrato mínimo de resultado
+
+Todo resultado debe incluir `execution_id`, `attempt_id`, `fencing_token`, estado terminal, timestamps UTC, versión del contrato, resumen saneado, referencias de artefactos, métricas de uso, correlation ID y evidencia de validación. Validar schema, tamaño, MIME, checksum, ACL y criterios de aceptación antes de aceptar el resultado.
+
+## 8. Observabilidad y auditoría
+
+Correlacionar Task → Execution → Attempt → Worker → Model/Tool → Artifact. Emitir eventos para claim, lease renewal/expiry, runtime start/stop, tool invocation, timeout, cancellation, retry, reconciliation y finalización. No registrar prompts, secretos ni documentos completos por defecto.
+
+## 9. Pruebas de aceptación obligatorias
+
+- dos workers compiten por la misma Execution y solo uno obtiene claim válido;
+- worker antiguo no puede confirmar tras perder lease;
+- reinicio del dispatcher no pierde trabajo outbox;
+- mensaje duplicado no produce un segundo efecto;
+- timeout después de efecto externo conduce a reconciliación, no retry ciego;
+- cancelación termina runtime y revoca credenciales;
+- red, filesystem, CPU, RAM y tiempo respetan límites;
+- resultado con schema inválido o artefacto no autorizado se rechaza;
+- PostgreSQL conserva historial si Redis o Qdrant no están disponibles.
+
+## 10. Secuencia de implementación
+
+1. Separar Task, Execution y Attempt en dominio y migraciones.
+2. Implementar outbox transaccional y dispatcher deduplicable.
+3. Implementar claim atómico, lease y fencing token.
+4. Añadir worker local de desarrollo con identidad de servicio.
+5. Añadir runtime adapter y pruebas de aislamiento antes de ejecutar código no confiable.
+6. Incorporar cancelación, reconciliación, artefactos y presupuestos.
+7. Ejecutar chaos/failure tests y completar release gates.
+
+No marcar esta capacidad como `verified` hasta adjuntar CI, pruebas de concurrencia, evidencia de aislamiento y recuperación reproducible.

@@ -100,3 +100,18 @@ Se amplió la definición de NEXUS AI para cubrir no sólo el MVP, sino también
 
 ### Límite de esta revisión
 Es una ampliación documental y de diseño. No implementa por sí misma los módulos futuros, no cambia el estado de seguridad del runtime, no despliega backend/workers ni declara producción lista. El documento `implementation/IMPLEMENTATION-STATUS.md` sigue siendo la referencia para el estado del código observado.
+
+
+## 9. Fortalecimiento de documentación operativa (22 de diciembre de 2026)
+
+Se añadieron guías de diseño con contratos, límites y criterios de aceptación para cerrar vacíos entre la arquitectura de referencia y la implementación futura:
+
+- `execution/EXECUTION-PLANE.md`: separa Task, Execution y ExecutionAttempt; define claim, lease, fencing, sandbox, reconciliación de efectos inciertos y pruebas de concurrencia/recuperación.
+- `intelligence/MODEL-GATEWAY-AND-MEMORY.md`: define routing gobernado, privacidad, presupuestos, metering, provenance, ACL antes de retrieval, evaluación y borrado coordinado.
+- `governance/DOCUMENTATION-STANDARDS.md`: formaliza jerarquía normativa, estados independientes de decisión/implementación, evidencia, trazabilidad y checklist de revisión.
+- `operations/ENVIRONMENT-MATRIX.md`: diferencia Local, CI, Preview y Production; documenta clases de configuración, OAuth del portal y cambios seguros por entorno.
+- `DOCUMENT-INDEX.md`: incorpora las nuevas rutas para navegación.
+
+### Estado y límites
+
+Estos entregables son especificaciones documentales. No implementan workers, sandbox, Model Gateway, embeddings, RBAC, aislamiento multi-tenant ni backend productivo. El estado de código continúa gobernado por `implementation/IMPLEMENTATION-STATUS.md`. La validación de portal/links y CI debe adjuntarse al PR antes de considerar estos cambios listos para integrar.

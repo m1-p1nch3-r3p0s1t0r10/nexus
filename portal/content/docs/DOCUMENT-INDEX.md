@@ -57,3 +57,9 @@ La documentación de `implementation/` describe el baseline recibido; no reempla
 
 ## Gobierno documental
 - `DOCUMENTATION-REVIEW.md`: hallazgos de la revisión integral, prioridades, jerarquía normativa y estados de implementación.
+- `governance/DOCUMENTATION-STANDARDS.md`: jerarquía normativa, estados, trazabilidad, revisión y publicación documental.
+
+## Planos operativos ampliados
+- `execution/EXECUTION-PLANE.md`: Task/Execution/Attempt, leases, fencing, sandbox, retries, reconciliación y pruebas de aceptación.
+- `intelligence/MODEL-GATEWAY-AND-MEMORY.md`: routing de modelos, presupuestos, provenance, ACL, retrieval, evaluación y borrado.
+- `operations/ENVIRONMENT-MATRIX.md`: separación Local/CI/Preview/Production, configuración, OAuth y procedimiento de cambios seguros.
