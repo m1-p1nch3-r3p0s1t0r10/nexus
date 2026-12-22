@@ -10,7 +10,7 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 
 ## 2. Estado de cierre de la auditoría
 
-**La auditoría todavía no se declara completa.** Se inventariaron los 68 documentos y se comprobaron sus enlaces relativos; el índice cubre los otros 67 documentos y la lista de autoenlaces cubre los acrónimos del glosario. La revisión semántica profunda se concentró en los documentos de arquitectura, implementación, API, producto, seguridad, operaciones y calidad que sustentan el baseline. El [Document Control Register](governance/DOCUMENT-CONTROL-REGISTER.md) ahora centraliza responsable funcional, tipo, fecha de inspección y estado de revisión para los 68 documentos inventariados. Todas las filas se mantienen explícitamente abiertas hasta completar su lectura semántica y contraste. Quedan por cerrar la revisión semántica individual de documentos auxiliares/heredados y plantillas, los anchors/URLs externas y la navegación renderizada en el portal. No fusionar ni iniciar nuevas fases mientras estos puntos sigan abiertos.
+**La auditoría todavía no se declara completa.** Se inventariaron 69 documentos en `portal/content/docs/`; el índice cubre los otros 68 y el registro de control contiene 69 filas, incluida su propia entrada. La auditoría automática de enlaces relativos, anchors, cobertura del índice y correspondencia del glosario está incorporada en CI. La comprobación de enlaces externos está en ejecución y se reportarán por separado los destinos que bloqueen sondas automáticas. La revisión semántica profunda se concentró en los documentos de arquitectura, implementación, API, producto, seguridad, operaciones y calidad que sustentan el baseline. El [Document Control Register](governance/DOCUMENT-CONTROL-REGISTER.md) ahora centraliza responsable funcional, tipo, fecha de inspección y estado de revisión para los 69 documentos inventariados. Todas las filas se mantienen explícitamente abiertas hasta completar su lectura semántica y contraste. Quedan por cerrar la revisión semántica individual de documentos auxiliares/heredados y plantillas, la verificación de URLs externas y la navegación renderizada en el portal. No fusionar ni iniciar nuevas fases mientras estos puntos sigan abiertos.
 
 ## 3. Hallazgos prioritarios de la auditoría contra código
 
@@ -27,7 +27,8 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 | P1 | OAuth del portal no autentica el backend | Mantener separación explícita |
 | P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
 | P2 | Metadatos de responsable y fecha de revisión no son consistentes en todo el corpus | Completar registro de control documental o encabezados normalizados |
-| P2 | Anchors, URLs externas y navegación renderizada aún no están validados de extremo a extremo | Ejecutar validación de anchors/URLs y revisión funcional del portal |
+| P2 | Los anchors de encabezados no se generaban de forma consistente en la vista Markdown | Se añadieron IDs estables para H1–H6 y un check automático de anchors en CI |
+| P2 | URLs externas y navegación renderizada aún no están validadas de extremo a extremo | Ejecutar comprobación de alcance HTTP y revisión funcional del portal |
 
 ## 4. Entregables de la revisión documental
 
@@ -39,6 +40,9 @@ Cambios realizados en esta auditoría:
 - Actualización de `implementation/API-CONTRACTS.md` como inventario de rutas reales.
 - Actualización del backlog S01/S04 para indicar brechas verificadas.
 - Actualización de Release Gates para reflejar que los gates no están aprobados.
+- Creación de `scripts/audit_docs.py` y job de CI para enlaces relativos, anchors, cobertura del índice y correspondencia del glosario.
+- Registro central de responsables funcionales, clasificación y estado de revisión de los 69 documentos.
+- Corrección de IDs de encabezados H1–H6 y etiquetas de todas las categorías de navegación del portal.
 
 ## 5. Coherencia arquitectónica
 
@@ -84,7 +88,7 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 10. Obtener benchmarks para fijar SLO, capacidad y costes.
 11. Ejecutar restore drills y registrar RPO/RTO observados.
 12. Implementar evaluación continua y gates de publicación.
-13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 68 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. Estas comprobaciones no validan anchors, URLs externas ni el comportamiento visual del portal.
+13. Validar enlaces internos, navegación, glosario y referencias de todos los documentos. **Comprobaciones ejecutadas:** se revisaron los enlaces Markdown relativos de los 68 documentos de `portal/content/docs/`; no se encontraron destinos relativos inexistentes. Se compararon los encabezados del glosario con la lista de términos enlazados automáticamente por `MarkdownContent.tsx`; todos los encabezados de acrónimos tienen correspondencia. La comprobación de anchors ahora forma parte del script de CI; su resultado debe ser verde para el SHA final. La comprobación externa separa destinos accesibles de respuestas restringidas o rate-limited. El comportamiento visual debe revisarse en el Preview autenticado.
 
 ## 9. Alcance y limitaciones de esta revisión
 
