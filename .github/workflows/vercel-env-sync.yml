@@ -24,16 +24,16 @@ jobs:
       - name: Validate required secrets
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
-          GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+          AUTH_GITHUB_ID: ${{ secrets.AUTH_GITHUB_ID }}
+          AUTH_GITHUB_SECRET: ${{ secrets.AUTH_GITHUB_SECRET }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
           AUTH_URL: ${{ secrets.AUTH_URL }}
-          GITHUB_ALLOWED_USERS: ${{ secrets.GITHUB_ALLOWED_USERS }}
+          NEXUS_ALLOWED_USERS: ${{ secrets.NEXUS_ALLOWED_USERS }}
         shell: bash
         run: |
           set -euo pipefail
           missing=()
-          for name in VERCEL_TOKEN GITHUB_CLIENT_ID GITHUB_CLIENT_SECRET AUTH_SECRET AUTH_URL GITHUB_ALLOWED_USERS; do
+          for name in VERCEL_TOKEN AUTH_GITHUB_ID AUTH_GITHUB_SECRET AUTH_SECRET AUTH_URL NEXUS_ALLOWED_USERS; do
             if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
           done
           if (( ${#missing[@]} > 0 )); then
@@ -47,21 +47,21 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_PROJECT_ID: prj_zp4dm6t9RctaL2mFnFd09Uq4cXEH
           VERCEL_TEAM_ID: team_96QeO7WBav6SI0KEQ5QD70sN
-          GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
-          GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+          AUTH_GITHUB_ID: ${{ secrets.AUTH_GITHUB_ID }}
+          AUTH_GITHUB_SECRET: ${{ secrets.AUTH_GITHUB_SECRET }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
           AUTH_URL: ${{ secrets.AUTH_URL }}
-          GITHUB_ALLOWED_USERS: ${{ secrets.GITHUB_ALLOWED_USERS }}
+          NEXUS_ALLOWED_USERS: ${{ secrets.NEXUS_ALLOWED_USERS }}
         shell: bash
         run: |
           set -euo pipefail
           node <<'NODE'
           const required = [
-            ["GITHUB_CLIENT_ID", "encrypted"],
-            ["GITHUB_CLIENT_SECRET", "encrypted"],
+            ["AUTH_GITHUB_ID", "encrypted"],
+            ["AUTH_GITHUB_SECRET", "encrypted"],
             ["AUTH_SECRET", "encrypted"],
             ["AUTH_URL", "encrypted"],
-            ["GITHUB_ALLOWED_USERS", "encrypted"],
+            ["NEXUS_ALLOWED_USERS", "encrypted"],
           ];
 
           async function main() {
