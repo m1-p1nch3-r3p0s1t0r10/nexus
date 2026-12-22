@@ -20,6 +20,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 
 | Documento | Responsable funcional | Tipo | Estado de revisión | Última inspección |
 |---|---|---|---|---|
+| [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión semántica en curso | 2026-12-22 |
 | [`DOCUMENT-INDEX.md`](../DOCUMENT-INDEX.md) | Documentation Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
