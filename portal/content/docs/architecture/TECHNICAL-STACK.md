@@ -23,7 +23,7 @@
 | Qdrant | Índices vectoriales y recuperación semántica | Fuente canónica |
 
 ## Despliegue inicial
-Docker Compose orquesta API, workers y dependencias. La GPU es opcional para el Kernel. Los proveedores de modelos locales o comerciales se conectan mediante Model Gateway y pueden requerir credenciales/costes externos.
+El Compose actual orquesta la API FastAPI y las dependencias PostgreSQL, Redis y Qdrant. No incluye workers ni servicio de migraciones. Los workers y el servicio migrator pertenecen a la topología objetivo y requieren implementación. La GPU es opcional para el Kernel. Los proveedores de modelos locales o comerciales se conectan mediante Model Gateway y pueden requerir credenciales/costes externos.
 
 ## Fuera del MVP
 Kubernetes y el acoplamiento obligatorio a un framework de agentes específico.
