@@ -22,7 +22,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 
 | Documento | Responsable funcional | Tipo | Estado de revisión | Última inspección |
 |---|---|---|---|---|
-| [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión semántica en curso | 2026-12-22 |
+| [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión focalizada cerrada | 2026-12-22 |
 | [`DOCUMENT-INDEX.md`](../DOCUMENT-INDEX.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión focalizada cerrada | 2026-12-22 |
 | [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
@@ -97,7 +97,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | Documento | Responsable funcional | Tipo | Estado de revisión | Última inspección |
 |---|---|---|---|---|
 | [`CHANGELOG.md`](../../../../CHANGELOG.md) | Engineering Delivery | Change history | Revisión focalizada cerrada | 2026-12-22 |
-| [`README.md`](../../../../README.md) | Product & Engineering | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`README.md`](../../../../README.md) | Product & Engineering | Entry/overview guide | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/README.md`](../../../../agents/README.md) | Agent Platform | Entry/overview guide | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/skills/developer/SKILL.md`](../../../../agents/skills/developer/SKILL.md) | Agent Platform | Skill definition | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/skills/memory_curator/SKILL.md`](../../../../agents/skills/memory_curator/SKILL.md) | Agent Platform | Skill definition | Revisión focalizada cerrada | 2026-12-22 |
