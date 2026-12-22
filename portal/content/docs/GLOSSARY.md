@@ -160,6 +160,30 @@ Norma internacional para representar fechas y horas con formatos inequívocos. T
 ### VPS
 *Virtual Private Server* — servidor privado virtual, una instancia virtualizada de servidor.
 
+
+## Agentes, runtimes y cadena de suministro
+
+### SPI
+*Service Provider Interface* — interfaz mediante la cual una plataforma permite conectar implementaciones intercambiables que cumplen un contrato definido.
+
+### SBOM
+*Software Bill of Materials* — inventario legible por máquina de los componentes y dependencias incluidos en un artefacto de software.
+
+### CVE
+*Common Vulnerabilities and Exposures* — identificador público normalizado para vulnerabilidades de ciberseguridad conocidas.
+
+### Adapter (adaptador)
+Componente de traducción que conecta una interfaz externa con los contratos internos de NEXUS sin transferir autoridad ni filtrar dependencias externas al dominio.
+
+### Checkpoint
+Punto de recuperación versionado de una ejecución. Su portabilidad depende de un formato compatible y de pruebas explícitas.
+
+### Execution Envelope
+Sobre de ejecución creado por NEXUS que fija identidad, versiones, contexto autorizado, capacidades, límites y referencias para un intento.
+
+### Runtime
+Proceso o motor que ejecuta el comportamiento de un agente dentro de los límites asignados por NEXUS.
+
 ## Convenciones de lectura
 
 - **P0**, **P1** y **P2** expresan prioridad de un requisito; no son acrónimos.
