@@ -2,6 +2,7 @@
 
 **Repositorio:** `m1-p1nch3-r3p0s1t0r10/nexus`  
 **Fecha de inventario:** 2026-12-22  
+**Alcance:** los 86 archivos Markdown del repositorio, no solo el portal documental.  
 **Estado general:** auditoría en curso; no declarar corpus completo hasta que cada fila tenga revisión semántica cerrada y los checks automáticos pasen.
 
 Este registro es la fuente central para responsable funcional, clasificación, estado de revisión y fecha. La fecha indica la última inspección/inventario, no aprobación ni revisión semántica completa. Los responsables son roles funcionales, no personas asignadas. La asignación individual deberá hacerse en el proceso de ejecución del proyecto.
@@ -90,6 +91,28 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`templates/SKILL.template.md`](../templates/SKILL.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`templates/SPRINT-EXECUTION-RECORD.md`](../templates/SPRINT-EXECUTION-RECORD.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 | [`templates/TASK.template.md`](../templates/TASK.template.md) | Document Owner of the target artifact | Template | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+
+## Documentación fuera del portal
+
+| Documento | Responsable funcional | Tipo | Estado de revisión | Última inspección |
+|---|---|---|---|---|
+| [`CHANGELOG.md`](../../../../CHANGELOG.md) | Engineering Delivery | Change history | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`README.md`](../../../../README.md) | Product & Engineering | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/README.md`](../../../../agents/README.md) | Agent Platform | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/developer/SKILL.md`](../../../../agents/skills/developer/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/memory_curator/SKILL.md`](../../../../agents/skills/memory_curator/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/planner/SKILL.md`](../../../../agents/skills/planner/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/project_manager/SKILL.md`](../../../../agents/skills/project_manager/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/researcher/SKILL.md`](../../../../agents/skills/researcher/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`agents/skills/reviewer/SKILL.md`](../../../../agents/skills/reviewer/SKILL.md) | Agent Platform | Skill definition | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`portal/README.md`](../../../README.md) | Documentation Portal | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`portal/content/NEXUS-AI-PROJECT-DEFINITION.md`](../../NEXUS-AI-PROJECT-DEFINITION.md) | Documentation Portal | Historical/reference | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`portal/content/README.md`](../../README.md) | Documentation Portal | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`prompts/memory/curate.md`](../../../../prompts/memory/curate.md) | Agent Platform | Prompt artifact | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`prompts/project/definition.md`](../../../../prompts/project/definition.md) | Agent Platform | Prompt artifact | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`prompts/system/base.md`](../../../../prompts/system/base.md) | Agent Platform | Prompt artifact | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`prompts/tasks/decompose.md`](../../../../prompts/tasks/decompose.md) | Agent Platform | Prompt artifact | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
+| [`tools/README.md`](../../../../tools/README.md) | Tool Platform | Entry/overview guide | Inventario confirmado; revisión semántica integral pendiente | 2026-12-22 |
 
 ## Proceso de cierre
 
