@@ -44,7 +44,9 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | FR-TSK-004 + FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
 | FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada y resultado estructurado validado por Kernel |
-| FR-POL-001 + FR-APR-001 + FR-TOL-007 + FR-AUTO-001 | Security & governance | S01/S09 | planned | Authz por invocación, approval hash-bound, Tool Gateway y pruebas negativas |
+| FR-POL-001 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto; pruebas negativas server-side |
+| FR-APR-001 + FR-TOL-007 | Tool governance | S09 | planned | Approval hash-bound, Tool Gateway y autorización por invocación |
+| FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
 | FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
 | NFR-DUR/COST/PORT/OPS/OBS | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
