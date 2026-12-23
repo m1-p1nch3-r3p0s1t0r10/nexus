@@ -50,7 +50,7 @@ SDK Python/TypeScript y CLI futuros deben consumir APIs públicas, respetar aute
 Cada extensión tiene descriptor versionado, tests de contrato, tests negativos de permisos, threat review, SBOM/dependencias, límites configurados, observabilidad, owner y procedimiento de desactivación. La conexión de un proveedor no equivale a habilitarlo para todos los proyectos.
 ## 10. Gobierno de conectores, frameworks y motores de workflow
 
-Toda integración se clasifica como candidate, evaluating, approved, enabled, suspended o retired. El registro identifica owner, versión, scopes, clasificación de datos, entornos permitidos, límites, región, dependencias, licencia, riesgos, evidencia de conformidad y procedimiento de revocación.
+Toda integración sigue un único ciclo de vida normativo: proposed → reviewed → development → conformance-passing → security-reviewed → enabled → deprecated → disabled/retired (véase §4). No se introduce una segunda máquina de estados. El registro identifica owner, versión, scopes, clasificación de datos, entornos permitidos, límites, región, dependencias, licencia, riesgos, evidencia de conformidad y procedimiento de revocación.
 
 ### 10.1 Evaluación mínima
 - Compatibilidad con contratos NEXUS y pruebas de conformidad.
