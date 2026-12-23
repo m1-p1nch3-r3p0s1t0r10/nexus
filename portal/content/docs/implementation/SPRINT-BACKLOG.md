@@ -74,3 +74,23 @@
 3. Una capacidad puede permanecer parcial o bloqueada aunque el sprint avance.
 4. Las excepciones requieren owner, motivo, riesgo, mitigación y expiración.
 5. La selección de un framework o proveedor requiere ADR; no se asume por aparecer en ejemplos o conversaciones.
+## S13 — No se crea un sprint paralelo
+
+La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 ni se alteran los gates de cierre.
+
+### Criterios de aceptación ampliados por sprint
+- **S01:** migraciones revisadas; identidad backend; autorización y aislamiento probados antes de exposición.
+- **S02:** snapshots de proyecto inmutables y referencias versionadas.
+- **S03:** manifiestos y capacidades declarativas validados; registro no ejecuta contenido.
+- **S04:** DAG acíclico, orden topológico determinista, plan versionado y replanificación controlada.
+- **S05:** ACL/provenance/retención; retrieval no amplía scope.
+- **S06:** Task/Execution/Attempt, worker lease/fencing, cancelación y sandbox real.
+- **S07:** benchmark y ADR de motor durable; adapter neutral, outbox/dispatcher, recuperación y reconciliación.
+- **S08:** Model Gateway, perfiles permitidos, presupuesto jerárquico, metering y conciliación.
+- **S09:** Tool Gateway, MCP opcional, autorización por llamada y approvals ligadas a payload.
+- **S10:** trazas end-to-end, audit, datasets y regresión.
+- **S11:** consolas operativas, SDK y CLI solo sobre APIs estables y gobernadas; portal documental separado.
+- **S12:** failure/chaos tests, threat review, backup/restore, capacity y release gates.
+
+### Dependencias bloqueantes
+No comenzar ejecución agentic autónoma antes de identidad/autorización, aislamiento, migraciones, idempotencia y contratos de ejecución. No activar tools con efectos externos antes de Tool Gateway y approval policy. No habilitar UI visual antes de contratos y permisos. No seleccionar motor durable sin ADR-009 y benchmark. Estas dependencias no autorizan a saltarse el orden ni a marcar sprints cerrados sin evidencia.
