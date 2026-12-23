@@ -103,3 +103,15 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 ## 9. Alcance y limitaciones de esta revisión
 
 Esta auditoría corrige afirmaciones contra el código inspeccionado y armoniza parte de la documentación. No implementa workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
+## 5. Propuesta de evolución de capacidades agentic — revisión documental
+
+Se incorporó una propuesta dentro de la documentación vigente, sin crear un roadmap paralelo ni modificar el estado de implementación. Las ampliaciones cubren arquitectura de orquestación durable, motores candidatos, adapters, ejecución/recovery, gobierno de MCP/tools, aprobación ligada a payload, budgets, evaluación, experiencia operativa, requisitos y trazabilidad.
+
+Decisiones abiertas:
+- ADR-009: selección de motor durable, pendiente de benchmark y aprobación.
+- ADR-010: modularidad y criterios de extracción, propuesto y pendiente de aprobación.
+- ADR-011: contrato de aprobación inmutable, propuesto y pendiente de aprobación.
+
+No se seleccionó ni adoptó Temporal, Restate, Inngest, Hatchet o framework alguno. Se mantiene ADR-008 y la neutralidad tecnológica. No se añadió un sprint; la propuesta se distribuye en S01–S12.
+
+**Estado:** propuesta documental en revisión; las capacidades nuevas permanecen planned. No iniciar implementación por el solo hecho de incorporar estos requisitos. Requiere revisión semántica, checks automáticos, CI y validación autenticada del Preview de esta rama antes de cerrar la documentación.
