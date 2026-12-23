@@ -98,14 +98,14 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 10. Obtener benchmarks para fijar SLO, capacidad y costes.
 11. Ejecutar restore drills y registrar RPO/RTO observados.
 12. Implementar evaluación continua y gates de publicación.
-13. Revisión de navegación autenticada del Preview de este branch. **Comprobaciones ejecutadas:** el workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) valida enlaces relativos, anchors, índice, glosario, cobertura del registro y categorías en los 86 archivos Markdown; además comprobó 5 URLs externas (5 accesibles, 0 inconclusas). El build de Next.js valida la generación estática. La autenticación Preview está configurada exclusivamente para `docs/enterprise-completion-review`; el branch `docs/documentation-integrity-audit` no dispone de callback OAuth dedicado, por lo que su navegación visual autenticada permanece pendiente y no se presenta como verificada.
+13. Revisión de navegación autenticada del Preview del branch `docs/documentation-integrity-audit` (PR #10), pendiente en aquella auditoría. La autenticación Preview está configurada exclusivamente para `docs/enterprise-completion-review`; no reutilizar su callback en otros branches. El PR #11 tiene un gate independiente de Preview autenticado para `docs/nexus-agent-platform-proposal`, descrito en §10.
 
 ## 9. Alcance y limitaciones de esta revisión
 
 Esta auditoría corrige afirmaciones contra el código inspeccionado y armoniza parte de la documentación. No implementa workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
 ## 10. Propuesta de evolución de capacidades agentic — revisión documental
 
-Se incorporó una propuesta dentro de la documentación vigente, sin crear un roadmap paralelo ni modificar el estado de implementación. Las ampliaciones cubren arquitectura de orquestación durable, motores candidatos, adapters, ejecución/recovery, gobierno de MCP/tools, aprobación ligada a payload, budgets, evaluación, experiencia operativa, requisitos y trazabilidad.
+Se incorporó una propuesta dentro de la documentación vigente, sin crear un roadmap paralelo ni modificar el estado de implementación. Las ampliaciones cubren arquitectura de orquestación durable, motores candidatos, adapters, ejecución/recovery, gobierno de MCP/tools, aprobación ligada a payload, budgets, evaluación, experiencia operativa, requisitos y trazabilidad. La revisión cruzada detectó y corrigió colisiones de IDs, prioridades incoherentes con S01–S12, una taxonomía duplicada del ciclo de vida de integraciones, numeración de sprint engañosa y duplicaciones de trazabilidad.
 
 Decisiones abiertas:
 - ADR-009: selección de motor durable, pendiente de benchmark y aprobación.
@@ -114,4 +114,4 @@ Decisiones abiertas:
 
 No se seleccionó ni adoptó Temporal, Restate, Inngest, Hatchet o framework alguno. Se mantiene ADR-008 y la neutralidad tecnológica. No se añadió un sprint; la propuesta se distribuye en S01–S12.
 
-**Estado:** propuesta documental en revisión; las capacidades nuevas permanecen planned. La auditoría automática, FastAPI platform tests, type check y build Next.js del SHA `45a9e3d02663580a22ccc7e260f7f857fff42e45` pasaron. La revisión semántica de los 15 documentos y la validación visual autenticada del Preview siguen abiertas. No iniciar implementación ni fusionar por el solo hecho de incorporar estos requisitos.
+**Estado:** propuesta documental en revisión; las capacidades nuevas permanecen planned. El cierre exige auditoría documental, 11 pruebas de plataforma FastAPI, type check y build de producción del portal en verde sobre el último SHA de PR #11; los resultados se conservan en el historial de GitHub Actions. La revisión semántica de los 15 documentos y la validación visual autenticada del Preview siguen abiertas. No iniciar implementación ni fusionar por el solo hecho de incorporar estos requisitos.
