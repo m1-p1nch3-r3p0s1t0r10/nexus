@@ -41,12 +41,12 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 
 | Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
 |---|---|---:|---|---|
-| FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
+| FR-TSK-004 + FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
-| FR-EXE-001/002/003 | Execution | S06 | planned | Task/Execution/Attempt, claim, lease/fencing, cancelación y pruebas de caída |
-| FR-EXE-004/005/006 | Reliability/runtime | S06–S09 | planned | Idempotencia/reconciliación, aislamiento de sandbox y validación de resultado |
-| FR-GOV-001/002/004/005 | Security & governance | S01/S09 | planned | Authz por invocación, approval hash-bound, Tool Gateway y pruebas negativas |
-| FR-GOV-003 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
+| FR-EXE-009/010 + FR-EXE-007 | Execution | S06 | planned | Task/Execution/Attempt, resultado validado, lease/fencing, cancelación y pruebas de caída |
+| FR-EXE-007/008 + FR-TOL-006 | Reliability/runtime | S06–S09 | planned | Idempotencia/reconciliación, aislamiento de sandbox y recuperación de efectos inciertos |
+| FR-POL-001 + FR-APR-001 + FR-TOL-007 + FR-AUTO-001 | Security & governance | S01/S09 | planned | Authz por invocación, approval hash-bound, Tool Gateway y pruebas negativas |
+| FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
 | NFR-DUR/COST/PORT/OPS/OBS | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
 
