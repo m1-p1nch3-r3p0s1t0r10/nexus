@@ -38,7 +38,7 @@ Detener ejecuciones, revocar credenciales, preservar evidencia, delimitar alcanc
 - Browser, terminal y filesystem son capacidades de alto riesgo: aislamiento, allowlists, límites y auditoría obligatorios.
 - El contenido de páginas, correos, issues y archivos puede contener prompt injection; se trata como dato no confiable.
 - La conexión de un servicio externo no concede acceso transversal a todos los proyectos ni agentes.
-## 12. Autorización de acciones agentic y aprobaciones
+## Autorización de acciones agentic y aprobaciones
 
 El modelo de lenguaje nunca es autoridad de autorización. La intención expresada en prompt, plan o respuesta no concede permisos. Toda acción se autoriza server-side en el momento de ejecutarse.
 
