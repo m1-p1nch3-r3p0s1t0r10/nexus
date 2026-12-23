@@ -25,3 +25,11 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Aligned delivery roadmap and sprint backlog with ADR-008: framework-neutral Native Runtime first; external frameworks remain optional adapters.
 - Marked inherited baseline roadmap and project definition as historical references.
 - Documentation-only change; no runtime, backend, authentication, sandbox, multi-tenancy or production security capability is implied by these documents.
+
+## Unreleased — propuesta documental de evolución agentic
+
+- Integrada en arquitectura vigente una propuesta de orquestación durable, Experience & Operations como superficie transversal y límites de autoridad entre NEXUS, motores, frameworks y gateways.
+- Añadidos ADR-009 (motor durable), ADR-010 (modularidad) y ADR-011 (aprobaciones inmutables), todos propuestos y pendientes de aprobación.
+- Ampliados Execution Plane, adapters/MCP, seguridad, threat model, Model Gateway, presupuestos, evaluación, requisitos y criterios de aceptación.
+- Distribuidas las capacidades en S01–S12; no se crea sprint adicional ni se declara implementada ninguna capacidad nueva.
+- Trazabilidad actualizada y 15 documentos marcados para revisión semántica en el Document Control Register.
