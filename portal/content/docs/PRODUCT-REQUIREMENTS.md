@@ -111,7 +111,7 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-ORC-003 P1: reconciliar estado canónico NEXUS con estado técnico y efectos externos.
 
 ### Execution & reliability
-- FR-EXE-009 P0: separar Task, Execution y ExecutionAttempt como entidades con identidad y ciclo de vida diferenciados.
+- FR-EXE-009 P1: separar Task, Execution y ExecutionAttempt como entidades con identidad y ciclo de vida diferenciados.
 - FR-EXE-010 P1: validar resultados estructurados, schemas, artefactos, checksums, ACL y criterios antes de aceptar cierre.
 
 ### Governance & cost
@@ -119,7 +119,7 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-APR-001 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
 - FR-COST-001 P1: presupuesto jerárquico con reserva, metering y conciliación.
 - FR-TOL-007 P1: cada tool/MCP invocation se valida y autoriza en Tool Gateway.
-- FR-AUTO-001 P1: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
+- FR-AUTO-001 P2: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
 
 ### Developer & operator experience
 - FR-EXP-001 P2: Execution Explorer muestra historial y evidencia con ACL.
