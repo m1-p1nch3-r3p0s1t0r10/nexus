@@ -75,3 +75,18 @@ Clasificar como `critical`, `high`, `medium` o `low` según confidencialidad, in
 ## 7. Riesgos abiertos del baseline
 
 El baseline aún no demuestra OIDC, RBAC/ABAC efectivo, tenant isolation, sandbox, egress control, approval workflow ni audit append-only. El baseline no implementa autenticación de API mediante API key ni OIDC; no satisface estos requisitos. No desplegar el baseline públicamente.
+## 8. Riesgos adicionales de orquestación agentic
+
+| Escenario | Impacto | Controles requeridos |
+|---|---|---|
+| Replay repite una escritura externa | Efectos duplicados o pérdida económica | Idempotency ledger, hash de payload, reconciliación y política de replay |
+| Worker pierde lease y confirma tarde | Corrupción o doble ejecución | Fencing token validado en cada commit y efecto |
+| Agente actúa como confused deputy mediante tool/MCP | Acceso no autorizado | Identidad delegada, autorización por invocación y scopes mínimos |
+| Aprobación reutilizada con payload alterado | Operación no consentida | Aprobación ligada a hash, destino, scopes, expiración y policy version |
+| Prompt injection induce exfiltración | Fuga de datos y efectos externos | Clasificación, ACL, egress deny-by-default y Tool Gateway |
+| Loop/retry amplifica coste o carga | Agotamiento de presupuesto/DoS | Límites jerárquicos, máximo de intentos, circuit breaker y kill switch |
+| Motor/framework comprometido | Manipulación de workflow | Estado canónico NEXUS, adapters con privilegios mínimos y revocación |
+| Conector malicioso/comprometido | Exfiltración y supply-chain compromise | Allowlist, SBOM, procedencia, aislamiento y revisión |
+
+### 8.1 Reglas de respuesta
+Un incidente debe poder detener nuevas claims, cancelar runtimes activos, revocar credenciales efímeras, suspender un adapter/conector, preservar historial y artefactos autorizados y reconciliar efectos externos inciertos. La recuperación no debe borrar evidencia ni marcar como fallida una operación cuyo efecto externo todavía se desconoce.
