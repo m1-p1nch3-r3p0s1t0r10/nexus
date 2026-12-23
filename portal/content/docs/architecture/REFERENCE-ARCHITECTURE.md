@@ -133,3 +133,58 @@ Un VPS económico puede alojar control plane ligero; no asumir que ejecutará mo
 ## 10. ADR pendientes antes de elegir tecnología
 
 Motor durable de workflows; object storage y lifecycle; identity provider; motor/lenguaje de policy; tecnología de sandbox; sistema de colas; observabilidad y retención; embeddings/reranking; multi-region/residencia; firma de artefactos y controles supply-chain.
+## 11. Evolución propuesta: orquestación y experiencia sin romper los planos
+
+Esta ampliación conserva la separación lógica de Control Plane, Execution Plane e Intelligence Plane.
+
+### 11.1 Orchestration capabilities dentro del Execution Plane
+La orquestación durable es una capacidad lógica del Execution Plane, coordinada por el Control Plane:
+- Workflow Definition Registry: definiciones y versiones inmutables.
+- Planner: valida DAG, dependencias, ciclos, orden topológico y restricciones.
+- Scheduler/Dispatcher: entrega trabajo elegible sin ser autoridad de estado.
+- Durable Engine Adapter: traduce contratos NEXUS a un motor durable seleccionado.
+- Reconciler: compara estado canónico con ejecuciones, leases y efectos externos.
+- Retry/Recovery Manager: aplica políticas por clase de error y efecto secundario.
+- Signal/Timer Manager: espera eventos, callbacks, vencimientos y approvals.
+- Concurrency/Rate Controller: límites por organización, proyecto, misión, agente, modelo y herramienta.
+
+El motor externo puede conservar historial técnico; PostgreSQL/NEXUS conserva el estado de negocio canónico. El estado del motor no concede permisos ni acepta resultados por sí mismo.
+
+### 11.2 Experience & Operations como superficie transversal
+La experiencia operativa no es un cuarto plano de confianza ni una autoridad paralela. Es una superficie cliente sobre APIs gobernadas:
+- Mission/Workflow Studio para definir y validar planes.
+- Execution Explorer para inspeccionar eventos, intentos, logs y artefactos autorizados.
+- Agent Studio para manifiestos, versiones, perfiles y evaluaciones.
+- Approval Inbox para decisiones ligadas a operaciones inmutables.
+- Cost & Usage Console para presupuestos, consumo y límites.
+- Policy/Audit Console para revisar decisiones, denegaciones y evidencia.
+- SDK, CLI, API y webhooks para automatización externa.
+
+El portal documental actual no es ninguna de estas consolas ni un dashboard operativo.
+
+### 11.3 Límites de autoridad y propiedad
+| Capacidad | Autoridad / propietario | Regla |
+|---|---|---|
+| Estado de negocio, identidad y permisos | NEXUS Control Plane + PostgreSQL | Fuente canónica |
+| Plan validado y versión de misión | NEXUS Planner/Kernel | Inmutable por ejecución |
+| Historial técnico de workflow | Motor durable mediante adapter | No sustituye estado de negocio |
+| Proceso y razonamiento | Runtime/framework adapter | No muta estado global |
+| Modelos e inferencia | Model Gateway | Autorización, metering y presupuesto en NEXUS |
+| Herramientas y MCP | Tool Gateway | Autorizar cada invocación |
+| Memoria original y provenance | Memory Manager + PostgreSQL | Índices vectoriales derivados |
+| Checkpoints | Runtime/artifact store gobernado | Versionados, cifrados, ACL y TTL |
+| Aprobaciones y auditoría | NEXUS | No delegar a framework ni motor |
+
+### 11.4 Evaluación de motores
+No construir un motor general desde cero como primera opción. Ejecutar benchmark de Temporal, Restate, Inngest y Hatchet frente a un baseline nativo mínimo. Evaluar recuperación, señales/timers, retries, cancelación, versionado, deduplicación, efectos inciertos, observabilidad, operación, coste, licencia, residencia y salida. La integración elegida debe ser sustituible mediante Durable Engine Adapter. El motor no puede almacenar la única copia de permisos, approvals, presupuestos o estado aceptado. Decisión pendiente de ADR-009.
+
+### 11.5 Despliegue y modularidad
+Mantener monolito modular para API/Kernel inicialmente. Separar workers y runtimes por aislamiento y ciclo de vida. Evitar microservicios prematuros y Kubernetes en el MVP. Extraer servicios solo con evidencia de capacidad, seguridad, disponibilidad o escalado.
+
+### 11.6 Reglas de no adopción
+- No hacer obligatorio CrewAI, LangGraph, AutoGen, OpenAI Agents SDK ni otro framework.
+- No equiparar workflow automation con ejecución agentic segura.
+- No usar el LLM como scheduler, árbitro de permisos o fuente de estado.
+- No habilitar self-healing con permisos de escritura autónomos.
+- No habilitar marketplace público antes de sandbox, supply-chain review, procedencia y revocación.
+- No prometer exactly-once distribuido; diseñar efectos idempotentes y reconciliables.
