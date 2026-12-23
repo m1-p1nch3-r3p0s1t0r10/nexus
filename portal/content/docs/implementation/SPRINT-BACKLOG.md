@@ -74,7 +74,7 @@
 3. Una capacidad puede permanecer parcial o bloqueada aunque el sprint avance.
 4. Las excepciones requieren owner, motivo, riesgo, mitigación y expiración.
 5. La selección de un framework o proveedor requiere ADR; no se asume por aparecer en ejemplos o conversaciones.
-## S13 — No se crea un sprint paralelo
+## Criterios de aceptación ampliados (sin sprint adicional)
 
 La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 ni se alteran los gates de cierre.
 
