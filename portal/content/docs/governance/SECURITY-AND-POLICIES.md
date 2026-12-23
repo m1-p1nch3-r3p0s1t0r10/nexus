@@ -38,3 +38,24 @@ Detener ejecuciones, revocar credenciales, preservar evidencia, delimitar alcanc
 - Browser, terminal y filesystem son capacidades de alto riesgo: aislamiento, allowlists, límites y auditoría obligatorios.
 - El contenido de páginas, correos, issues y archivos puede contener prompt injection; se trata como dato no confiable.
 - La conexión de un servicio externo no concede acceso transversal a todos los proyectos ni agentes.
+## 12. Autorización de acciones agentic y aprobaciones
+
+El modelo de lenguaje nunca es autoridad de autorización. La intención expresada en prompt, plan o respuesta no concede permisos. Toda acción se autoriza server-side en el momento de ejecutarse.
+
+### 12.1 Flujo de decisión y enforcement
+1. El agente emite una propuesta tipada: actor, agente, tenant, proyecto, herramienta, operación, recurso y payload.
+2. Policy Decision Point evalúa identidad verificada, membresía, scopes, clasificación, entorno, riesgo, límites y presupuesto.
+3. La decisión es allow, approval_required o deny, con policy version y motivo auditable.
+4. Tool Gateway aplica la decisión; no acepta una decisión enviada por el agente.
+5. El conector ejecuta con credencial efímera y scope mínimo.
+6. NEXUS registra solicitud, decisión, aprobación, resultado y evidencia.
+
+La autorización se comprueba de nuevo en el punto de enforcement para evitar TOCTOU entre aprobación y ejecución.
+
+### 12.2 Objeto de aprobación inmutable
+Una aprobación sensible queda ligada a identidad del aprobador/solicitante, tenant, proyecto, recurso, destino, operación tipada, hash canónico del payload, scopes, clasificación, riesgo, expiración, nonce anti-replay y versión de política. Si cambia payload, recurso, destino, scope, clasificación o política aplicable, la aprobación queda invalidada. No convertir una aprobación puntual en permiso permanente.
+
+### 12.3 Autonomía segura y recuperación
+El agente puede detectar, diagnosticar, proponer y simular una corrección. No puede modificar sus políticas, ampliar credenciales, aprobar su acción ni desplegar cambios por sí mismo. La remediación con efecto externo requiere autorización y, según riesgo, aprobación humana independiente.
+
+Estos son requisitos objetivo. El baseline no demuestra Policy Engine efectivo, Approval Manager, Tool Gateway ni sandbox; consultar Implementation Status.
