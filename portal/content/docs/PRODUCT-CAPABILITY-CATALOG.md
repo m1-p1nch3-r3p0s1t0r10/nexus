@@ -156,3 +156,32 @@ Cada feature debe especificar actor/scope; entrada/salida y schema; estados/tran
 ## 19. Métricas de valor
 
 Tasa de tareas aceptadas con evidencia; tasa de éxito/recuperación; tiempo a primer resultado verificable; coste por misión completada; ratio de reintentos/efectos duplicados; approvals pendientes/expirados; cobertura de trazabilidad; regresión de agentes/modelos; tiempo de recuperación y restauraciones verificadas. Las metas se fijan después de medir línea base.
+## 20. Capacidades propuestas para una plataforma de control y ejecución agentic
+
+Esta ampliación refina las capacidades existentes; no las marca como implementadas.
+
+### P0 — Fundamentos
+- Planner DAG determinista: validación, detección de ciclos, orden topológico, restricciones, plan versionado y replanificación controlada.
+- Identity & Authorization: identidad humana/de servicio, tenant/project scope, RBAC + atributos, denegación por defecto y enforcement server-side.
+- Execution domain: Task, Execution y Attempt separados, snapshots inmutables y aceptación por Kernel.
+- Idempotency & Recovery: reserva atómica, hash de payload, deduplicación, reconciliación de efectos inciertos y outbox si se requiere publicación durable.
+- Database lifecycle: migraciones revisadas, upgrade, compatibilidad y rollback/restore.
+
+### P1 — Ejecución gobernada
+- Worker Pool: claim, lease, heartbeat, fencing, cancelación, límites y backpressure.
+- Sandbox: aislamiento real de proceso, filesystem, red, CPU, RAM, disco y tiempo; sin privilegios del host.
+- Durable Engine Adapter: interfaz neutral para motor seleccionado mediante ADR y benchmark.
+- Tool Gateway + MCP: autorización por invocación, schemas, credenciales efímeras, rate limits, idempotencia y audit.
+- Model Gateway: perfiles, routing permitido, privacidad, budgets, usage ledger y conciliación.
+- Approval Manager: aprobaciones puntuales ligadas a payload, destino, scopes y policy version.
+- OpenTelemetry y audit correlacionados de extremo a extremo.
+
+### P2 — Inteligencia y experiencia
+- Memory OS con ACL, provenance, clasificación, retención, borrado y retrieval reconstruible.
+- Agent Teams y delegación acotada, con handoffs auditables y sin permisos heredados implícitamente.
+- Evaluation Studio: datasets versionados, pruebas adversariales, regresión y promoción controlada.
+- Mission/Workflow Studio, Execution Explorer, Agent Studio, Approval Inbox y Cost Console sobre APIs gobernadas.
+- SDK/CLI, webhooks firmados y catálogo privado de extensiones con revisión de supply chain.
+
+## 21. Reglas de priorización reforzadas
+No invertir primero en editor visual, marketplace público, multiagente universal ni self-healing autónomo. Primero demostrar seguridad, durabilidad, aislamiento, reproducibilidad, coste controlado y recuperación. Una interfaz solo expone operaciones con contrato, autorización, auditoría y criterios de aceptación.
