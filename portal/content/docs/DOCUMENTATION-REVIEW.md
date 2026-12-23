@@ -10,11 +10,11 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 
 ## 2. Estado de cierre de la auditoría
 
-La revisión cubrió los **86 archivos Markdown del repositorio**. El portal contiene 69 documentos y el índice incluye los otros 68; el registro central cubre los 86 archivos, incluida su propia entrada. El registro refleja **80 revisiones focalizadas cerradas y 6 documentos históricos/referenciales clasificados**.
+La revisión cubrió los **86 archivos Markdown del repositorio**. El portal contiene 69 documentos y el índice incluye los otros 68; el registro central cubre los 86 archivos, incluida su propia entrada. Tras incorporar la propuesta del PR #11, el registro refleja **64 revisiones focalizadas cerradas, 16 documentos en revisión semántica en curso y 6 documentos históricos/referenciales clasificados**. Los 16 en curso son los 15 documentos modificados por la propuesta más el propio registro de control; el total sigue siendo 86 archivos.
 
 El workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) aprobó los controles automáticos sobre los 86 archivos: enlaces relativos, anchors, cobertura del índice, cobertura del registro, términos del glosario y categorías de navegación. También comprobó 5 URLs externas: 5 accesibles y 0 inconclusas.
 
-El único gate documental que permanece abierto es la **revisión visual autenticada del portal para este branch**. La OAuth App Preview existente está limitada a `docs/enterprise-completion-review`; no se debe reutilizar su callback en `docs/documentation-integrity-audit`. Hasta disponer de un callback OAuth específico o de un método de prueba autenticado aprobado, no afirmar que la navegación visual de este Preview está verificada.
+Para la auditoría documental anterior (PR #10), el gate que permanecía abierto era la **revisión visual autenticada del Preview de aquel branch**. La OAuth App Preview existente está limitada a `docs/enterprise-completion-review`; no se debe reutilizar su callback en otros branches. Para la propuesta actual (PR #11), además permanecen abiertos la revisión semántica de los 15 documentos modificados y la validación visual autenticada del Preview de `docs/nexus-agent-platform-proposal`, como se registra en §10. Hasta disponer de un callback OAuth específico o de un método de prueba autenticado aprobado, no afirmar que la navegación visual de este Preview está verificada.
 
 No fusionar el PR ni iniciar una nueva fase funcional hasta cerrar ese gate y obtener CI/build verdes sobre el SHA final. Esta auditoría no constituye auditoría legal, certificación de seguridad ni prueba de carga.
 
