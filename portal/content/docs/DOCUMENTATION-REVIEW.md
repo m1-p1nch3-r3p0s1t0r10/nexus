@@ -103,7 +103,7 @@ Una ADR aceptada gobierna decisiones técnicas; el estado del código gobierna l
 ## 9. Alcance y limitaciones de esta revisión
 
 Esta auditoría corrige afirmaciones contra el código inspeccionado y armoniza parte de la documentación. No implementa workers, runtime SPI, sandbox, Model Gateway, embeddings, RBAC/ABAC, multi-tenancy, backups ni dashboard operativo. Tampoco constituye certificación de seguridad, privacidad o cumplimiento normativo. Para estado técnico real, consultar [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
-## 5. Propuesta de evolución de capacidades agentic — revisión documental
+## 10. Propuesta de evolución de capacidades agentic — revisión documental
 
 Se incorporó una propuesta dentro de la documentación vigente, sin crear un roadmap paralelo ni modificar el estado de implementación. Las ampliaciones cubren arquitectura de orquestación durable, motores candidatos, adapters, ejecución/recovery, gobierno de MCP/tools, aprobación ligada a payload, budgets, evaluación, experiencia operativa, requisitos y trazabilidad.
 
@@ -114,4 +114,4 @@ Decisiones abiertas:
 
 No se seleccionó ni adoptó Temporal, Restate, Inngest, Hatchet o framework alguno. Se mantiene ADR-008 y la neutralidad tecnológica. No se añadió un sprint; la propuesta se distribuye en S01–S12.
 
-**Estado:** propuesta documental en revisión; las capacidades nuevas permanecen planned. No iniciar implementación por el solo hecho de incorporar estos requisitos. Requiere revisión semántica, checks automáticos, CI y validación autenticada del Preview de esta rama antes de cerrar la documentación.
+**Estado:** propuesta documental en revisión; las capacidades nuevas permanecen planned. La auditoría automática, FastAPI platform tests, type check y build Next.js del SHA `45a9e3d02663580a22ccc7e260f7f857fff42e45` pasaron. La revisión semántica de los 15 documentos y la validación visual autenticada del Preview siguen abiertas. No iniciar implementación ni fusionar por el solo hecho de incorporar estos requisitos.
