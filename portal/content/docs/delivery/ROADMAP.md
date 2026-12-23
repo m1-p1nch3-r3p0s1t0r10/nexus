@@ -43,3 +43,22 @@ Después del primer ciclo, la evolución puede incluir workflows programados ava
 ## Gestión del roadmap
 
 El backlog detallado es el [Sprint Backlog](../implementation/SPRINT-BACKLOG.md). Los cambios de prioridad requieren registrar motivo, dependencias, impacto y aprobación del product owner. Las fechas se fijan solo cuando capacidad y disponibilidad del equipo sean conocidas.
+## 8. Criterios de priorización y puertas de capacidad
+
+La secuencia de doce sprints se mantiene. La propuesta no añade un ciclo paralelo ni adelanta interfaces visuales sobre las garantías del runtime.
+
+| Orden | Capacidad | Dependencias | Criterio para habilitar |
+|---|---|---|---|
+| P0 | Migraciones, identidad, autorización, tenant isolation, DAG determinista, idempotencia y eventos/outbox | DB y Kernel | Pruebas de upgrade, autorización negativa, ciclos, concurrencia y atomicidad |
+| P1 | Execution/Attempt, workers, leases/fencing, sandbox, cancelación y reconciliación | P0 | Conformance, aislamiento y failure tests |
+| P1 | Durable Engine Adapter y motor seleccionado | Contratos + ADR-009 | Benchmark, threat review, recovery y salida probada |
+| P1 | Tool Gateway, MCP, approvals y Model Gateway | Identidad, policy, runtime | Autorización por llamada, aprobación ligada a payload y budgets |
+| P1 | OpenTelemetry, evaluación, usage ledger y audit | Ejecución trazable | Correlación, redacción y regresión |
+| P2 | Agent Studio, Workflow Studio, Execution Explorer y consolas | APIs estables y permisos | Operaciones gobernadas; portal documental separado |
+| P2 | Marketplace privado y extensiones distribuidas | Supply chain, sandbox y lifecycle | Procedencia, revocación y revisión de seguridad |
+
+### 8.1 Puerta de entrada a UI visual
+No iniciar un editor visual completo hasta que exista modelo versionado de workflow, validación DAG determinista, APIs estables, permisos por recurso y representación de errores/recovery. Antes, priorizar formularios estructurados, API y CLI.
+
+### 8.2 Métricas de decisión
+Medir éxito por misión, recuperación, duplicación de efectos, tiempo de recuperación, coste por resultado aceptado, latencia p50/p95, utilización de workers, denegaciones, approvals expiradas, regresiones y carga operativa. Establecer metas numéricas solo tras obtener línea base.
