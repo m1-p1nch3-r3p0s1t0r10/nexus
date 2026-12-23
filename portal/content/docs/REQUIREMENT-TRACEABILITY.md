@@ -35,3 +35,19 @@
 - `blocked`: impedimento y condición de desbloqueo documentados.
 
 La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.
+## Requisitos incorporados por la propuesta de plataforma agentic
+
+Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned hasta que exista implementación y evidencia verificable.
+
+| Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
+|---|---|---:|---|---|
+| FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
+| FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
+| FR-EXE-001/002/003 | Execution | S06 | planned | Task/Execution/Attempt, claim, lease/fencing, cancelación y pruebas de caída |
+| FR-EXE-004/005/006 | Reliability/runtime | S06–S09 | planned | Idempotencia/reconciliación, aislamiento de sandbox y validación de resultado |
+| FR-GOV-001/002/004/005 | Security & governance | S01/S09 | planned | Authz por invocación, approval hash-bound, Tool Gateway y pruebas negativas |
+| FR-GOV-003 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
+| FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
+| NFR-DUR/COST/PORT/OPS/OBS | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
+
+No elevar un requisito compuesto a verified si algún criterio esencial no se ha probado. Desglosar la fila cuando sus subcapacidades tengan estados distintos.
