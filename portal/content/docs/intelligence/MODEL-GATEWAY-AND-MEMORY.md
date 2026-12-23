@@ -87,3 +87,12 @@ Mantener datasets versionados y no sensibles por defecto; registrar prompt/profi
 ## 8. Decisiones pendientes de ADR
 
 Seleccionar proveedores y adapters; embeddings/reranker; política de residencia y retención; motor de evaluación; cifrado/gestión de claves; estrategia de borrado y exportación. Ninguna librería o proveedor se considera adoptado por aparecer como opción en este documento.
+## 9. Presupuestos y control económico jerárquico
+
+El presupuesto se aplica de forma acumulativa por organización, proyecto, misión, ejecución, agente, modelo y herramienta. Cada solicitud registra proveedor/modelo, profile version, tokens cuando estén disponibles, unidades facturables, latencia, retries, coste estimado y coste confirmado. Distinguir estimación de cargo real.
+
+Antes de operar se comprueba límite y se reserva capacidad de gasto. Al finalizar se concilia consumo y se libera reserva no utilizada. La concurrencia debe impedir que solicitudes paralelas excedan el límite autorizado. Al superar el límite: detener, degradar a perfil previamente permitido o solicitar aprobación. El fallback nunca cambia clasificación, residencia o permisos. Un agente no modifica su propio presupuesto.
+
+## 10. Evaluación de calidad y riesgo por versión
+
+Separar calidad, cumplimiento de contrato, seguridad, groundedness, éxito de herramientas, coste y latencia. Vincular resultados a commit, manifest, runtime/adapter, toolset, policy y model profile exactos. Usar datasets versionados y casos adversariales, evitando datos personales y secretos por defecto. Evaluadores basados en modelos no son árbitros únicos para acciones críticas. Publicar/promover requiere gate, responsable y evidencia.
