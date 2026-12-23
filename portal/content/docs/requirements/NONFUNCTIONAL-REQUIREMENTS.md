@@ -98,3 +98,18 @@ Cada requisito debe tener owner, prioridad, método de verificación, pruebas y 
 
 ## 11. Verificación
 Los requisitos se verifican con tests de contrato, unitarios, integración, negativos, concurrencia, carga, recuperación y revisión humana según riesgo. Cada evidencia debe identificar commit, workflow, entorno y resultado. No fijar disponibilidad/latencia objetivo sin medir hardware, proveedor y perfil de despliegue. Los primeros SLO se aprueban mediante ADR.
+## 12. Durabilidad, gobierno de coste y portabilidad agentic
+
+- NFR-DUR-001: operaciones de negocio aceptadas sobreviven reinicios de API, scheduler y workers; verificar mediante pruebas de caída/recuperación.
+- NFR-DUR-002: intentos usan lease y fencing; worker obsoleto no confirma estado ni efectos.
+- NFR-DUR-003: efectos externos con riesgo de duplicación usan idempotencia o reconciliación explícita; no prometer exactly-once distribuido.
+- NFR-DUR-004: retries clasificados, acotados y presupuestados; efectos inciertos no se reintentan a ciegas.
+- NFR-COST-001: presupuestos jerárquicos con reserva, metering y conciliación.
+- NFR-COST-002: distinguir coste estimado, consumo reportado y cargo confirmado.
+- NFR-PORT-001: contratos de dominio no dependen de tipos de frameworks, proveedores o motores.
+- NFR-PORT-002: adapters tienen versión, pruebas de conformidad, matriz de compatibilidad y retirada.
+- NFR-PORT-003: salida de motor preserva exportación de estado canónico, referencias, eventos y artefactos autorizados.
+- NFR-OPS-001: operaciones críticas pueden detener claims, cancelar runtimes, revocar credenciales y suspender adapters.
+- NFR-OBS-001: trazas correlacionan misión, tarea, execution, attempt, agente, modelo, tool call y approval sin secretos.
+
+Son objetivos normativos, no evidencia de implementación ni SLO. Los valores cuantitativos se aprueban después de medir capacidad y coste reales.
