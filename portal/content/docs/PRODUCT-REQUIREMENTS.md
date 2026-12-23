@@ -103,7 +103,7 @@ La fuente de capacidades de referencia está en `reference/HERMES-INSPIRED-ASSIS
 Todos los requisitos de esta sección comienzan en planned. Su inclusión no acredita implementación.
 
 ### Planning & orchestration
-- FR-PLN-001 P0: validar DAG, rechazar ciclos directos/indirectos y producir orden topológico determinista.
+- FR-PLN-001 P0: producir un orden topológico determinista para DAG ya validados sin alterar la definición versionada.
 - FR-PLN-002 P0: publicar versiones inmutables de plan; cada ejecución conserva plan y snapshots.
 - FR-PLN-003 P1: replanificación controlada como nueva versión, con diff, motivo y autorización.
 - FR-ORC-001 P1: integrar motor durable mediante adapter versionado sin filtrar tipos del motor al dominio.
@@ -111,19 +111,15 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-ORC-003 P1: reconciliar estado canónico NEXUS con estado técnico y efectos externos.
 
 ### Execution & reliability
-- FR-EXE-001 P0: separar Task, Execution y ExecutionAttempt.
-- FR-EXE-002 P1: claims atómicos, lease, heartbeat y fencing token.
-- FR-EXE-003 P1: cancelación efectiva de runtime y revocación de credenciales.
-- FR-EXE-004 P1: idempotencia o reconciliación para efectos externos; prohibido retry ciego de efectos inciertos.
-- FR-EXE-005 P1: sandbox con límites y egress deny-by-default verificados.
-- FR-EXE-006 P1: resultados estructurados validados por Kernel antes de aceptar cierre.
+- FR-EXE-009 P0: separar Task, Execution y ExecutionAttempt como entidades con identidad y ciclo de vida diferenciados.
+- FR-EXE-010 P1: validar resultados estructurados, schemas, artefactos, checksums, ACL y criterios antes de aceptar cierre.
 
 ### Governance & cost
-- FR-GOV-001 P0: autorización por actor, tenant, proyecto, acción, recurso y contexto.
-- FR-GOV-002 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
-- FR-GOV-003 P1: presupuesto jerárquico con reserva, metering y conciliación.
-- FR-GOV-004 P1: cada tool/MCP invocation se valida y autoriza en Tool Gateway.
-- FR-GOV-005 P1: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
+- FR-POL-001 P0: autorización por actor, tenant, proyecto, acción, recurso y contexto.
+- FR-APR-001 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
+- FR-COST-001 P1: presupuesto jerárquico con reserva, metering y conciliación.
+- FR-TOL-007 P1: cada tool/MCP invocation se valida y autoriza en Tool Gateway.
+- FR-AUTO-001 P1: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
 
 ### Developer & operator experience
 - FR-EXP-001 P2: Execution Explorer muestra historial y evidencia con ACL.
