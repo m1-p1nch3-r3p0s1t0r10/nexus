@@ -112,3 +112,23 @@ Correlacionar Task → Execution → Attempt → Worker → Model/Tool → Artif
 7. Ejecutar chaos/failure tests y completar release gates.
 
 No marcar esta capacidad como `verified` hasta adjuntar CI, pruebas de concurrencia, evidencia de aislamiento y recuperación reproducible.
+## 12. Orquestación durable y motores externos
+
+**Estado:** objetivo; el baseline no incluye motor durable, scheduler ni workers funcionales.
+
+NEXUS mantiene una frontera de orquestación propia y permite que un motor durable externo gestione la mecánica de workflows. La interfaz conceptual DurableEngineAdapter tendrá contratos y schemas versionados antes de implementar adaptadores.
+
+Responsabilidades que permanecen en NEXUS: estado canónico de misión/tarea/ejecución aceptada, permisos y approvals; validación del DAG y snapshots; políticas de retry, presupuestos, límites, auditoría y reconciliación; aceptación/rechazo de resultados.
+
+Responsabilidades delegables: historial técnico de workflow, timers, señales, espera/reanudación, coordinación durable de pasos y recuperación del proceso. Los IDs externos se almacenan como referencias junto con adapter/version; nunca son identidad primaria de misión o ejecución.
+
+### 12.1 Semántica de entrega y efectos
+Asumir entrega al menos una vez cuando motor o cola puedan repetir trabajo. Cada paso con efecto externo debe definir clave idempotente, hash canónico de solicitud, reserva/resultado atómico cuando NEXUS controla el efecto, conflicto por misma clave con payload distinto y estado de reconciliación cuando haya timeout después del envío. Reconciliar antes de reintentar si el proveedor no ofrece idempotencia fiable.
+
+No declarar exactly-once end-to-end. Separar retry técnico, retry de negocio y nueva ejecución. Los retries deben tener máximo, backoff, jitter y clasificación de errores. Nunca reintentar ciegamente efectos externos inciertos.
+
+### 12.2 Versionado y replay
+Cada ejecución fija workflow/plan version, project snapshot, agent/skill/tool versions, model profile, runtime/adapter, policy version, input hash y límites. Cambios posteriores no reescriben snapshots activos. Distinguir replay de historial, reejecución de pasos puros y repetición de efectos externos; estos últimos requieren deduplicación o reconciliación.
+
+### 12.3 Criterios de selección
+La prueba comparativa debe incluir caída de worker/dispatcher, mensaje duplicado, señal tardía, cancelación, timeout con efecto externo incierto, cambio de versión, rollback, aislamiento de tenants y recuperación desde backup. Registrar latencia, throughput, coste, complejidad operativa y esfuerzo de migración. La decisión se formaliza en ADR-009.
