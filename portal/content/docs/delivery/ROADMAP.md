@@ -20,13 +20,13 @@ Los sprints son unidades de entrega y pueden dividirse en PRs pequeños. Ninguna
 | S03 Agent Registry | Catálogo gobernado | manifiestos, schemas, capabilities, skills, perfiles y lifecycle | Validación, versionado y publicación controlada |
 | S04 Planning OS | Planes ejecutables verificables | misiones, tareas, DAG, dependencias, asignación y aceptación | Ciclos rechazados y plan versionado |
 | S05 Memory & Data Governance | Memoria segura y datos gobernados | store canónico, provenance, clasificación, retención, búsqueda textual y adapter vectorial | ACL, borrado y fallo de índice probados |
-| S06 Native Runtime & Workers | Primera ejecución aislada | schemas runtime versionados, Native Runtime, worker, lease, heartbeat, cancelación y sandbox | Conformidad, aislamiento y límites demostrados |
+| S06 Native Runtime & Workers | Primera ejecución aislada | schemas runtime versionados, Native Runtime, worker, lease, heartbeat, cancelación, validación de resultados y sandbox | Conformidad, aislamiento y límites demostrados |
 | S07 Durable Orchestration | Ejecución recuperable | scheduler, outbox, cola/dispatcher, fencing, retries, reconciliación y workflows | Caídas/reintentos no duplican efectos |
 | S08 Model Gateway | Inferencia gobernada | interfaz de proveedor, adaptadores local/hosted, routing, privacidad, cuotas y metering | Proveedor sustituible y coste medido |
 | S09 Tools & Governance | Acciones autorizadas | Tool Registry, adaptadores MCP opcionales, Policy Engine, approvals y auditoría | Deny-by-default y pruebas negativas |
 | S10 Observability & Evaluation | Calidad y operación medibles | logs, métricas, trazas, datasets, evaluaciones y alertas | Evidencia de regresión y diagnóstico end-to-end |
 | S11 Experience & Developer Platform | Interfaces de operación | dashboard, SDK, CLI, webhooks y documentación API | Flujos completos con autorización |
-| S12 Production Readiness | Release controlado | threat review, hardening, backups/restore, carga, runbooks, gates y rollback | Gates aplicables aprobados y restore probado |
+| S12 Production Readiness | Release controlado | threat review, hardening, backups/restore, carga, runbooks, remediación gobernada, gates y rollback | Gates aplicables aprobados y restore probado |
 
 ## Dependencias
 
