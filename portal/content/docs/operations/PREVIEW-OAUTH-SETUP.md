@@ -4,9 +4,9 @@
 
 El alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` fue reasignado al deployment `dpl_J4xnXwGVewr8JztbZVp2nhwBC1CV`, correspondiente al branch `docs/nexus-agent-platform-proposal` y al commit `b2e26d6be3a0c109b09aba10db9d07671ba71344`. El deployment está `READY`. La Homepage URL y el callback OAuth existentes siguen usando el alias estable indicado abajo; no se requiere registrar un hostname de callback adicional mientras se conserve ese alias.
 
-Las variables de entorno de Preview fueron delimitadas al branch `docs/nexus-agent-platform-proposal`: `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `AUTH_URL`, `NEXUS_ALLOWED_USERS` y `AUTH_TRUST_HOST`. No documentar ni compartir sus valores. Esta actualización no modifica Production ni los valores de secretos. **Pendiente:** probar el login GitHub y la navegación autenticada en el alias después de la reasignación; el estado READY y el apuntador del alias no demuestran por sí solos que OAuth funciona.
+Las variables de entorno de Preview se sincronizan desde los GitHub Actions secrets dedicados y quedan delimitadas al branch `docs/nexus-agent-platform-proposal`: `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `AUTH_URL`, `NEXUS_ALLOWED_USERS` y `AUTH_TRUST_HOST`. El workflow `.github/workflows/vercel-preview-env-sync.yml` está restringido a este branch en eventos de Pull Request y sólo escribe en el target Preview. No documentar ni compartir valores secretos. Esta actualización no modifica Production ni los valores de secretos. **Pendiente:** probar el login GitHub y la navegación autenticada en el alias después de la reasignación; el estado READY y el apuntador del alias no demuestran por sí solos que OAuth funciona.
 
-Los pasos de sincronización de abajo describen la configuración histórica de `docs/enterprise-completion-review` y la auditoría de PR #10. No ejecutar esos flujos históricos para PR #11 ni crear una OAuth App adicional salvo que cambie el hostname del alias.
+Los pasos de sincronización de abajo describen la configuración vigente de `docs/nexus-agent-platform-proposal` y el flujo histórico de PR #10. No ejecutar el flujo histórico de auditoría para PR #11 ni crear una OAuth App adicional salvo que cambie el hostname del alias.
 
 ## Objetivo
 
@@ -48,17 +48,17 @@ En el repositorio → Settings → Secrets and variables → Actions → Reposit
 
 El workflow reutiliza `VERCEL_TOKEN` existente, pero no reutiliza credenciales OAuth de producción. No imprimir valores secretos en logs.
 
-## Sincronización histórica — `docs/enterprise-completion-review`
+## Sincronización de variables Preview — `docs/nexus-agent-platform-proposal`
 
 Después de guardar los cuatro secrets:
 
 1. Ir a GitHub → Actions → **Sync GitHub Secrets to Vercel Preview**.
-2. Elegir **Run workflow** sobre la rama `docs/enterprise-completion-review`.
+2. Elegir **Run workflow** sobre la rama `docs/nexus-agent-platform-proposal`.
 3. Confirmar que el job termina correctamente.
 4. Crear un nuevo deployment Preview de esa rama para incorporar las variables.
 5. Probar login y callback.
 
-El workflow escribe variables únicamente para el target Preview y la rama `docs/enterprise-completion-review`. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
+El workflow escribe variables únicamente para el target Preview y la rama `docs/nexus-agent-platform-proposal`. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
 
 **Alcance de rama:** las variables Preview deben limitarse al branch que se despliega. Un branch diferente puede reutilizar el callback registrado únicamente si se conserva y reasigna el mismo alias estable y se configuran sus variables Preview de forma aislada. Un hostname/alias distinto requiere registrar su propio callback exacto. Nunca usar URLs de deployment efímero como callback permanente.
 
