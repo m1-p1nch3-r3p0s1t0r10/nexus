@@ -287,3 +287,63 @@ La investigación no cuenta aún con un inventario completo y repetible de tags,
 - **Benchmark:** no ejecutado por esta investigación.
 
 La siguiente entrega de la Etapa A debe añadir por cada candidato repository, tag, commit_sha, release_date, license_file_sha, SPDX, NOTICE, SBOM_digest, advisory_reviewed_at, affected_ranges, fix_commit, runtime_matrix, deployment_mode, data_egress, maintenance_signal, exit_path y reviewer. Si un campo no se puede verificar, registrar unknown con motivo; nunca inferir none.
+
+
+## 15. Evaluación individual de los 24 repositorios — triage arquitectónico
+
+**Fecha:** 2026-12-24. **Naturaleza:** evaluación documental preliminar, no auditoría de código, seguridad, licencias ni rendimiento. Las prioridades ordenan la investigación; no expresan una puntuación objetiva. El coste es una estimación de integración/operación para NEXUS y debe reemplazarse por mediciones.
+
+| # | Repositorio | Valor concreto que merece probarse | Encaje NEXUS / decisión preliminar | Prioridad | Coste estimado | Bloqueador y prueba de aceptación |
+|---:|---|---|---|---|---|---|
+| 1 | [vLLM](https://github.com/vllm-project/vllm) | Throughput, batching, KV/prefix cache, cuantización y serving OpenAI-compatible | Comparar como backend de Inference Adapter; no convertirlo en Model Gateway ni autoridad | P0 | Alto | Matriz GPU/driver/CUDA/PyTorch/modelo; p50/p95 TTFT y TPOT, throughput, VRAM, errores y estabilidad bajo concurrencia |
+| 2 | [SGLang](https://github.com/sgl-project/sglang) | Radix/prefix cache, scheduling, serving multimodal y routing de inferencia | Alternativa pareada a vLLM, no segundo motor por defecto | P0 | Alto | Repetir exactamente el benchmark vLLM; validar migración 0.5→1.x y rechazo de flags/configuración no soportados |
+| 3 | [BerriAI/LiteLLM](https://github.com/BerriAI/litellm) | Compatibilidad multi-proveedor, routing, retries y cuotas | Estudiar como adapter/gateway sustituible frente a gateway mínimo propio | P1 | Medio-alto | Threat review de proxy, secretos, SSRF/egress, fallback, tenant routing y logs; demostrar que Kernel aplica autorización y budgets |
+| 4 | [Mem0](https://github.com/mem0ai/mem0) | Extracción, actualización, búsqueda y borrado de memorias | Candidato MemoryProvider; NEXUS conserva memoria canónica y provenance | P0 | Medio-alto | Tests de tenant/project isolation, borrado propagado, conflictos, duplicados, provenance y reconstrucción |
+| 5 | [Graphiti](https://github.com/getzep/graphiti) | Grafo de conocimiento temporal y recuperación de hechos cambiantes | Adaptador opcional para relaciones temporales, no fuente de permisos | P0 | Alto | Pruebas negativas cross-tenant/group, ACL antes de retrieval, temporalidad, delete/update y migración API |
+| 6 | [Cognee](https://github.com/topoteretes/cognee) | Ingesta y transformación de corpus en estructuras de conocimiento | Evaluar como pipeline offline de ingestión, no como reemplazo de Memory Manager/Qdrant | P1 | Alto | Comparar calidad/coste con pipeline NEXUS; revisar conectores, egress, persistencia, reproducibilidad y borrado |
+| 7 | [Letta](https://github.com/letta-ai/letta) | Patrones de estado y memoria persistente de agentes | Estudiar patrones; no adoptar runtime ni servidor completo | P2 | Alto | Extraer solo patrones que no dupliquen Kernel/Agent Manager; demostrar portabilidad y ausencia de estado paralelo |
+| 8 | [Hindsight](https://github.com/vectorize-io/hindsight) | Memoria de largo plazo, reflexión y recuperación | Exploratorio; no priorizar integración hasta confirmar mantenimiento, API, licencia y evaluación independiente | P2 | Alto | Reproducir evaluación con dataset propio; comprobar provenance, aislamiento, borrado, coste y salida |
+| 9 | [DSPy](https://github.com/stanfordnlp/dspy) | Programas LLM declarativos y optimización basada en métricas | Herramienta offline para Prompt Intelligence; no runtime de producción | P0 | Medio | Dataset versionado, holdout sellado, baseline, coste de optimización, reproducibilidad y revisión humana |
+| 10 | [GEPA](https://github.com/gepa-ai/gepa) | Optimización evolutiva/reflexiva de prompts/programas | Comparar con DSPy como optimizador offline; confirmar integración y mantenimiento exactos | P1 | Medio | Evaluación pareada, límites de presupuesto, overfitting, estabilidad entre seeds y regresiones de seguridad |
+| 11 | [Promptfoo](https://github.com/promptfoo/promptfoo) | Regresión de prompts, red teaming y evaluación de agentes | Candidato a gate de calidad/seguridad en CI | P0 | Medio | Ejecutar con datos sintéticos y credenciales efímeras; egress allowlist; calibrar falsos positivos/negativos y reproducir resultados |
+| 12 | [BAML](https://github.com/BoundaryML/baml) | Definición de funciones LLM tipadas y salidas estructuradas | Estudiar como herramienta de generación/validación de contratos de salida; no optimizador de prompts ni schema de dominio | P1 | Medio | Comparar contra Pydantic/JSON Schema; validar compatibilidad, errores, retries y que la validación de dominio siga en NEXUS |
+| 13 | [Ragas](https://github.com/vibrantlabsai/ragas) | Métricas de recuperación, contexto y groundedness | Candidato de evaluación offline del pipeline RAG | P1 | Medio | Correlación con anotación humana, estabilidad de métricas, sensibilidad al dataset y detección de respuestas no sustentadas |
+| 14 | [Haystack](https://github.com/deepset-ai/haystack) | Pipelines componibles de retrieval/ranking/generación | Referencia de patrones o componentes puntuales; evitar segundo orquestador | P2 | Medio-alto | Probar si cubre una brecha real frente a servicios propios; medir complejidad y duplicación de contratos |
+| 15 | [Instructor](https://github.com/567-labs/instructor) | Salidas estructuradas con modelos tipados y reintentos | Adaptador opcional de structured output | P1 | Bajo-medio | Validar schema, retries acotados, errores del proveedor y separación entre validez sintáctica y autorización |
+| 16 | [Outlines](https://github.com/dottxt-ai/outlines) | Decodificación restringida por JSON Schema/regex/gramáticas | Componente opcional de constrained decoding | P1 | Medio | Matriz engine/model compatibility; latencia y tokens adicionales; comportamiento ante schema imposible |
+| 17 | [Temporal](https://github.com/temporalio/sdk-python) | Workflows durables, replay, timers, retries y recuperación | Candidato de comparación para ADR-009; NEXUS conserva estado y decisiones de negocio | P1 | Alto | Replay determinista, idempotencia de efectos, versionado, recuperación, coste operacional y salida de historial |
+| 18 | [Hatchet](https://github.com/hatchet-dev/hatchet) | Ejecución durable de tareas, concurrencia y retries | Alternativa de ADR-009 frente a Temporal y baseline | P1 | Alto | Mismo escenario de fallos; leases/fencing, claims de exactly-once, recuperación, multi-tenancy y exportabilidad |
+| 19 | [OpenTelemetry](https://github.com/open-telemetry/opentelemetry-specification) | Contratos neutrales para traces, metrics y logs | Adoptar como estándar de instrumentación objetivo; decidir SDK/exporters por stack | P0 transversal | Medio | Semantic conventions, cardinalidad, propagación de contexto, redacción, sampling y no capturar secretos/contenido sensible |
+| 20 | [Langfuse](https://github.com/langfuse/langfuse) | Trazas LLM, prompts, datasets, evaluación y coste | Candidato a backend principal de observabilidad LLM | P1 | Alto | RBAC, retención, redacción, exportación, residencia, self-hosting, coste total y portabilidad de datos |
+| 21 | [Arize Phoenix](https://github.com/Arize-ai/phoenix) | Trazas OpenTelemetry, evaluación y análisis de spans | Alternativa a Langfuse; no desplegar ambos por defecto | P1 | Medio-alto | Comparación funcional/operativa pareada, licencia/condiciones, RBAC, retención y exportabilidad |
+| 22 | [Restate](https://github.com/restatedev/restate) | Ejecución durable y recuperación de servicios/workflows | Candidato de comparación de ADR-009 | P1 | Alto | Semántica de efectos, versionado, aislamiento, observabilidad, soporte SDK y procedimiento de salida |
+| 23 | [Inngest](https://github.com/inngest/inngest) | Orquestación durable de funciones y workflows | Alternativa exploratoria; validar encaje con self-hosting y stack Python | P2 | Medio-alto | Portabilidad, hosting, límites del producto, interoperabilidad Python y exportación/replay |
+| 24 | [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Guardrails de conversación y flujos de seguridad | Defensa complementaria detrás de Policy/Safety interfaces; nunca autoridad de permisos | P2 | Medio-alto | Evasión/adversarial tests, latencia, falsos bloqueos, compatibilidad y evidencia de que no sustituye controles server-side |
+
+### 15.1 Lectura ejecutiva de la matriz
+
+1. **No hay adopción aprobada.** La matriz no justifica añadir paquetes ni servicios a la arquitectura desplegada.
+2. **Primer grupo de pruebas:** vLLM/SGLang, Mem0/Graphiti, DSPy, Promptfoo y OpenTelemetry. Son las líneas con hipótesis medibles y relación directa con rendimiento, memoria, prompts, calidad y observabilidad.
+3. **Segundo grupo:** Cognee, GEPA, BAML, Ragas, Instructor, Outlines, LiteLLM, Langfuse/Phoenix y motores durables. Su coste de integración o superficie de privilegio exige un caso de uso más concreto.
+4. **Patrones antes que plataformas:** Letta y Haystack deben aportar patrones o componentes acotados; no duplicar Agent Manager, Task Manager, Kernel ni Execution Plane.
+5. **Exploratorio hasta evidencia:** Hindsight, Inngest y NeMo Guardrails no deben desplazar trabajo P0.
+6. **Observabilidad:** instrumentar mediante OpenTelemetry y seleccionar como máximo una plataforma LLM principal después de comparar Langfuse y Phoenix.
+7. **Memoria:** medir primero PostgreSQL + Qdrant existentes. Un grafo o memoria externa solo se justifica si supera el baseline con aislamiento y borrado verificables.
+8. **Serving:** no elegir por throughput máximo publicado. Comparar latencia de cola, VRAM, tasa de error, recuperación, coste por token útil y compatibilidad con el hardware real.
+
+### 15.2 Regla de puntuación y decisión
+
+No se calcula un score agregado en esta etapa. Un score ponderado prematuro ocultaría bloqueadores no compensables (licencia incierta, aislamiento roto, egress no aceptable o imposibilidad de retirar la dependencia). La evaluación posterior debe usar gates eliminatorios antes de cualquier ponderación:
+
+- **Gate legal/supply chain:** licencia y NOTICE del tag, dependencias transitivas, SBOM, procedencia de imágenes y advisories.
+- **Gate de seguridad:** threat model, superficie de red, secretos, permisos, aislamiento, retención, borrado y egress.
+- **Gate arquitectónico:** adapter conforme, NEXUS como autoridad, ausencia de estado canónico duplicado y fallback explícito.
+- **Gate operativo:** despliegue, observabilidad, SLO, coste, recuperación, escalado y responsable de mantenimiento.
+- **Gate de rendimiento/calidad:** benchmark reproducible contra baseline con límites de regresión.
+- **Gate de salida:** exportación de datos, reemplazo de adapter, rollback y retirada sin migración irreversible.
+
+Un fallo en un gate bloquea adopción aunque la suma de métricas sea favorable. Los estados permitidos son unknown, pass, fail y waived (con aprobador y justificación); unknown nunca se interpreta como pass.
+
+### 15.3 Próxima evidencia obligatoria por repositorio
+
+La ficha completa de cada uno de los 24 candidatos debe registrar, como mínimo: repository, tag, commit_sha, release_date, license_file_sha, SPDX, NOTICE, SBOM_digest, advisory_reviewed_at, affected_ranges, fix_commit, runtime_matrix, deployment_mode, data_egress, maintenance_signal, exit_path y reviewer. No se deben inventar valores: registrar unknown y la razón cuando no haya evidencia. La matriz anterior no reemplaza esta ficha ni cierra la Etapa A.
