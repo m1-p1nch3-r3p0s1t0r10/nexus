@@ -24,7 +24,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 |---|---|---|---|---|
 | [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión semántica en curso | 2026-12-23 |
 | [`DOCUMENT-INDEX.md`](../DOCUMENT-INDEX.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
-| [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión semántica en curso | 2026-12-23 |
+| [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión semántica en curso | 2026-12-24 |
 | [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`PRODUCT-CAPABILITY-CATALOG.md`](../PRODUCT-CAPABILITY-CATALOG.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`PRODUCT-REQUIREMENTS.md`](../PRODUCT-REQUIREMENTS.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
