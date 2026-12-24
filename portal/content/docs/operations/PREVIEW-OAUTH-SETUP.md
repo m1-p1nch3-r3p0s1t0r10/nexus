@@ -58,7 +58,7 @@ Después de guardar los cuatro secrets:
 4. Crear un nuevo deployment Preview de esa rama para incorporar las variables.
 5. Probar login y callback.
 
-El workflow escribe variables únicamente para el target Preview y la rama `docs/nexus-agent-platform-proposal`. El job se niega a ejecutar si un `workflow_dispatch` se inicia desde otra rama; no basta con elegir un branch de destino en Vercel. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
+El workflow escribe variables únicamente para el target Preview y la rama `docs/nexus-agent-platform-proposal`. El job se niega a ejecutar si un `workflow_dispatch` se inicia desde otra rama; no basta con elegir un branch de destino en Vercel. `scripts/audit_docs.py` comprueba estáticamente ambos guards, el target Preview y el branch fijo para detectar regresiones; no simula la autorización del runner de GitHub. Configura `AUTH_TRUST_HOST=true` para Auth.js detrás del proxy de Vercel. No cambia Production.
 
 **Alcance de rama:** las variables Preview deben limitarse al branch que se despliega. Un branch diferente puede reutilizar el callback registrado únicamente si se conserva y reasigna el mismo alias estable y se configuran sus variables Preview de forma aislada. Un hostname/alias distinto requiere registrar su propio callback exacto. Nunca usar URLs de deployment efímero como callback permanente.
 
