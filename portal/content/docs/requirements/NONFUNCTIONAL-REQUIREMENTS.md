@@ -113,3 +113,14 @@ Los requisitos se verifican con tests de contrato, unitarios, integración, nega
 - NFR-OBS-007: trazas correlacionan misión, tarea, execution, attempt, agente, modelo, tool call y approval sin secretos.
 
 Son objetivos normativos, no evidencia de implementación ni SLO. Los valores cuantitativos se aprueban después de medir capacidad y coste reales.
+
+## 13. Composición de inferencia y optimización verificable
+
+- NFR-SEC-011: los adapters de inferencia solo pueden comunicarse con destinos registrados y permitidos; deben rechazar destinos arbitrarios, acceso a redes internas no aprobadas y credenciales fuera de scope.
+- NFR-REL-011: una incompatibilidad, timeout o fallo de compositor debe permitir fallback explícito a una ruta permitida o rechazo seguro, sin perder estado canónico ni cambiar silenciosamente clasificación, residencia o presupuesto.
+- NFR-PERF-009: una ruta de inferencia optimizada solo se promueve con benchmark pareado reproducible contra una referencia nativa bajo el mismo modelo, pesos, cuantización, hardware, prompts, contexto y concurrencia; registrar latencia de primer token, tokens/s, latencia total, memoria, coste y dispersión.
+- NFR-PORT-010: la integración de compositores y protocolos de motores debe permanecer detrás de adapters versionados propiedad de NEXUS; ningún protocolo o compositor externo será dependencia del Kernel ni del contrato de dominio.
+- NFR-QUAL-006: cuando una optimización afirme preservar exactitud determinista, la prueba compara IDs de tokens contra la referencia; igualdad de texto no basta para demostrar paridad interna.
+- NFR-OBS-008: toda solicitud debe registrar el modo efectivo (directo, proxy o composición), motor y modelo efectivos, versión del adapter, ruta seleccionada, consumo, latencia y resultado, sin registrar secretos ni contenido sensible innecesario.
+
+Estos requisitos son objetivos normativos. No acreditan implementación, soporte universal ni rendimiento de NeuralSplice o de otro compositor.
