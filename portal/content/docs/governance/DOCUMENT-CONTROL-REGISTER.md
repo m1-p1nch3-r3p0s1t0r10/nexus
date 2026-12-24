@@ -1,7 +1,7 @@
 # Registro de control documental
 
 **Repositorio:** `m1-p1nch3-r3p0s1t0r10/nexus`  
-**Fecha de inventario:** 2026-12-22  
+**Fecha de inventario:** 2026-12-24  
 **Alcance:** los 87 archivos Markdown del repositorio, no solo el portal documental.  
 **Estado general:** auditoría en curso; no declarar corpus completo hasta que cada fila tenga revisión semántica cerrada y los checks automáticos pasen.
 
@@ -69,7 +69,8 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-BACKLOG.md`](../implementation/SPRINT-BACKLOG.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`implementation/SPRINT-ROADMAP.md`](../implementation/SPRINT-ROADMAP.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
-| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Architecture & Intelligence | Normative or target specification | Revisión semántica en curso | 2026-12-24 |\n| [`intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md`](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) | Architecture & Research | Research/proposal | Revisión semántica en curso | 2026-12-24 |
+| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Architecture & Intelligence | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md`](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) | Architecture & Research | Research/proposal | Revisión semántica en curso | 2026-12-24 |
 | [`memory/MEMORY-ARCHITECTURE.md`](../memory/MEMORY-ARCHITECTURE.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DEPLOYMENT.md`](../operations/DEPLOYMENT.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`](../operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
