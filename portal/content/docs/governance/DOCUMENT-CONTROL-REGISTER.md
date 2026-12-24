@@ -96,7 +96,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 
 | Documento | Responsable funcional | Tipo | Estado de revisión | Última inspección |
 |---|---|---|---|---|
-| [`CHANGELOG.md`](../../../../CHANGELOG.md) | Engineering Delivery | Change history | Revisión focalizada cerrada | 2026-12-22 |
+| [`CHANGELOG.md`](../../../../CHANGELOG.md) | Engineering Delivery | Change history | Revisión focalizada cerrada | 2026-12-23 |
 | [`README.md`](../../../../README.md) | Product & Engineering | Entry/overview guide | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/README.md`](../../../../agents/README.md) | Agent Platform | Entry/overview guide | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/skills/developer/SKILL.md`](../../../../agents/skills/developer/SKILL.md) | Agent Platform | Skill definition | Revisión focalizada cerrada | 2026-12-22 |
