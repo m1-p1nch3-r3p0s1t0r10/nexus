@@ -68,7 +68,8 @@ Observability: logs, metrics, traces and audit across all planes.
 | Execution Manager | Attempts, leases, heartbeat y recuperación | Confiar en output del agente |
 | Runtime Adapter | Crear entornos aislados | Exponer host o Docker socket |
 | Tool Manager | Validar e invocar tools | Confiar en permisos del agente |
-| Model Gateway | Routing, redacción, cuotas, metering y selección de Provider/Inference Adapter | Ignorar privacidad, presupuesto o control de destino |\n| Inference Compositor Adapter | Traducir contratos NEXUS a un compositor de inferencia opcional y exponer capacidades verificadas | Decidir permisos, ejecutar tools, poseer estado canónico o declarar aceleración sin evidencia |
+| Model Gateway | Routing, redacción, cuotas, metering y selección de Provider/Inference Adapter | Ignorar privacidad, presupuesto o control de destino |
+| Inference Compositor Adapter | Traducir contratos NEXUS a un compositor de inferencia opcional y exponer capacidades verificadas | Decidir permisos, ejecutar tools, poseer estado canónico o declarar aceleración sin evidencia |
 | Memory Manager | Ingesta, retrieval, provenance y retención | Conceder permisos |
 | Artifact Manager | Metadata, storage, checksums y ACL | Servir sin autorización |
 | Event Manager | Outbox, dispatch y deduplicación | Crear estado canónico paralelo |
