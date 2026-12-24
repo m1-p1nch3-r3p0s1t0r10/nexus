@@ -52,3 +52,27 @@ Fijar commit/build digest, agent manifest, prompt/skill versions, model profile,
 ## 9. Estado de evaluación
 
 Separar `not_run`, `passed`, `failed`, `waived` y `inconclusive`. Una excepción requiere owner, motivo, alcance, riesgo, compensación y expiración. `waived` nunca equivale a `passed`.
+
+
+## 10. Herramientas externas y optimización controlada
+
+La [investigación de tecnologías externas](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) identifica Promptfoo para pruebas de prompts/agentes y red teaming; Ragas para evaluación de retrieval/RAG; DSPy/GEPA para optimización offline; y Langfuse o Phoenix como candidatos de observabilidad. Son herramientas candidatas, no dependencias adoptadas.
+
+### 10.1 Protocolo de optimización
+1. Congelar baseline: commit, prompt/skill, manifest, modelo, adapter, tools, policy y dataset.
+2. Separar datasets train/dev/validation/test; el optimizador no puede consultar el holdout.
+3. Definir métricas deterministas cuando sea posible y rúbricas humanas para calidad semántica de alto impacto.
+4. Ejecutar evaluación de calidad, adherencia, tool-call accuracy, coste, latencia, prompt injection y leakage.
+5. Comparar contra baseline por clase de tarea; registrar dispersión y resultados fallidos.
+6. Promover solo con revisión, aprobación y rollback. Un optimizador no puede cambiar permisos, policies, presupuestos ni tools.
+
+### 10.2 Límites de evaluadores
+Los evaluadores basados en LLM pueden tener sesgo, variabilidad y correlación con el modelo evaluado. No son árbitros únicos de seguridad, autorización ni aceptación de efectos externos. Calibrar sus scores contra fixtures deterministas y revisión humana; registrar modelo, versión, prompt evaluador y datos usados.
+
+### 10.3 Métricas mínimas
+- Inferencia: TTFT, tokens/s, throughput, p50/p95/p99, memoria, errores y coste por tarea aceptada.
+- Memoria/RAG: Recall@K, Precision@K, MRR/NDCG cuando aplique, provenance, frescura, duplicados y contradicciones.
+- Prompts/agentes: task success, exactitud, completitud, adherencia, tool-call accuracy, alucinación y resistencia a injection.
+- Seguridad: unauthorized tool attempts, cross-scope leakage, policy violations y datos sensibles en telemetría.
+
+No declarar una mejora global si una clase crítica empeora o si el conjunto de prueba no es representativo.
