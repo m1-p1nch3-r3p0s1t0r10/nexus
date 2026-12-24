@@ -113,6 +113,12 @@ Modelo de análisis de amenazas: *Spoofing, Tampering, Repudiation, Information 
 ### TLS
 *Transport Layer Security* — protocolo criptográfico que protege la comunicación en tránsito.
 
+### TOCTOU
+*Time Of Check To Time Of Use* — condición de carrera en la que un recurso, estado o permiso cambia entre su validación y su uso. NEXUS debe volver a comprobar la autorización en el punto de enforcement.
+
+### SSRF
+*Server-Side Request Forgery* — vulnerabilidad que permite inducir a un servidor a realizar solicitudes hacia destinos no previstos, incluidos servicios internos. Mitigar con destinos allowlisted, validación de DNS/IP y controles de egress.
+
 ## Protocolos, operación e infraestructura
 
 ### CI
