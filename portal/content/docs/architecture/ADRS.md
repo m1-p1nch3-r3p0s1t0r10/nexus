@@ -69,3 +69,24 @@ Una aprobación debe referenciar actor, tenant, proyecto, recurso, operación ti
 **Alternativas:** motores locales directos mediante Provider Adapter; compositor opcional; implementación propia de un compositor. No se selecciona producto ni se autoriza implementación mediante este ADR.
 
 **Consecuencias:** se preserva neutralidad tecnológica y se obtiene una ruta de experimentación sin lock-in. El coste es mantener un adapter, una matriz de compatibilidad y evidencia por combinación. Véanse [Model Gateway](../intelligence/MODEL-GATEWAY-AND-MEMORY.md), [Integración y extensibilidad](../platform/INTEGRATION-AND-EXTENSIBILITY.md) y [requisitos no funcionales](../requirements/NONFUNCTIONAL-REQUIREMENTS.md).
+
+
+## ADR-013 — Evaluación gobernada de tecnologías externas de inteligencia (propuesto)
+**Estado:** propuesto para evaluación documental; no selecciona ni adopta proveedores.
+
+**Contexto:** NEXUS puede beneficiarse de motores especializados de inferencia, memoria, optimización de prompts, evaluación, observabilidad y ejecución durable. La adopción directa de stacks completos puede duplicar Kernel, Agent Manager, Task Manager, Memory Manager o Tool Gateway y transferir autoridad fuera de NEXUS.
+
+**Decisión propuesta:** evaluar cada componente mediante un adapter o interfaz propiedad de NEXUS. Mantener PostgreSQL como fuente canónica, Qdrant como índice derivado y Model Gateway/Memory Manager como puntos de control. La selección requiere ficha de repositorio, licencia del commit exacto, actividad/mantenimiento, dependencias, advisories, threat review, compatibilidad, coste operacional, benchmark reproducible y estrategia de salida.
+
+**Criterios obligatorios:**
+- No filtrar tipos, estados ni dependencias de proveedor al dominio o Kernel.
+- No permitir que motores externos concedan permisos, cambien policy, aprueben operaciones ni acepten resultados canónicos.
+- Aplicar tenant/project scope y ACL antes de retrieval; verificar borrado, retención y aislamiento.
+- Fijar versiones/digests y revisar SBOM, procedencia, advisories y licencias de dependencias/modelos.
+- Comparar alternativas bajo condiciones equivalentes y conservar resultados reproducibles.
+- Separar evaluación offline de tráfico productivo; cualquier canary exige aprobación independiente y rollback.
+- No introducir componentes redundantes sin evidencia: un motor de inferencia seleccionado por perfil, una plataforma principal de observabilidad y ningún vector store adicional sin benchmark.
+
+**Alternativas:** construir capacidad interna mínima; integrar un componente mediante adapter; aplazar; rechazar por riesgo, licencia, coste o falta de ventaja. No se autoriza implementación ni instalación mediante este ADR.
+
+**Consecuencias:** aumenta la disciplina de evaluación y reduce lock-in, a cambio de trabajo de benchmark, conformance y mantenimiento de adapters. Véase [External Technology Research](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md).
