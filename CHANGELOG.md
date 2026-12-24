@@ -63,3 +63,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Registrada la capacidad como `planned` en S08; OECP-1 queda como protocolo externo preliminar opcional y no como contrato obligatorio de NEXUS.
 - No se añade sprint ni se altera el estado de implementación; la revisión semántica y los gates del PR siguen abiertos.
 - Corregida la fila de arquitectura del Inference Compositor Adapter; validación automática del HEAD anterior completada y registrada, con revisión visual/OAuth aún pendiente.
+
+- Añadida primera captura versionada de siete candidatos P0: tags, fechas de release, commit SHA, Git blob SHA-1 de LICENSE y SPDX por texto inspeccionado; NOTICE raíz/artefactos SBOM no verificados y demás gates permanecen unknown. Registrado el issue vLLM #74329 y su fix upstream como bloqueo específico para Inkling2 short-conv con prefix cache en v0.35.0. No se adopta ni instala ningún candidato.
