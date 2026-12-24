@@ -43,3 +43,4 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Propuesto ADR-012 y alineadas arquitectura de referencia, Model Gateway, integración, requisitos no funcionales, catálogo de capacidades, trazabilidad y glosario.
 - Registrada la capacidad como `planned` en S08; OECP-1 queda como protocolo externo preliminar opcional y no como contrato obligatorio de NEXUS.
 - No se añade sprint ni se altera el estado de implementación; la revisión semántica y los gates del PR siguen abiertos.
+- Corregida la fila de arquitectura del Inference Compositor Adapter; validación automática del HEAD anterior completada y registrada, con revisión visual/OAuth aún pendiente.
