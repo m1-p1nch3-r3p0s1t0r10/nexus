@@ -221,3 +221,10 @@ Se verificaron tags/releases publicados, commit SHA del tag, fecha de publicaci�
 Hallazgo específico: vLLM issue #74329 permanece abierto y reporta hazard de prefix cache same-step en v0.35.0 para Inkling2 short-conv; fix commit 974bded89... existe en main, pero el issue indica que aún no estaba en release publicado. Bloquea únicamente ese caso de uso/configuración del tag, no todos los usos de vLLM.
 
 La evidencia no cierra Etapa A: advisories, dependencias transitivas, assets/modelos, SBOM firmado, runtime matrix, egress, estrategia de salida y reviewer permanecen pendientes/unknown. Los tags no se convierten en pins aprobados ni en adopciones.
+
+
+## 21. Cribado preliminar de advisories para candidatos P0 — 2026-12-24
+
+Se revisaron advisories públicos seleccionados para los siete candidatos P0 y sus políticas de seguridad. Se identificaron vulnerabilidades corregidas antes del tag evaluado (vLLM 0.35.0, Graphiti >0.28.2, DSPy 3.5.1, Mem0 2.2.1), pero también incertidumbres que impiden una aprobación automática: SGLang mantiene advisories críticos con rangos sin versión corregida declarada y un CVE de dumper con rango desconocido; Graphiti declara que sus servidores de referencia no tienen authz ni aislamiento y su SECURITY.md solo promete soporte para el último 0.x; Mem0 tiene reportes GHAD no revisados que afectan OpenMemory/API y requieren delimitar componentes; Promptfoo ejecuta código de configuración sin sandbox y necesita aislamiento estricto en CI. El detalle, links y decisiones están en §16.3 de External Technology Research.
+
+El cribado es parcial, no un cierre de advisories. `advisory_reviewed_at` se registra como screening preliminar 2026-12-24; no hay security clearance, no se adoptan dependencias y se mantienen pendientes las pruebas de código/versiones.
