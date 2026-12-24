@@ -14,7 +14,8 @@
 - Aclarados requisitos de plataforma Linux/WSL para vLLM y el stack PyTorch/CUDA de SGLang v1.0.1; corregido enlace canónico del candidato Hindsight. Sin declaración de compatibilidad de hardware ni adopción.
 - Reconciliado el Document Control Register: corregido un separador de línea que unía dos filas, actualizado el inventario a 2026-12-24 y confirmado el recuento de 87 documentos (62 revisiones focalizadas, 19 en revisión semántica y 6 históricos). Actualizada DOCUMENTATION-REVIEW con el estado operativo verificado del HEAD a0d4f8d; los cambios documentales requieren nueva ejecución de CI antes de considerarse validados.
 - Eliminada de Preview OAuth Setup una referencia obsoleta a un deployment/commit concreto; el documento ahora define el alias estable como callback y trata el destino Vercel como dato operativo verificable. Actualizada su fecha de inspección en el registro.
-- Ampliado el glosario con TOCTOU y SSRF, términos usados en controles de autorización y revisión de destinos de red; se actualizó la fecha de inspección del glosario en el registro.
+- Ampliado el glosario con TOCTOU y SSRF, términos usados en controles de autorización y revisión de destinos de red; añadidos al autoenlace del renderer tras detectar el faltante en CI.
+- Revalidado el HEAD 8046becb: CI completo SUCCESS en pruebas FastAPI, auditoría documental de 87 archivos y type-check/build Next.js; sincronización aislada Preview SUCCESS; deployment dpl_7LvJF6aMPeCVNV9bWioD3jwPCEg7 READY y alias Preview estable verificado. Advertencias no bloqueantes: un enlace externo vLLM respondió 429 y Vercel señaló dependencias SWC faltantes en lockfile. Sin merge ni cambios Production.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
