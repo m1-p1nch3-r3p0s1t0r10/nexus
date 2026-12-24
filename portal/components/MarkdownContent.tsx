@@ -16,7 +16,7 @@ const GLOSSARY_TERMS = [
   "CPU", "CORS", "CRUD", "DAG", "DB", "FR", "GPU", "HTTP",
   "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OECP", "OIDC", "OPA",
   "OAuth", "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
-  "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
+  "SLO", "SQL", "STRIDE", "SSRF", "TLS", "TOCTOU", "TTL", "UI", "URL", "UTC",
   "TS", "UUID", "UTF-8", "VPS", "YAML",
   "CVE", "HMAC", "IaC", "JSON Schema", "JWT", "MIME", "ORM", "PII",
   "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE",
