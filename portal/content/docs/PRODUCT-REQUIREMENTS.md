@@ -93,11 +93,11 @@ Todas las tareas obligatorias completadas; criterios validados; artefactos acces
 - CAP-007 P1: workflows programados y disparados por eventos.
 - CAP-008 P1: métricas de uso, coste, latencia, errores y trazabilidad.
 - CAP-009 P0: autorización server-side por actor, tenant, proyecto, recurso y operación en cada invocación; denegación por defecto.
-- CAP-013 P1: sandbox de ejecución con aislamiento efectivo de proceso, filesystem, red y recursos.
-- CAP-014 P1: approvals para acciones sensibles, ligados a payload, destino, scopes, expiración y versión de policy.
 - CAP-010 P1: plantillas y comandos reutilizables sin permisos implícitos.
 - CAP-011 P1: clasificación, retención y borrado verificable.
 - CAP-012 P1: evaluación y promoción controlada de agentes.
+- CAP-013 P1: sandbox de ejecución con aislamiento efectivo de proceso, filesystem, red y recursos.
+- CAP-014 P1: approvals para acciones sensibles, ligados a payload, destino, scopes, expiración y versión de policy.
 
 La fuente de capacidades de referencia está en `reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`. Son propuestas a priorizar, no dependencias ni compromisos de release automáticos.
 ## 11. Requisitos de orquestación, ejecución durable y gobierno
