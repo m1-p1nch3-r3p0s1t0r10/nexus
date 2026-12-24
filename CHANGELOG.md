@@ -12,6 +12,7 @@
 - Añadida evaluación individual de los 24 repositorios candidatos: valor, encaje, prioridad, coste, bloqueadores y pruebas; se introducen gates eliminatorios y se mantienen como unknown los datos sin evidencia.
 - Validación del HEAD 54a3d89f: NEXUS CI y sincronización aislada Preview SUCCESS; deployment dpl_H2Di1R3KBggmP2RUEKRtJkSkakD4 READY; alias Preview reasignado y verificado. Sin cambios en Production, sin merge y sin implementación.
 - Aclarados requisitos de plataforma Linux/WSL para vLLM y el stack PyTorch/CUDA de SGLang v1.0.1; corregido enlace canónico del candidato Hindsight. Sin declaración de compatibilidad de hardware ni adopción.
+- Reconciliado el Document Control Register: corregido un separador de línea que unía dos filas, actualizado el inventario a 2026-12-24 y confirmado el recuento de 87 documentos (62 revisiones focalizadas, 19 en revisión semántica y 6 históricos). Actualizada DOCUMENTATION-REVIEW con el estado operativo verificado del HEAD a0d4f8d; los cambios documentales requieren nueva ejecución de CI antes de considerarse validados.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
