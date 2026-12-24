@@ -1,0 +1,222 @@
+# Investigación de tecnologías externas para mejorar NEXUS
+
+**Fecha de corte de la investigación:** 2026-12-24  
+**Estado:** investigación y propuesta documental; no es decisión de adopción ni evidencia de integración.  
+**Rama de trabajo:** `docs/nexus-agent-platform-proposal`  
+**Autoridad:** NEXUS conserva Kernel, contratos, identidad, autorización, estado canónico, presupuestos, memoria canónica, auditoría y políticas.
+
+> **Regla de lectura:** la presencia de un repositorio en este documento significa que merece evaluación, no que NEXUS lo haya adoptado, instalado, probado o desplegado. Todas las capacidades y licencias deben verificarse contra el tag/commit exacto que se pretenda utilizar antes de aprobar una dependencia.
+
+## 1. Resumen ejecutivo
+
+La oportunidad técnica no consiste en sustituir NEXUS por otro framework de agentes. Consiste en incorporar motores especializados detrás de contratos propiedad de NEXUS y medir si aportan una mejora neta.
+
+Líneas prioritarias:
+
+1. **Inferencia:** comparar vLLM y SGLang; mantener LiteLLM como candidato de gateway/proxy sujeto a revisión de seguridad.
+2. **Memoria:** comparar Mem0, Graphiti, Cognee y los patrones de memoria de Letta/Hindsight, manteniendo PostgreSQL como fuente canónica y Qdrant como índice derivado.
+3. **Optimización de prompts:** evaluar DSPy/GEPA en modo offline, con datasets versionados y holdouts.
+4. **Evaluación y seguridad:** usar Promptfoo para pruebas adversariales/regresión y Ragas para calidad de recuperación/RAG.
+5. **Observabilidad:** comparar Langfuse y Arize Phoenix; instrumentar con OpenTelemetry y seleccionar una plataforma principal.
+6. **Ejecución durable:** comparar Temporal y Hatchet únicamente contra requisitos de Execution Plane, sin delegarles autoridad de negocio.
+7. **Salidas estructuradas y guardrails:** estudiar Instructor, Outlines, BAML y NeMo Guardrails para capacidades puntuales, no como sustitutos del Kernel.
+
+**Recomendación:** autorizar primero una auditoría de repositorios y especificación de benchmarks. No instalar dependencias, cambiar el runtime, habilitar tráfico de inferencia ni iniciar una fase de implementación como resultado de esta investigación.
+
+## 2. Principios y límites de arquitectura
+
+Toda integración propuesta debe cumplir estos invariantes:
+
+- Contratos `Agent`, `Runtime`, `Task`, `Execution`, `Tool`, `MemoryProvider`, `ModelProvider`, `Event` y `Policy` son propiedad de NEXUS.
+- El Kernel decide identidad, autorización, transición, aceptación de resultados y estado canónico.
+- PostgreSQL conserva el estado y la memoria canónicos; Redis es efímero; Qdrant contiene índices reconstruibles.
+- Ningún modelo, framework, gateway, motor durable, memoria externa ni evaluador puede conceder permisos.
+- Cada llamada a herramientas se autoriza server-side por actor, tenant, proyecto, recurso, acción y contexto.
+- Los resultados de retrieval son datos no confiables y deben filtrarse por ACL antes de entrar al contexto del modelo.
+- Los adapters deben versionarse, tener pruebas de conformidad, matriz de compatibilidad, límites de recursos y procedimiento de retirada.
+- La degradación o fallback nunca cambia silenciosamente clasificación, residencia, consentimiento, permisos o presupuesto.
+- Ninguna caché, checkpoint, KV cache o memoria temporal se reutiliza entre tenants, proyectos o ejecuciones sin una política explícita y una prueba de aislamiento.
+- Una integración no se declara implementada por añadir documentación, instalar un paquete o pasar un test aislado.
+
+La arquitectura sigue las decisiones vigentes de [ADRs](../architecture/ADRS.md), [Reference Architecture](../architecture/REFERENCE-ARCHITECTURE.md), [Model Gateway and Memory](MODEL-GATEWAY-AND-MEMORY.md), [Memory Architecture](../memory/MEMORY-ARCHITECTURE.md), [Security and Policies](../governance/SECURITY-AND-POLICIES.md) y [Adapter Conformance](../agents/ADAPTER-CONFORMANCE.md).
+
+## 3. Catálogo de repositorios candidatos
+
+### 3.1 Inferencia y serving
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [vLLM](https://github.com/vllm-project/vllm) | Serving de LLM, continuous batching, PagedAttention/KV cache, prefix caching, cuantización y speculative decoding | `ModelProvider` / Inference Adapter | Compatibilidad modelo-GPU-driver, memoria, licencias de modelos, exposición de endpoints, aislamiento y reproducibilidad |
+| [SGLang](https://github.com/sgl-project/sglang) | Runtime de serving, RadixAttention, reutilización de prefijos, batching y salidas estructuradas | Inference Adapter alternativo | Comparar con vLLM bajo misma carga; no operar ambos por defecto |
+| [LiteLLM](https://github.com/BerriAI/litellm) | Gateway multi-proveedor, routing, retries, fallbacks, límites y métricas | Implementación candidata del Model Gateway Adapter | No delegar policy ni permisos; auditar supply chain, releases, secretos, routing y fallback |
+
+**Decisión de investigación:** benchmark pareado vLLM vs SGLang con modelos, pesos, cuantización, hardware, contexto, concurrencia y parámetros idénticos. LiteLLM se evalúa por separado como capa de compatibilidad/routing; también debe compararse contra un gateway mínimo propio para evitar introducir un proxy innecesario.
+
+### 3.2 Memoria, conocimiento y retrieval
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [Mem0](https://github.com/mem0ai/mem0) | Alta/búsqueda/actualización/borrado de memorias, scopes y proveedores de almacenamiento | `MemoryProvider` Adapter | Validar provenance, aislamiento, borrado propagado, duplicados y conflictos |
+| [Graphiti](https://github.com/getzep/graphiti) | Grafo de conocimiento temporal, hechos y relaciones cambiantes, recuperación híbrida | Adaptador opcional de memoria relacional/temporal | Coste operacional, consistencia temporal, provenance, ACL por arista/nodo y borrado |
+| [Cognee](https://github.com/topoteretes/cognee) | Ingesta y transformación de datos en estructuras de conocimiento/grafos | Pipeline de ingestión/conocimiento | Revisar complejidad, persistencia, seguridad de conectores y solapamiento con Qdrant |
+| [Letta](https://github.com/letta-ai/letta) | Patrones de agentes con memoria persistente y estado gestionado | Referencia de diseño; posibles patrones internos | No adoptar el runtime completo ni duplicar identidad/estado de NEXUS |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Memoria de largo plazo, consolidación y recuperación orientada a aprendizaje | Candidato experimental de MemoryProvider | Verificar mantenimiento, licencia, resultados independientes y coste de actualización |
+
+**Regla de datos:** la memoria canónica, provenance, owner, clasificación, retención y ACL permanecen bajo control de NEXUS. Los índices y grafos externos son derivados o proyecciones. La recuperación debe aplicar scope antes de devolver fragmentos. Las operaciones de corrección y borrado deben reconciliar todos los stores, caches, checkpoints y backups según política.
+
+**No introducir otra base vectorial** antes de medir Qdrant. Evaluar búsqueda híbrida densa/dispersa, filtros, payload indexes, multistage queries y reranking en Qdrant con corpus y ACL representativos.
+
+### 3.3 Optimización de prompts y programas LLM
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [DSPy](https://github.com/stanfordnlp/dspy) | Programación declarativa de módulos LLM y optimizadores de prompts | Herramienta offline de Prompt Intelligence | Requiere métricas, datasets etiquetados, holdout y control de overfitting |
+| [GEPA](https://github.com/gepa-ai/gepa) | Optimización evolutiva/reflexiva de instrucciones y programas | Experimento offline, si su mantenimiento y relación con DSPy se verifican | No asumir mejora general; evaluar coste de búsqueda y estabilidad |
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | Evaluación de prompts/modelos/agentes, red teaming y regresiones | CI quality/security gate | Cuidar datos sensibles enviados a evaluadores y falsos positivos/negativos |
+| [BAML](https://github.com/BoundaryML/baml) | Definición y validación de funciones LLM tipadas, pruebas y generación estructurada | Herramienta de authoring o adapter de salida | Evitar que tipos generados sustituyan validación de dominio y autorización |
+
+DSPy/GEPA deben optimizar en datasets de entrenamiento/desarrollo y evaluarse en un holdout que no participe en la búsqueda. Los prompts candidatos no se promueven automáticamente. Cada versión requiere comparación con baseline, revisión de seguridad y aprobación.
+
+### 3.4 Evaluación de RAG y calidad
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [Ragas](https://github.com/vibrantlabsai/ragas) | Métricas de calidad de recuperación, contexto, groundedness y respuesta | Evaluación offline del Memory/RAG pipeline | Métricas automáticas no son verdad de terreno; calibrar contra evaluación humana |
+| [Haystack](https://github.com/deepset-ai/haystack) | Pipelines explícitos de recuperación, ranking y generación | Referencia o componentes aislados | No duplicar Agent Manager, Memory Manager ni contratos de NEXUS |
+| [Instructor](https://github.com/567-labs/instructor) | Salidas estructuradas validadas con modelos de datos y reintentos | Adaptador de salida estructurada | La validez sintáctica no garantiza validez de negocio ni autorización |
+| [Outlines](https://github.com/dottxt-ai/outlines) | Generación restringida por esquemas, regex y gramáticas | Componente opcional de constrained decoding | Compatibilidad por motor/modelo y coste de restricciones |
+| [NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails) | Controles de entrada/salida, flujos y límites de interacción | Capa de defensa complementaria | No reemplaza autorización server-side, sandbox ni policy del Kernel |
+
+### 3.5 Observabilidad y telemetría
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [Langfuse](https://github.com/langfuse/langfuse) | Trazas LLM, prompts versionados, datasets, evaluación, coste y latencia | Backend de observabilidad/evaluación | Coste de autoalojamiento, retención, acceso a prompts y datos sensibles |
+| [Arize Phoenix](https://github.com/Arize-ai/phoenix) | Trazas, OpenTelemetry, anotaciones, datasets y experimentos | Alternativa a Langfuse | Revisar licencia ELv2, condiciones comerciales y capacidades exactas |
+| [OpenTelemetry](https://github.com/open-telemetry) | Instrumentación neutral para traces, metrics y logs | Estándar transversal | No convertir atributos de telemetría en fuente de verdad ni capturar contenido sensible |
+
+Elegir una plataforma principal entre Langfuse y Phoenix después de comparar coste total, exportabilidad, control de acceso, retención, integración y licencia. No desplegar ambas inicialmente sin una necesidad demostrada. OpenTelemetry debe desacoplar instrumentación de backend.
+
+### 3.6 Orquestación durable
+
+| Proyecto | Capacidades a investigar | Integración potencial | Riesgos y condiciones |
+|---|---|---|---|
+| [Temporal](https://github.com/temporalio/sdk-python) | Workflows durables, timers, signals, retries y recuperación | Durable Engine Adapter | Versionado de workflows, replay, operación, coste y estado duplicado |
+| [Hatchet](https://github.com/hatchet-dev/hatchet) | Workflows y tareas durables, concurrencia y reintentos | Durable Engine Adapter alternativo | Comparar recuperación, semántica de efectos, aislamiento y salida |
+| [Restate](https://github.com/restatedev/restate) | Ejecución durable y servicios/workflows con recuperación | Candidato de comparación junto a ADR-009 | Compatibilidad del SDK, semántica de estado, operaciones y licencia |
+| [Inngest](https://github.com/inngest/inngest) | Orquestación de funciones y workflows durables | Candidato de comparación junto a ADR-009 | Modelo de hosting, límites, portabilidad y encaje con self-hosting |
+
+Estos motores pueden conservar historial técnico de workflow, pero no permisos, approvals, presupuestos, estado canónico ni resultados aceptados. Deben compararse con el baseline nativo y con los requisitos ya definidos en ADR-009. No se selecciona ninguno aquí.
+
+## 4. Matriz de priorización
+
+La prioridad es una recomendación para el orden de investigación, no una calificación de calidad ni un resultado de benchmark.
+
+| Prioridad | Candidatos | Pregunta que debe resolver |
+|---|---|---|
+| P0 de investigación | vLLM vs SGLang; Mem0 vs Graphiti/Cognee; DSPy/GEPA; Promptfoo; Langfuse vs Phoenix; Qdrant nativo | ¿Existe una mejora medible, segura y sustituible en los dominios más críticos? |
+| P1 de investigación | LiteLLM; Ragas; Temporal vs Hatchet/Restate/Inngest; NeMo Guardrails; Instructor/Outlines | ¿Reducen esfuerzo o riesgo sin duplicar autoridad ni añadir complejidad excesiva? |
+| Exploratorio | Letta, Hindsight, Haystack, BAML | ¿Aportan patrones o capacidades que no se cubren con contratos y componentes actuales? |
+
+No sumar puntuaciones subjetivas como si fueran evidencia. Cada candidato debe tener una ficha verificable con fecha, tag/commit, licencia, releases, actividad, dependencias, CVEs/advisories, superficie de red, modelo de despliegue, costes y estrategia de salida.
+
+## 5. Diseño de benchmarks
+
+### 5.1 Reglas de comparabilidad
+
+- Congelar commit/tag, digest de contenedor, dependencias, configuración y modelo.
+- Registrar hardware, GPU/VRAM, CPU, RAM, driver, runtime y sistema operativo.
+- Mantener constantes pesos, cuantización, tokenizer, prompts, longitud de contexto, parámetros de generación y concurrencia.
+- Separar cold start de warm state; alternar orden de ejecución y repetir suficientes veces para estimar dispersión.
+- Versionar datasets y fixtures; separar train/dev/validation/test.
+- No enviar datos reales sensibles a servicios externos de evaluación.
+- Conservar resultados crudos, comandos, configuración, logs redactados y hashes de artefactos.
+- Publicar medianas y percentiles, no sólo promedios ni el mejor resultado.
+
+### 5.2 Inferencia
+
+Medir TTFT, latencia total, tokens de entrada/salida por segundo, throughput, concurrencia, memoria GPU/CPU, fallos, colas, coste por tarea aceptada y recuperación. Comparar vLLM y SGLang con el mismo modelo y carga. No generalizar resultados a hardware/modelos no probados.
+
+### 5.3 Memoria y retrieval
+
+Medir Recall@K, Precision@K, MRR/NDCG cuando aplique, exactitud temporal, provenance, duplicados, contradicciones, frescura, coste y latencia. Añadir pruebas negativas cross-tenant/cross-project, borrado propagado, revocación, ACL y prompt injection dentro de documentos.
+
+### 5.4 Prompt y calidad
+
+Medir task success, exactitud factual, completitud, formato, adherencia a instrucciones, precisión de tool calls, tasa de alucinación, consumo y resistencia a prompt injection. Mantener holdout no visto por el optimizador. Una mejora promedio no compensa una regresión crítica en una clase de riesgo.
+
+### 5.5 Observabilidad y ejecución durable
+
+Medir overhead de instrumentación, pérdida de eventos, cardinalidad, coste de almacenamiento, exportación, redacción, control de acceso y retención. Para motores durables: caída de worker/API, replay, timers, signals, cancelación, deduplicación, leases/fencing, efectos inciertos, backpressure, recuperación y salida del proveedor.
+
+## 6. Seguridad, licencias y cadena de suministro
+
+Antes de adoptar cualquier repositorio:
+
+1. Verificar licencia SPDX en el tag/commit exacto, avisos de terceros, assets, modelos y dependencias transitivas. La licencia del repositorio no cubre necesariamente pesos de modelos ni servicios externos.
+2. Revisar SECURITY.md, GitHub Security Advisories, CVE, releases, commits, maintainers, bus factor, dependencia de patrocinadores y política de divulgación.
+3. Generar SBOM; escanear dependencias, imágenes y artefactos; fijar hashes/digests; revisar provenance y firma cuando exista.
+4. No instalar `latest` ni ejecutar scripts de instalación remotos en entornos con secretos.
+5. Probar en sandbox sin credenciales de producción, con egress restringido y privilegios mínimos.
+6. Rotar/revocar credenciales ante sospecha de compromiso y mantener rollback.
+7. Revisar licencias de Phoenix (ELv2) y de cada componente comercial/hosted antes de distribuir o prestar servicios.
+8. Verificar avisos de seguridad de LiteLLM y cualquier incidente reportado contra el advisory primario y los rangos de versiones afectados; no inferir que una versión está segura sólo porque se retiró una publicación.
+
+No se considera completada una auditoría de supply chain por ejecutar un escáner único. La evidencia debe identificar versiones, fecha, herramientas, excepciones y responsable.
+
+## 7. Blueprint de integración
+
+| Dominio NEXUS | Contrato/propietario | Candidatos externos | Regla de frontera |
+|---|---|---|---|
+| Inference | ModelProvider / Model Gateway | vLLM, SGLang, LiteLLM | Gateway NEXUS autoriza, enruta y mide |
+| Memory | MemoryProvider / Memory Manager | Mem0, Graphiti, Cognee | NEXUS conserva canonical record, ACL, provenance y borrado |
+| Prompt intelligence | Prompt/version registry | DSPy, GEPA | Optimización offline; promoción aprobada |
+| Evaluation | Evaluation Service | Promptfoo, Ragas | Gates versionados y evaluadores calibrados |
+| Observability | Telemetry contract | OpenTelemetry, Langfuse, Phoenix | Sin secretos ni contenido sensible por defecto |
+| Durable execution | Durable Engine Adapter | Temporal, Hatchet, Restate, Inngest | Estado de negocio permanece en NEXUS |
+| Structured output | Domain schemas | Instructor, Outlines, BAML | Validación de dominio en NEXUS |
+| Guardrails | Policy/Safety interfaces | NeMo Guardrails | Defensa complementaria; no concede permisos |
+
+## 8. Adaptive Intelligence — oportunidad de diferenciación
+
+Se propone investigar una capacidad propia de NEXUS que observe ejecuciones y recomiende mejoras respaldadas por evidencia:
+
+- **Learning/Evaluation Loop:** recopilar resultados autorizados, errores, feedback y métricas por versión.
+- **Memory Intelligence:** identificar duplicados, obsolescencia y conflictos; proponer consolidación con provenance.
+- **Performance Optimizer:** detectar cuellos de botella y recomendar perfiles/rutas.
+- **Prompt Evolution:** generar candidatos offline, evaluarlos contra datasets y comparar regresiones.
+- **Experiment Manager:** ejecutar pruebas aisladas, registrar baseline/candidato y conservar recibos reproducibles.
+- **Promotion Gate:** requerir revisión y aprobación para promover prompt, adapter, modelo o configuración.
+
+La autonomía inicial se limita a observar, analizar, proponer y experimentar en entornos aislados. No puede modificar policies, permisos, budgets, secretos, memoria de otros tenants ni configuración de producción. No puede autoaprobar sus propios cambios.
+
+## 9. Plan de trabajo documental
+
+| Etapa | Entregable | Criterio de cierre |
+|---|---|---|
+| A. Repository Intelligence Audit | Fichas por repositorio con tag/commit, licencia, actividad, seguridad, dependencias, despliegue y salida | Todas las fichas tienen fuentes primarias y revisión |
+| B. Benchmark Specification | Datasets, escenarios, hardware, métricas, harness y umbrales provisionales | Comparabilidad y reproducibilidad revisadas |
+| C. Integration Blueprint | Contratos, secuencias, datos, fallos, permisos, tenancy y operación | No hay transferencia de autoridad ni duplicación no resuelta |
+| D. ADRs | Integrar/rechazar/aplazar/construir internamente, con alternativas y consecuencias | Decisiones revisadas y aprobadas explícitamente |
+| E. Documentation Gate | Índice, glosario, trazabilidad, NFR, threat model, backlog y registro reconciliados | Auditoría automática y revisión semántica completas |
+
+No se añade sprint ni se inicia implementación por completar estas etapas. Cualquier prueba técnica posterior requiere alcance, entorno aislado, autorización, criterios y rollback propios.
+
+## 10. Decisiones y recomendaciones actuales
+
+- **Investigar primero:** vLLM vs SGLang; Mem0 vs Graphiti/Cognee; DSPy/GEPA; Promptfoo; Langfuse vs Phoenix; optimización de Qdrant.
+- **Investigar con cautela:** LiteLLM, por su papel privilegiado de gateway y la necesidad de revisar de forma reforzada su cadena de suministro y advisories.
+- **Comparar antes de adoptar:** Temporal, Hatchet, Restate e Inngest.
+- **No adoptar como núcleo:** frameworks completos de agentes ni automatizadores que dupliquen Agent Manager, Task Manager, Kernel o Tool Gateway.
+- **No añadir:** otra base vectorial, segundo observability stack o segundo motor durable sin evidencia de necesidad.
+- **No declarar:** compatibilidad universal, aceleración, memoria mejorada o reducción de coste sin benchmarks reproducibles.
+
+## 11. Referencias y limitaciones
+
+Las referencias enlazan repositorios y documentación oficiales de los proyectos. Son puntos de partida para revisión, no una certificación de estado, seguridad, licencia o rendimiento. La actividad, releases, advisories y licencia pueden cambiar; deben verificarse nuevamente en el commit candidato al momento de una eventual adopción.
+
+Esta investigación es una síntesis arquitectónica inicial. No equivale a auditoría de código de cada repositorio, análisis jurídico de licencias, revisión exhaustiva de vulnerabilidades ni ejecución de benchmarks. Esas tareas permanecen pendientes en la Etapa A/B.
+
+## 12. Historial de estado
+
+- **2026-12-24:** incorporada como investigación documental preliminar en PR #11. Sin cambios de runtime, dependencias, infraestructura, secrets, OAuth, despliegue Production ni estado de implementación.
