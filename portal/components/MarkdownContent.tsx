@@ -14,7 +14,7 @@ const GLOSSARY_TERMS = [
   "CI/CD", "ISO-8601", "ISO 8601", "I/O", "IA", "OpenAPI",
   "ABAC", "ACL", "ADR", "AI", "API", "CAP", "CI", "CLI",
   "CPU", "CORS", "CRUD", "DAG", "DB", "FR", "GPU", "HTTP",
-  "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OIDC", "OPA",
+  "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OECP", "OIDC", "OPA",
   "OAuth", "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
   "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
   "TS", "UUID", "UTF-8", "VPS", "YAML",
