@@ -185,3 +185,12 @@ Esta ampliación refina las capacidades existentes; no las marca como implementa
 
 ## 21. Reglas de priorización reforzadas
 No invertir primero en editor visual, marketplace público, multiagente universal ni self-healing autónomo. Primero demostrar seguridad, durabilidad, aislamiento, reproducibilidad, coste controlado y recuperación. Una interfaz solo expone operaciones con contrato, autorización, auditoría y criterios de aceptación.
+
+## 22. Composición opcional de motores de inferencia
+
+- Inference Compositor Adapter detrás del Model Gateway para coordinar motores locales/remotos sin transferir autoridad.
+- Discovery de capacidades por motor, modelo, versión, formato y hardware; distinguir proxy, inferencia gestionada y optimizaciones verificadas.
+- Routing sujeto a identidad, clasificación, región, perfil y presupuesto de NEXUS.
+- Transferencia de estado y decodificación especulativa solo tras conformidad y paridad por combinación.
+- Fallback explícito, auditoría y ruta directa alternativa; el compositor debe poder retirarse sin migrar el dominio.
+- NeuralSplice es candidato de evaluación, no tecnología adoptada ni capacidad implementada.
