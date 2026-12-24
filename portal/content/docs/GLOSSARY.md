@@ -242,3 +242,39 @@ Especificación para describir y validar la estructura, tipos, restricciones y c
 
 ### OECP
 *Open Engine Composition Protocol* — protocolo propuesto para negociar capacidades y coordinar operaciones entre un compositor y motores de inferencia. OECP-1 se mantiene como propuesta preliminar externa; no es un contrato adoptado por NEXUS.
+
+
+## Inteligencia, inferencia y evaluación
+
+### DSPy
+Biblioteca para programar y optimizar pipelines y módulos que utilizan modelos de lenguaje; en NEXUS se considera una herramienta experimental offline, no un runtime obligatorio.
+
+### GEPA
+*Genetic-Pareto* — enfoque de optimización evolutiva de instrucciones/programas LLM. La implementación y el significado exacto deben verificarse en la versión candidata.
+
+### KV cache
+*Key-Value Cache* — caché de claves y valores de atención que reutiliza estados internos durante inferencia; es estado técnico del motor y no memoria canónica de NEXUS.
+
+### MRR
+*Mean Reciprocal Rank* — métrica de ranking que promedia el inverso de la posición del primer resultado relevante.
+
+### NDCG
+*Normalized Discounted Cumulative Gain* — métrica de ranking que pondera relevancia y posición de los resultados.
+
+### OTel
+Abreviatura de OpenTelemetry, proyecto de instrumentación neutral para trazas, métricas y logs.
+
+### SPDX
+*Software Package Data Exchange* — estándar para identificar licencias y metadatos de componentes de software.
+
+### TTFT
+*Time To First Token* — tiempo transcurrido desde una solicitud de generación hasta el primer token de salida.
+
+### Continuous batching
+Técnica de serving que incorpora y retira solicitudes de inferencia dinámicamente para mejorar utilización y throughput.
+
+### Prefix caching
+Reutilización de prefijos/contextos ya procesados por un motor de inferencia; requiere scope y claves que impidan reutilización no autorizada entre tenants o ejecuciones.
+
+### Red teaming
+Pruebas adversariales diseñadas para descubrir fallos de seguridad, abuso, filtración o comportamiento no deseado.
