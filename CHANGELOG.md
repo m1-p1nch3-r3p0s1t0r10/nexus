@@ -17,6 +17,7 @@
 - Ampliado el glosario con TOCTOU y SSRF, términos usados en controles de autorización y revisión de destinos de red; añadidos al autoenlace del renderer tras detectar el faltante en CI.
 - Revalidado el HEAD e30af451: CI completo SUCCESS en pruebas FastAPI, auditoría documental de 87 archivos y type-check/build Next.js; sincronización aislada Preview SUCCESS; deployment dpl_9x7qcr3ECYWsQWCmQNJN8qPHN2PB READY y alias Preview estable verificado. Advertencias no bloqueantes: un enlace externo vLLM respondió 429 y Vercel señaló dependencias SWC faltantes en lockfile. Sin merge ni cambios Production.
 - Endurecido el workflow de sincronización Preview: workflow_dispatch solo se ejecuta desde el branch documental autorizado; los Pull Requests también validan el branch de origen. `scripts/audit_docs.py` ahora comprueba los guards y el destino Preview para evitar regresiones. Documentado el gate y actualizado el índice para incluir ADR-013. Alineadas las fechas/alcance de auditoría y trazabilidad con la distinción entre baseline de código histórico y HEAD documental actual.
+- Reconciliados los gates P0 de identidad, autorización deny-by-default, aislamiento de tenant y cuotas entre Product Requirements, Roadmap, Sprint Backlog y Requirement Traceability; el Tool Gateway/approvals sigue siendo gate S09 y ninguna tool externa se habilita antes de ese enforcement.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
