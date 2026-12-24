@@ -76,3 +76,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Corrección de precisión: se inspeccionó SECURITY.md directamente en el tag Graphiti v1.0.1; ese tag sí declara soporte completo 1.x (y security-only para 0.32.x). Se eliminó la inferencia errónea tomada de SECURITY.md en main. Se mantiene el bloqueo de los reference servers por falta de authn/authz, protección de prompt injection y aislamiento group_id.
 
 - Fijada la referencia de SECURITY.md de Graphiti a la URL del tag v1.0.1 y registrado su Git blob SHA-1 para evitar que cambios futuros en main alteren la evidencia histórica.
+
+- Reconciliada la referencia de Langfuse en `EXTERNAL-TECHNOLOGY-RESEARCH.md`: la versión observada descrita es v4.105.0 (24 dic. 2026), no v4.104.0; se actualizó `DOCUMENTATION-REVIEW.md`. La ficha continúa preliminar y sin adopción.
