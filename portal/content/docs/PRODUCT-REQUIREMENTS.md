@@ -57,7 +57,7 @@
 - FR-GOV-003 P0: cuotas por proyecto/misión/agente/ejecución.
 - FR-GOV-004 P1: aprobación humana de acciones sensibles.
 - FR-GOV-005 P1: clasificación, retención, exportación y borrado coordinado.
-- FR-GOV-006 P1: aislamiento de tenant demostrado en todos los planos.
+- FR-GOV-006 P0: aislamiento de tenant demostrado en todos los planos antes de habilitar ejecución o acceso multi-tenant remoto.
 
 ## 7. Calidad, experiencia y operación
 - FR-QLT-001 P1: datasets de evaluación versionados y reproducibles.
@@ -92,7 +92,7 @@ Todas las tareas obligatorias completadas; criterios validados; artefactos acces
 - CAP-006 P2: canales de mensajería desacoplados del Kernel.
 - CAP-007 P1: workflows programados y disparados por eventos.
 - CAP-008 P1: métricas de uso, coste, latencia, errores y trazabilidad.
-- CAP-009 P0: autorización por invocación, sandbox y aprobación según riesgo.
+- CAP-009 P0: autorización server-side por actor, tenant, proyecto, recurso y operación en cada invocación; denegación por defecto.\n- CAP-013 P1: sandbox de ejecución con aislamiento efectivo de proceso, filesystem, red y recursos.\n- CAP-014 P1: approvals para acciones sensibles, ligados a payload, destino, scopes, expiración y versión de policy.
 - CAP-010 P1: plantillas y comandos reutilizables sin permisos implícitos.
 - CAP-011 P1: clasificación, retención y borrado verificable.
 - CAP-012 P1: evaluación y promoción controlada de agentes.
