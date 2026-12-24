@@ -15,7 +15,7 @@ Los sprints son unidades de entrega y pueden dividirse en PRs pequeños. Ninguna
 
 | Sprint | Resultado | Entregables principales | Gate de salida |
 |---|---|---|---|
-| S01 Foundation | Base reproducible del Control Plane | API, configuración, DB, migraciones, health, CI, Kernel y contratos base | Arranque limpio y pruebas de dominio/API |
+| S01 Foundation | Base reproducible y segura del Control Plane | API, configuración, DB/migraciones, health/CI, Kernel, contratos base, identidad de backend, autorización server-side y límites de tenant | Arranque limpio; pruebas de dominio, identidad, denegación por defecto y aislamiento; sin exposición remota si falla cualquier gate |
 | S02 Project OS | Definición versionada de proyectos | snapshots, requisitos, riesgos, decisiones, ownership y validación | Versiones inmutables y trazabilidad |
 | S03 Agent Registry | Catálogo gobernado | manifiestos, schemas, capabilities, skills, perfiles y lifecycle | Validación, versionado y publicación controlada |
 | S04 Planning OS | Planes ejecutables verificables | misiones, tareas, DAG, dependencias, asignación y aceptación | Ciclos rechazados y plan versionado |
@@ -30,7 +30,7 @@ Los sprints son unidades de entrega y pueden dividirse en PRs pequeños. Ninguna
 
 ## Dependencias
 
-S01 precede a los demás. S02 y S03 pueden avanzar en paralelo tras los contratos base. S04 requiere proyectos y agentes declarativos. S05 define los límites de datos antes de retrieval. S06 requiere contratos de agente y tareas. S07 depende de ejecución básica. S08 puede desarrollarse en paralelo con S06 siempre que no eluda budgets ni políticas. S09 integra tools con runtime y policy. S10 es transversal; S11 consume APIs estables; S12 verifica el conjunto.
+S01 precede a los demás y debe entregar identidad de servicio, autorización server-side, límites de tenant, auditoría mínima y cuotas base antes de exponer APIs o permitir ejecución remota. S02 y S03 pueden avanzar en paralelo tras los contratos base. S04 requiere proyectos y agentes declarativos. S05 define los límites de datos antes de retrieval. S06 requiere contratos de agente y tareas. S07 depende de ejecución básica. S08 puede desarrollarse en paralelo con S06 siempre que no eluda budgets ni políticas. S09 integra Tool Registry/Gateway, schemas y riesgo de herramientas, autorización por invocación y approvals. La política base y el deny-by-default se establecen en S01; ninguna tool con efectos externos se habilita antes del enforcement centralizado de S09. S10 es transversal; S11 consume APIs estables; S12 verifica el conjunto.
 
 ## Frameworks y motores opcionales
 
