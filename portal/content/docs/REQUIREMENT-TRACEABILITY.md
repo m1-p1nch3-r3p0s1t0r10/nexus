@@ -10,12 +10,12 @@
 | FR-TSK | Mission/Task | S04 | `partial` | API de misión/tarea, transiciones y dependencias básicas; no hay detección de ciclos, orden topológico, plan versionado ni lifecycle de misión. |
 | FR-MEM / FR-GOV-005 | Memory/Data | S05 | `partial` | Almacenamiento relacional y búsqueda textual; embeddings, ACL, provenance completo, retención y borrado coordinado pendientes. |
 | FR-EXE-005/006 | Runtime | S06 | `planned` | No se encontró Native Runtime, SPI ejecutable ni adapters conformes. |
-| FR-EXE-007/008 + FR-TOL-006 | Execution & reliability | S06–S09 | `planned` | No hay workers, leases, fencing, sandbox ni recuperación durable; idempotencia y reconciliación de efectos externos pendientes. El bloqueo de fila de Task no sustituye estos controles. |
+| FR-EXE-007/008 + FR-TOL-006 + CAP-013 | Execution & reliability | S06–S09 | `planned` | No hay workers, leases, fencing, sandbox ni recuperación durable; idempotencia y reconciliación de efectos externos pendientes. El bloqueo de fila de Task no sustituye estos controles. |
 | FR-TOL | Tool | S09 | `planned` | No existe Tool Registry con ejecución gobernada, Policy Enforcement ni adapters MCP operativos. |
 | FR-GOV-001 | Audit | S01/S09 | `partial` | Hay registros DomainEvent relacionales para operaciones seleccionadas; no hay auditoría append-only completa ni Outbox/dispatcher. |
 | FR-GOV-002 | Policy | S09 | `planned` | Deny-by-default está especificado, pero no se encontró enforcement backend por invocación. |
 | FR-GOV-004 | Approval | S09 | `planned` | No existe workflow de approvals implementado. |
-| FR-GOV-006 | Tenant isolation | S05/S09/S12 | `planned` | No hay organización/tenant enforcement ni pruebas negativas cross-tenant. |
+| FR-GOV-006 | Tenant isolation | S01/S05/S09/S12 | `planned` | P0: no hay organización/tenant enforcement ni pruebas negativas cross-tenant; debe preceder a la exposición de ejecución multi-tenant. |
 | FR-QLT | Quality | S10 | `planned` | CI ejecuta pruebas de plataforma y build del portal; no hay datasets/rúbricas ni evaluación continua de agentes. |
 | FR-OBS / FR-OPS | Operations | S10/S12 | `partial` | Existe un health agregado de dependencias; trazas, SLI/SLO medidos, alertas, backups y restore drills no están verificados. |
 | FR-UX / FR-DEV | Experience | S11 | `partial` | Portal documental Next.js disponible; dashboard operativo, SDK y CLI no implementados. |
@@ -44,8 +44,8 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | FR-TSK-004 + FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
 | FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada y resultado estructurado validado por Kernel |
-| FR-POL-001 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto; pruebas negativas server-side |
-| FR-APR-001 + FR-TOL-007 | Tool governance | S09 | planned | Approval hash-bound, Tool Gateway y autorización por invocación |
+| FR-POL-001 + CAP-009 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto en cada invocación; pruebas negativas server-side |
+| FR-APR-001 + FR-TOL-007 + CAP-014 | Tool governance | S09 | planned | Approval hash-bound, Tool Gateway y autorización por invocación |
 | FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
 | FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
