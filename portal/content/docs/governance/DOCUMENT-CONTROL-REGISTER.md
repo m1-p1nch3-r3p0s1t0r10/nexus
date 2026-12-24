@@ -69,7 +69,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-BACKLOG.md`](../implementation/SPRINT-BACKLOG.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`implementation/SPRINT-ROADMAP.md`](../implementation/SPRINT-ROADMAP.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
-| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
+| [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Architecture & Intelligence | Normative or target specification | Revisión semántica en curso | 2026-12-24 |\n| [`intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md`](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) | Architecture & Research | Research/proposal | Revisión semántica en curso | 2026-12-24 |
 | [`memory/MEMORY-ARCHITECTURE.md`](../memory/MEMORY-ARCHITECTURE.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DEPLOYMENT.md`](../operations/DEPLOYMENT.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`](../operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
