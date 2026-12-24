@@ -9,11 +9,14 @@
 | FR-AGT | Agent | S03 | `partial` | Manifiestos declarativos y Agent Definitions básicas; no hay ciclo completo de versionado/publicación/evaluación. |
 | FR-TSK | Mission/Task | S04 | `partial` | API de misión/tarea, transiciones y dependencias básicas; no hay detección de ciclos, orden topológico, plan versionado ni lifecycle de misión. |
 | FR-MEM / FR-GOV-005 | Memory/Data | S05 | `partial` | Almacenamiento relacional y búsqueda textual; embeddings, ACL, provenance completo, retención y borrado coordinado pendientes. |
+| FR-EXE-001–004 | Execution baseline | S06/S08 | `planned` | No hay ejecución vinculada a snapshots de Task/agente, registro efectivo de proveedor/modelo, budgets runtime ni eventos completos de ciclo de vida. Los límites base de identidad/tenant/cuotas deben existir desde S01. |
 | FR-EXE-005/006 | Runtime | S06 | `planned` | No se encontró Native Runtime, SPI ejecutable ni adapters conformes. |
 | FR-EXE-007/008 + FR-TOL-006 + CAP-013 | Execution & reliability | S06–S09 | `planned` | No hay workers, leases, fencing, sandbox ni recuperación durable; idempotencia y reconciliación de efectos externos pendientes. El bloqueo de fila de Task no sustituye estos controles. |
-| FR-TOL | Tool | S09 | `planned` | No existe Tool Registry con ejecución gobernada, Policy Enforcement ni adapters MCP operativos. |
+| FR-TOL-001/002 | Tool schema & risk | S09 | `planned` | No existe Tool Registry con schemas versionados, clasificación de riesgo ni catálogo gobernado. No habilitar tools por el solo hecho de declararlas. |
+| FR-TOL-003 | Per-invocation authorization | S01/S09 | `planned` | La política base deny-by-default y autorización server-side son gates P0 de S01; el enforcement integrado en Tool Gateway se completa en S09. Ninguna tool con efectos externos antes de ambos controles. |
 | FR-GOV-001 | Audit | S01/S09 | `partial` | Hay registros DomainEvent relacionales para operaciones seleccionadas; no hay auditoría append-only completa ni Outbox/dispatcher. |
-| FR-GOV-002 | Policy | S09 | `planned` | Deny-by-default está especificado, pero no se encontró enforcement backend por invocación. |
+| FR-GOV-002 | Policy | S01/S09 | `planned` | Deny-by-default y autorización server-side base son gate P0 de S01; enforcement centralizado para tools/MCP se integra en S09. El baseline no demuestra enforcement efectivo. |
+| FR-GOV-003 | Quotas & budgets | S01/S08/S09 | `planned` | Límites jerárquicos y reservas deben impedir sobreconsumo antes y durante ejecución; no existe ledger/conciliación completa. |
 | FR-GOV-004 | Approval | S09 | `planned` | No existe workflow de approvals implementado. |
 | FR-GOV-006 | Tenant isolation | S01/S05/S09/S12 | `planned` | P0: no hay organización/tenant enforcement ni pruebas negativas cross-tenant; debe preceder a la exposición de ejecución multi-tenant. |
 | FR-QLT | Quality | S10 | `planned` | CI ejecuta pruebas de plataforma y build del portal; no hay datasets/rúbricas ni evaluación continua de agentes. |
@@ -43,7 +46,7 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 |---|---|---:|---|---|
 | FR-TSK-004 + FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
-| FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada y resultado estructurado validado por Kernel |
+| FR-TSK-007 + FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada, historial de intentos, resultados/errores/artefactos y validación estructurada por Kernel |
 | FR-POL-001 + CAP-009 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto en cada invocación; pruebas negativas server-side |
 | FR-APR-001 + FR-TOL-007 + CAP-014 | Tool governance | S09 | planned | Approval hash-bound, Tool Gateway y autorización por invocación |
 | FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
