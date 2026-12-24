@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   sync-preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'docs/nexus-agent-platform-proposal'
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/docs/nexus-agent-platform-proposal') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'docs/nexus-agent-platform-proposal')
     name: Sync isolated OAuth configuration to Vercel Preview
     runs-on: ubuntu-latest
     timeout-minutes: 10
