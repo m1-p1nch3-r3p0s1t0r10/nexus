@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-**Commit de referencia para el estado:** `34130347f910a08b0860b5012a3b7d779b1c56d2`.  
+**Baseline de código inspeccionado en `main`:** `34130347f910a08b0860b5012a3b7d779b1c56d2` (22 dic 2026). Es la fotografía de implementación usada para clasificar brechas; no es el HEAD actual de la rama documental.  
 **Regla:** esta matriz enlaza requisitos con entregas y evidencia esperada. El estado observado no equivale al cierre de sprint ni a aprobación de producción. La fuente técnica detallada es [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).
 
 | Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / brecha principal |
