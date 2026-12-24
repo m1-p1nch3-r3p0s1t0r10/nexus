@@ -20,7 +20,8 @@ const GLOSSARY_TERMS = [
   "TS", "UUID", "UTF-8", "VPS", "YAML",
   "CVE", "HMAC", "IaC", "JSON Schema", "JWT", "MIME", "ORM", "PII",
   "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE",
-  "GEPA", "KV", "MRR", "NDCG", "OTel", "SPDX", "TTFT"
+  "DSPy", "GEPA", "KV", "KV cache", "MRR", "NDCG", "OTel", "SPDX", "TTFT",
+  "Continuous batching", "Prefix caching", "Red teaming"
 ];
 
 const NON_TEXT_NODES = new Set([
