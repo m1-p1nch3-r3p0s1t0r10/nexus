@@ -96,3 +96,35 @@ Antes de operar se comprueba límite y se reserva capacidad de gasto. Al finaliz
 ## 10. Evaluación de calidad y riesgo por versión
 
 Separar calidad, cumplimiento de contrato, seguridad, groundedness, éxito de herramientas, coste y latencia. Vincular resultados a commit, manifest, runtime/adapter, toolset, policy y model profile exactos. Usar datasets versionados y casos adversariales, evitando datos personales y secretos por defecto. Evaluadores basados en modelos no son árbitros únicos para acciones críticas. Publicar/promover requiere gate, responsable y evidencia.
+
+## 11. Composición opcional de motores de inferencia
+
+El Model Gateway puede enrutar a un *Inference Compositor Adapter* que coordine motores de inferencia locales o remotos. [NeuralSplice](https://github.com/joshuaswarren/neuralsplice) es una referencia para evaluación técnica, no un proveedor seleccionado ni una dependencia obligatoria.
+
+### 11.1 Contrato y flujo
+El Model Gateway sigue siendo la única entrada autorizada para solicitudes de modelos. El adapter debe declarar:
+- identidad, versión y digest del adapter; contrato NEXUS soportado;
+- endpoint lógico registrado, región y clasificación admitida;
+- motores y modelos disponibles, identificadores exactos y formatos;
+- modalidades, contexto máximo, streaming, cancelación y límites;
+- capacidades de composición verificadas por combinación, no por producto en general;
+- compatibilidad de tokenizer y estado cuando se solicite transferencia;
+- métricas de latencia, consumo, errores, retries y modo efectivo de ejecución.
+
+La respuesta normalizada incluye proveedor/compositor, motor efectivo, modelo, versión, perfil, modo efectivo (directo, proxy o composición), identificador de solicitud, uso, latencia y error tipado. Los campos desconocidos no se interpretan como capacidades disponibles.
+
+### 11.2 Seguridad y privacidad
+El Model Gateway aplica autorización, clasificación, redacción, residencia y presupuesto antes de enviar la solicitud. Solo se enruta a destinos preconfigurados y permitidos. No aceptar URL, host, puerto, archivo de modelo ni nombre de motor arbitrario desde el prompt o la salida del agente. El adapter no recibe credenciales globales ni acceso a PostgreSQL, Redis, Qdrant, Docker socket o secretos del host.
+
+Los logs registran decisiones y métricas sin guardar prompts, secretos ni contenido sensible innecesario. Un fallback debe cumplir exactamente las restricciones de privacidad, residencia, consentimiento y presupuesto del perfil original; de lo contrario, se rechaza y se solicita intervención.
+
+### 11.3 Exactitud y estado de sesión
+La caché de atención y otros estados internos pertenecen al motor/compositor. No son memoria de NEXUS ni estado de negocio exportable por defecto. La transferencia entre motores requiere coincidencia comprobada de tokenizer, vocabulario, arquitectura, capas, geometría, codificación, posición, estado recurrente cuando aplique y protocolo. La falta de una propiedad o de una prueba obliga a permanecer en un único motor.
+
+La decodificación especulativa y la verificación por lotes se habilitan solo por modelo, motor, versión y hardware después de comparar contra una referencia nativa. En modos deterministas, la aceptación requiere paridad de IDs de tokens; una comparación de texto no es suficiente. La ejecución normal debe seguir disponible cuando la optimización no califique.
+
+### 11.4 Rendimiento y promoción
+No promover una ruta por un benchmark publicado por un tercero. Ejecutar pruebas pareadas con mismo modelo/pesos/cuantización, hardware, prompts, longitud de contexto, concurrencia y parámetros. Registrar arranque frío y caliente por separado, latencia de primer token, tokens por segundo, latencia total, memoria, coste, errores y dispersión. Repetir en orden alternado y conservar recibos. Una mejora solo es válida para la matriz exacta que se probó.
+
+### 11.5 Estado de adopción
+Esta sección es especificación objetivo. No demuestra que exista el adapter, que NeuralSplice esté instalado, que sus protocolos estén integrados ni que se haya obtenido una mejora en hardware NEXUS. La evaluación debe pasar por ADR-012, conformance, threat review y aprobación por entorno.
