@@ -33,7 +33,7 @@
 
 ## S06 — Native Runtime & Workers
 
-- Contratos runtime versionados y fixtures; Native Runtime de referencia sin framework; worker, lease, heartbeat, cancelación y sandbox.
+- Modelo canónico Task/Execution/Attempt con snapshots inmutables; contratos runtime versionados y fixtures; Native Runtime de referencia sin framework; worker, lease, heartbeat, cancelación y sandbox.
 - Aceptación: suite de conformidad, aislamiento de filesystem/red/privilegios, límites y fencing.
 
 ## S07 — Durable Orchestration
@@ -84,7 +84,7 @@ La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 n
 - **S03:** manifiestos y capacidades declarativas validados; registro no ejecuta contenido.
 - **S04:** DAG acíclico, orden topológico determinista, plan versionado y replanificación controlada.
 - **S05:** ACL/provenance/retención; retrieval no amplía scope.
-- **S06:** Task/Execution/Attempt, worker lease/fencing, cancelación, resultados estructurados validados y sandbox real.
+- **S06:** modelo canónico Task/Execution/Attempt (P0); después worker lease/fencing, cancelación, resultados estructurados validados y sandbox real (P1).
 - **S07:** benchmark y ADR de motor durable; adapter neutral, outbox/dispatcher, recuperación y reconciliación.
 - **S08:** Model Gateway, perfiles permitidos, presupuesto jerárquico, metering y conciliación.
 - **S09:** Tool Gateway, MCP opcional, autorización por llamada y approvals ligadas a payload.

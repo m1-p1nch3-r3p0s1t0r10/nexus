@@ -49,8 +49,8 @@ La secuencia de doce sprints se mantiene. La propuesta no añade un ciclo parale
 
 | Orden | Capacidad | Dependencias | Criterio para habilitar |
 |---|---|---|---|
-| P0 | Migraciones, identidad, autorización, tenant isolation, DAG determinista, idempotencia y eventos/outbox | DB y Kernel | Pruebas de upgrade, autorización negativa, ciclos, concurrencia y atomicidad |
-| P1 | Execution/Attempt, workers, leases/fencing, sandbox, cancelación y reconciliación | P0 | Conformance, aislamiento y failure tests |
+| P0 | Migraciones, identidad, autorización, tenant isolation, DAG determinista, modelo canónico Task/Execution/Attempt con snapshots, idempotencia y eventos/outbox | DB y Kernel | Pruebas de upgrade, autorización negativa, ciclos, modelo de dominio, concurrencia y atomicidad |
+| P1 | Workers, leases/fencing, sandbox, cancelación y reconciliación | Modelo canónico P0 y contratos runtime | Conformance, aislamiento y failure tests |
 | P1 | Durable Engine Adapter y motor seleccionado | Contratos + ADR-009 | Benchmark, threat review, recovery y salida probada |
 | P1 | Tool Gateway, MCP, approvals y Model Gateway | Identidad, policy, runtime | Autorización por llamada, aprobación ligada a payload y budgets |
 | P1 | OpenTelemetry, evaluación, usage ledger y audit | Ejecución trazable | Correlación, redacción y regresión |

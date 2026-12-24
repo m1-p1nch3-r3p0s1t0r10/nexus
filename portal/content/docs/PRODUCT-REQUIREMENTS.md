@@ -113,7 +113,7 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-ORC-003 P1: reconciliar estado canónico NEXUS con estado técnico y efectos externos.
 
 ### Execution & reliability
-- FR-EXE-009 P1: separar Task, Execution y ExecutionAttempt como entidades con identidad y ciclo de vida diferenciados.
+- FR-EXE-009 P0: separar Task, Execution y ExecutionAttempt como entidades con identidad y ciclo de vida diferenciados; es el modelo canónico mínimo previo a workers y ejecución aislada.
 - FR-EXE-010 P1: validar resultados estructurados, schemas, artefactos, checksums, ACL y criterios antes de aceptar cierre.
 
 ### Governance & cost
