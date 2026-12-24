@@ -1,8 +1,8 @@
 # Configuración OAuth aislada para Vercel Preview
 
-## Estado vigente de Preview — PR #11 (23 de diciembre de 2026)
+## Estado vigente de Preview — PR #11 (24 de diciembre de 2026)
 
-El alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` fue reasignado al deployment `dpl_J4xnXwGVewr8JztbZVp2nhwBC1CV`, correspondiente al branch `docs/nexus-agent-platform-proposal` y al commit `b2e26d6be3a0c109b09aba10db9d07671ba71344`. El deployment está `READY`. La Homepage URL y el callback OAuth existentes siguen usando el alias estable indicado abajo; no se requiere registrar un hostname de callback adicional mientras se conserve ese alias.
+El alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` se conserva como hostname de Preview para el branch `docs/nexus-agent-platform-proposal`. Su deployment de destino cambia conforme se validan nuevos commits; el ID/URL técnica del deployment debe comprobarse en Vercel y no tratarse como configuración permanente. La Homepage URL y el callback OAuth siguen usando el alias estable indicado abajo; no se requiere registrar un hostname de callback adicional mientras se conserve ese alias.
 
 Las variables de entorno de Preview se sincronizan desde los GitHub Actions secrets dedicados y quedan delimitadas al branch `docs/nexus-agent-platform-proposal`: `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `AUTH_URL`, `NEXUS_ALLOWED_USERS` y `AUTH_TRUST_HOST`. El workflow `.github/workflows/vercel-preview-env-sync.yml` está restringido a este branch en eventos de Pull Request y sólo escribe en el target Preview. No documentar ni compartir valores secretos. Esta actualización no modifica Production ni los valores de secretos. **Pendiente:** probar el login GitHub y la navegación autenticada en el alias después de la reasignación; el estado READY y el apuntador del alias no demuestran por sí solos que OAuth funciona.
 
