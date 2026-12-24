@@ -49,6 +49,6 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
 | FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
-| NFR-DUR/COST/PORT/OPS/OBS | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
+| NFR-DUR-001–004, NFR-COST-001–002, NFR-PORT-007–009, NFR-OPS-001, NFR-OBS-007 | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
 
 No elevar un requisito compuesto a verified si algún criterio esencial no se ha probado. Desglosar la fila cuando sus subcapacidades tengan estados distintos.
