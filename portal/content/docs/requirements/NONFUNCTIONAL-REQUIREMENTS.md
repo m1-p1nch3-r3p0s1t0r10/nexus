@@ -106,10 +106,10 @@ Los requisitos se verifican con tests de contrato, unitarios, integración, nega
 - NFR-DUR-004: retries clasificados, acotados y presupuestados; efectos inciertos no se reintentan a ciegas.
 - NFR-COST-001: presupuestos jerárquicos con reserva, metering y conciliación.
 - NFR-COST-002: distinguir coste estimado, consumo reportado y cargo confirmado.
-- NFR-PORT-001: contratos de dominio no dependen de tipos de frameworks, proveedores o motores.
-- NFR-PORT-002: adapters tienen versión, pruebas de conformidad, matriz de compatibilidad y retirada.
-- NFR-PORT-003: salida de motor preserva exportación de estado canónico, referencias, eventos y artefactos autorizados.
+- NFR-PORT-007: contratos de dominio no dependen de tipos de frameworks, proveedores o motores.
+- NFR-PORT-008: adapters tienen versión, pruebas de conformidad, matriz de compatibilidad y retirada.
+- NFR-PORT-009: salida de motor preserva exportación de estado canónico, referencias, eventos y artefactos autorizados.
 - NFR-OPS-001: operaciones críticas pueden detener claims, cancelar runtimes, revocar credenciales y suspender adapters.
-- NFR-OBS-001: trazas correlacionan misión, tarea, execution, attempt, agente, modelo, tool call y approval sin secretos.
+- NFR-OBS-007: trazas correlacionan misión, tarea, execution, attempt, agente, modelo, tool call y approval sin secretos.
 
 Son objetivos normativos, no evidencia de implementación ni SLO. Los valores cuantitativos se aprueban después de medir capacidad y coste reales.
