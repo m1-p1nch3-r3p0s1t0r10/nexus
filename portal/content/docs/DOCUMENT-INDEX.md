@@ -31,6 +31,7 @@ Este índice distingue documentos normativos, especificaciones objetivo, inventa
 - [Skills System](agents/SKILLS-SYSTEM.md): skills y límites.
 - [Execution Plane](execution/EXECUTION-PLANE.md): Task/Execution/Attempt, leases, fencing, sandbox y recuperación.
 - [Model Gateway and Memory](intelligence/MODEL-GATEWAY-AND-MEMORY.md) y [Memory Architecture](memory/MEMORY-ARCHITECTURE.md): modelos y memoria objetivo.
+- [External Technology Research](intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md): evaluación preliminar de repositorios externos para inferencia, memoria, prompts, evaluación, observabilidad y ejecución durable; no implica adopción.
 
 ## API, integración y datos
 
