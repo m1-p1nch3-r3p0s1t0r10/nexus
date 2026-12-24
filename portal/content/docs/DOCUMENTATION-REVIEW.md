@@ -205,3 +205,10 @@ La revisión del workflow `.github/workflows/vercel-preview-env-sync.yml` detect
 Se actualizó el índice para incluir ADR-013, que ya existe en `architecture/ADRS.md` y permanece propuesto. Se corrigió la fecha y el alcance del encabezado de esta auditoría para distinguir la inspección histórica del backend en `main` de las validaciones operativas del PR. La matriz de trazabilidad conserva `34130347...` como baseline de código inspeccionado; no se presenta como HEAD actual. El registro conserva 87 filas (62 focalizadas, 19 semánticas en curso y 6 históricas), sin elevar estados por esta revisión parcial.
 
 El HEAD previo `e30af451b7f036b0bd682289637c74c5aec2b561` pasó NEXUS CI y sincronización Preview; deployment `dpl_9x7qcr3ECYWsQWCmQNJN8qPHN2PB` quedó READY y el alias estable fue verificado contra él. Este nuevo cambio documental/de workflow crea un nuevo HEAD y debe validarse nuevamente. PR #11 sigue Draft; no merge, no cambios Production y no implementación.
+
+
+## 19. Reconciliación de gates P0 entre producto, roadmap y trazabilidad — 2026-12-24
+
+La revisión cruzada detectó que algunos requisitos P0 de autorización, denegación por defecto y aislamiento aparecían asignados solo a S09 en la matriz, aunque el backlog ya exigía identidad, autorización y aislamiento antes de exposición remota. Se armonizaron Roadmap y S01 para declarar identidad de servicio, autorización server-side deny-by-default, límites de tenant, auditoría mínima y cuotas base como gates previos a exposición. S09 conserva la integración centralizada de Tool Registry/Gateway, schemas/riesgo y approvals; ninguna tool con efectos externos se habilita antes de ese enforcement.
+
+Se amplió Requirement Traceability para incluir FR-EXE-001–004, FR-TSK-007 y separar FR-TOL-001/002 de FR-TOL-003. FR-GOV-002 se asigna a S01/S09 y FR-GOV-003 a S01/S08/S09. Los estados permanecen `planned` donde no hay evidencia de implementación; no se modificó código de runtime. Esta reconciliación no cierra los documentos ni cambia el orden de los doce sprints.
