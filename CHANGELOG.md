@@ -36,3 +36,10 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Corregida la evidencia de CI/Preview y documentada la reasignación del alias Preview existente al branch de la propuesta, sin afirmar que el login posterior al cambio ya fue validado.
 - Reconciliadas las prioridades P0/P1 del catálogo con requisitos y roadmap: autorización por invocación es P0; el Tool Gateway centralizado es P1 y bloquea el uso de herramientas con efectos externos hasta su entrega.
 - Ordenados los identificadores CAP y explicitados uno por uno los NFR agentic en la matriz de trazabilidad.
+
+## Unreleased — evaluación documental de compositor de inferencia
+
+- Añadida evaluación de NeuralSplice como compositor de inferencia opcional detrás del Model Gateway, sin adoptarlo ni añadir dependencias o código de ejecución.
+- Propuesto ADR-012 y alineadas arquitectura de referencia, Model Gateway, integración, requisitos no funcionales, catálogo de capacidades, trazabilidad y glosario.
+- Registrada la capacidad como `planned` en S08; OECP-1 queda como protocolo externo preliminar opcional y no como contrato obligatorio de NEXUS.
+- No se añade sprint ni se altera el estado de implementación; la revisión semántica y los gates del PR siguen abiertos.
