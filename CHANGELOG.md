@@ -9,6 +9,8 @@
 - Segunda pasada de releases: referencias de versiones para vLLM, SGLang, Graphiti, DSPy, Promptfoo y Langfuse; añadidos hallazgos de compatibilidad/seguridad y campos de evidencia pendientes.
 - Corregida la clasificación de BAML como herramienta de funciones tipadas/salidas estructuradas; releases observados no se tratan como pins aprobados.
 - Documentación únicamente: sin dependencias, código de ejecución, configuración, secretos, OAuth ni despliegues Production.
+- Añadida evaluación individual de los 24 repositorios candidatos: valor, encaje, prioridad, coste, bloqueadores y pruebas; se introducen gates eliminatorios y se mantienen como unknown los datos sin evidencia.
+- Validación del HEAD 54a3d89f: NEXUS CI y sincronización aislada Preview SUCCESS; deployment dpl_H2Di1R3KBggmP2RUEKRtJkSkakD4 READY; alias Preview reasignado y verificado. Sin cambios en Production, sin merge y sin implementación.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
