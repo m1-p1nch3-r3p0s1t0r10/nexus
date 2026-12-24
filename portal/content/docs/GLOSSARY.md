@@ -239,3 +239,6 @@ Especificación para describir y validar la estructura, tipos, restricciones y c
 
 ### SSE
 *Server-Sent Events* — mecanismo HTTP para transmitir eventos del servidor al cliente a través de una conexión persistente unidireccional.
+
+### OECP
+*Open Engine Composition Protocol* — protocolo propuesto para negociar capacidades y coordinar operaciones entre un compositor y motores de inferencia. OECP-1 se mantiene como propuesta preliminar externa; no es un contrato adoptado por NEXUS.
