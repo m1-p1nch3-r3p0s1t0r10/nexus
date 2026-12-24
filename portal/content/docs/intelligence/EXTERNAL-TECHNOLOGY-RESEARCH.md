@@ -60,7 +60,7 @@ La arquitectura sigue las decisiones vigentes de [ADRs](../architecture/ADRS.md)
 | [Graphiti](https://github.com/getzep/graphiti) | Grafo de conocimiento temporal, hechos y relaciones cambiantes, recuperación híbrida | Adaptador opcional de memoria relacional/temporal | Coste operacional, consistencia temporal, provenance, ACL por arista/nodo y borrado |
 | [Cognee](https://github.com/topoteretes/cognee) | Ingesta y transformación de datos en estructuras de conocimiento/grafos | Pipeline de ingestión/conocimiento | Revisar complejidad, persistencia, seguridad de conectores y solapamiento con Qdrant |
 | [Letta](https://github.com/letta-ai/letta) | Patrones de agentes con memoria persistente y estado gestionado | Referencia de diseño; posibles patrones internos | No adoptar el runtime completo ni duplicar identidad/estado de NEXUS |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Memoria de largo plazo, consolidación y recuperación orientada a aprendizaje | Candidato experimental de MemoryProvider | Verificar mantenimiento, licencia, resultados independientes y coste de actualización |
+| [Hindsight](https://github.com/hindsightai/hindsight) | Memoria de largo plazo, consolidación y recuperación orientada a aprendizaje | Candidato experimental de MemoryProvider | Verificar mantenimiento, licencia, resultados independientes y coste de actualización |
 
 **Regla de datos:** la memoria canónica, provenance, owner, clasificación, retención y ACL permanecen bajo control de NEXUS. Los índices y grafos externos son derivados o proyecciones. La recuperación debe aplicar scope antes de devolver fragmentos. Las operaciones de corrección y borrado deben reconciliar todos los stores, caches, checkpoints y backups según política.
 
@@ -85,7 +85,7 @@ DSPy/GEPA deben optimizar en datasets de entrenamiento/desarrollo y evaluarse en
 | [Haystack](https://github.com/deepset-ai/haystack) | Pipelines explícitos de recuperación, ranking y generación | Referencia o componentes aislados | No duplicar Agent Manager, Memory Manager ni contratos de NEXUS |
 | [Instructor](https://github.com/567-labs/instructor) | Salidas estructuradas validadas con modelos de datos y reintentos | Adaptador de salida estructurada | La validez sintáctica no garantiza validez de negocio ni autorización |
 | [Outlines](https://github.com/dottxt-ai/outlines) | Generación restringida por esquemas, regex y gramáticas | Componente opcional de constrained decoding | Compatibilidad por motor/modelo y coste de restricciones |
-| [NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails) | Controles de entrada/salida, flujos y límites de interacción | Capa de defensa complementaria | No reemplaza autorización server-side, sandbox ni policy del Kernel |
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Controles de entrada/salida, flujos y límites de interacción | Capa de defensa complementaria | No reemplaza autorización server-side, sandbox ni policy del Kernel |
 
 ### 3.5 Observabilidad y telemetría
 
@@ -220,3 +220,37 @@ Esta investigación es una síntesis arquitectónica inicial. No equivale a audi
 ## 12. Historial de estado
 
 - **2026-12-24:** incorporada como investigación documental preliminar en PR #11. Sin cambios de runtime, dependencias, infraestructura, secrets, OAuth, despliegue Production ni estado de implementación.
+
+
+## 13. Verificación inicial de repositorios y licencias (GitHub API, 2026-12-24)
+
+La metadata de repositorio consultada confirma que los siguientes proyectos existen y no aparecen archivados en la consulta de esta fecha. El campo de licencia de GitHub devuelve SPDX identificable para algunos repositorios; para otros devuelve `NOASSERTION`, que **no equivale a una licencia permisiva ni a autorización de uso**. La verificación final debe inspeccionar el archivo LICENSE, avisos de terceros, dependencias, assets y modelos en el tag/commit exacto.
+
+| Repositorio | Licencia SPDX reportada por metadata | Tratamiento documental |
+|---|---|---|
+| vllm-project/vllm | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| sgl-project/sglang | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| mem0ai/mem0 | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| getzep/graphiti | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| topoteretes/cognee | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| letta-ai/letta | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| stanfordnlp/dspy | MIT | Verificar licencia del tag y dependencias antes de pin |
+| gepa-ai/gepa | MIT | Verificar licencia del tag y dependencias antes de pin |
+| promptfoo/promptfoo | MIT | Verificar licencia del tag y dependencias antes de pin |
+| BoundaryML/baml | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| vibrantlabsai/ragas | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| deepset-ai/haystack | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| 567-labs/instructor | MIT | Verificar licencia del tag y dependencias antes de pin |
+| dottxt-ai/outlines | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| temporalio/sdk-python | MIT | Verificar licencia del tag y dependencias antes de pin |
+| hatchet-dev/hatchet | MIT | Verificar licencia del tag y dependencias antes de pin |
+| open-telemetry/opentelemetry-specification | Apache-2.0 | Verificar licencia del tag y dependencias antes de pin |
+| BerriAI/litellm | NOASSERTION | Bloqueado para adopción hasta revisión manual de LICENSE y advisories |
+| langfuse/langfuse | NOASSERTION | Bloqueado para adopción hasta revisión manual de LICENSE y componentes |
+| Arize-ai/phoenix | NOASSERTION | Bloqueado para adopción hasta revisión manual de LICENSE y condiciones comerciales |
+| restatedev/restate | NOASSERTION | Bloqueado para adopción hasta revisión manual de LICENSE y componentes |
+| inngest/inngest | NOASSERTION | Bloqueado para adopción hasta revisión manual de LICENSE y componentes |
+| hindsightai/hindsight | No verificada en esta pasada | Pendiente de inspección de LICENSE y dependencias |
+| NVIDIA-NeMo/Guardrails | No verificada en esta pasada | Pendiente de inspección de LICENSE y dependencias |
+
+Esta consulta es una verificación de existencia/metadata, no una auditoría de código ni de seguridad. Las fechas `updated_at` y `pushed_at` son señales de actividad, no indicadores suficientes de mantenimiento saludable.
