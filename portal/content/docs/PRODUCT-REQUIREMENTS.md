@@ -120,7 +120,7 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-POL-001 P0: autorización por actor, tenant, proyecto, acción, recurso y contexto.
 - FR-APR-001 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
 - FR-COST-001 P1: presupuesto jerárquico con reserva, metering y conciliación.
-- FR-TOL-007 P1: cada tool/MCP invocation se valida y autoriza en Tool Gateway.
+- FR-TOL-007 P1: centralizar en Tool Gateway la validación y el enforcement de cada tool/MCP invocation; la autorización por invocación es una obligación P0 y ninguna herramienta con efectos externos se habilita antes de disponer de ese enforcement.
 - FR-AUTO-001 P2: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
 
 ### Developer & operator experience
