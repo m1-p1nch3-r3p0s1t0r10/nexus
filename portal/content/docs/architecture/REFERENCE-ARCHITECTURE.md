@@ -188,3 +188,47 @@ Mantener monolito modular para API/Kernel inicialmente. Separar workers y runtim
 - No habilitar self-healing con permisos de escritura autónomos.
 - No habilitar marketplace público antes de sandbox, supply-chain review, procedencia y revocación.
 - No prometer exactly-once distribuido; diseñar efectos idempotentes y reconciliables.
+
+## 12. Composición de inferencia opcional
+
+El Intelligence Plane puede incorporar un *Inference Compositor Adapter* detrás del Model Gateway. [NeuralSplice](https://github.com/joshuaswarren/neuralsplice) es un candidato de referencia para evaluación, no una dependencia adoptada. El componente externo coordina motores de inferencia; NEXUS conserva la política de selección, el presupuesto, la autorización, la trazabilidad y la relación con la ejecución.
+
+### 12.1 Frontera de integración
+
+```text
+Agent Runtime
+    |
+NEXUS Model Gateway
+    |-- identity / tenant / project / purpose / classification
+    |-- model profile / region / budget / audit / usage
+    |
+Inference Provider Adapter
+    |-- direct provider endpoint
+    |-- local engine endpoint
+    |-- optional inference compositor
+            |-- approved inference engines
+            |-- approved hardware routes
+```
+
+El agente nunca se conecta directamente al compositor ni selecciona su endpoint. El Model Gateway emite una solicitud acotada y conserva el registro de proveedor, modelo, perfil, destino lógico, versión del adapter, consumo y resultado.
+
+### 12.2 Propiedad y límites
+- NEXUS es dueño de identidad, permisos, presupuesto, estado de negocio, snapshots y auditoría.
+- El compositor es responsable únicamente de planificar y ejecutar inferencia entre motores que NEXUS le haya permitido utilizar.
+- El estado interno del motor, la caché de atención y los checkpoints técnicos no sustituyen el estado canónico ni la memoria de NEXUS.
+- La integración debe poder apagarse y sustituirse por un Provider Adapter directo sin migrar el dominio.
+- Los protocolos externos, incluido [OECP-1](https://github.com/joshuaswarren/neuralsplice/blob/main/docs/standard/SPEC.md), se encapsulan en el adapter. No se exponen tipos externos a Kernel, Agent Manager ni contratos públicos de dominio.
+
+### 12.3 Habilitación gradual
+1. **Discovery only:** inventariar motores y capacidades; sin enrutar tráfico real.
+2. **Shadow/benchmark:** comparar rutas en datos de prueba no sensibles; sin cambiar la respuesta del usuario.
+3. **Canary controlado:** habilitar por proyecto, modelo, versión y entorno con límites y rollback.
+4. **Enabled:** solo tras conformidad, revisión de seguridad, paridad y rendimiento demostrados.
+
+La ruta debe fallar cerrada ante incompatibilidad de tokenizer, estado, modelo, protocolo, destino o presupuesto. El proxy simple puede ser útil como compatibilidad, pero nunca debe contabilizarse como aceleración.
+
+### 12.4 Compatibilidad y evidencia
+La matriz de compatibilidad debe distinguir endpoint compatible, adapter implementado, función experimental y ruta medida. Un adapter existente no implica split funcional ni mejora de rendimiento. Cada claim de optimización requiere recibos reproducibles con commit, versiones, modelo y cuantización, hardware, contexto, dataset/prompts, concurrencia, temperatura, warm/cold state, latencia de primer token, tokens/s, memoria y comparación pareada. Cuando se exige exactitud, comparar IDs de tokens y no solo texto.
+
+### 12.5 Alcance de plataforma
+NeuralSplice documenta una ruta de instalación para Windows 11 y declara verificación en RTX 4070 Ti; esto no sustituye una prueba en cada GPU, driver, versión de Windows y modelo objetivo. Su Neural Conductor se documenta como específico de Apple Neural Engine. NEXUS no debe anunciar soporte de una capacidad por inferirlo de la compatibilidad general del repositorio. Véanse [compatibilidad de motores](https://github.com/joshuaswarren/neuralsplice/blob/main/docs/engine-compatibility.md), [benchmarks](https://github.com/joshuaswarren/neuralsplice/blob/main/docs/BENCHMARKS.md) y [quickstart](https://github.com/joshuaswarren/neuralsplice/blob/main/docs/quickstart.md).
