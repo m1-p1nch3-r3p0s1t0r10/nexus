@@ -10,7 +10,7 @@ La auditoría encontró que varias afirmaciones heredadas de estado de implement
 
 ## 2. Estado de cierre de la auditoría
 
-La revisión cubrió los **86 archivos Markdown del repositorio**. El portal contiene 69 documentos y el índice incluye los otros 68; el registro central cubre los 86 archivos, incluida su propia entrada. Tras incorporar la propuesta del PR #11, el registro refleja **64 revisiones focalizadas cerradas, 16 documentos en revisión semántica en curso y 6 documentos históricos/referenciales clasificados**. Los 16 en curso son los 15 documentos modificados por la propuesta más el propio registro de control; el total sigue siendo 86 archivos.
+La auditoría base cubrió 86 archivos Markdown. La rama actual incorpora un documento adicional: el portal contiene ahora 70 documentos y el índice incluye los otros 69; el registro central cubre 87 archivos, incluida su propia entrada. Tras la incorporación de esta investigación, el registro refleja **64 revisiones focalizadas cerradas, 17 documentos en revisión semántica en curso y 6 documentos históricos/referenciales clasificados**. Los 17 en curso comprenden los 16 documentos de la propuesta (incluido el nuevo estudio de tecnologías externas) más el propio registro de control; el total actual es 87 archivos.
 
 El workflow [51175481600](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51175481600) aprobó los controles automáticos de la auditoría base sobre los 86 archivos: enlaces relativos, anchors, cobertura del índice, cobertura del registro, términos del glosario y categorías de navegación; también comprobó 5 URLs externas (5 accesibles, 0 inconclusas). Para el SHA actual de PR #11, el workflow [51474163099](https://github.com/m1-p1nch3-r3p0s1t0r10/nexus/actions/runs/51474163099) terminó en `success`, incluidos los checks de documentación, pruebas FastAPI, type check y build del portal Next.js.
 
@@ -32,7 +32,7 @@ No fusionar el PR ni iniciar una nueva fase funcional hasta cerrar ese gate y ob
 | P1 | Redis y Qdrant aparecen en Compose y health checks, pero no se usan en los flujos funcionales inspeccionados | No afirmar colas o retrieval vectorial operativos |
 | P1 | OAuth del portal no autentica el backend | Mantener separación explícita |
 | P2 | Documentos heredados contienen definiciones/roadmaps previos al modelo documental actual | Marcar como históricos y enlazar fuentes normativas |
-| P2 | Metadatos de responsable y fecha de revisión no eran consistentes en todo el corpus | Resuelto: Document Control Register cubre los 86 archivos Markdown con responsable funcional, clasificación, estado y fecha |
+| P2 | Metadatos de responsable y fecha de revisión no eran consistentes en todo el corpus | Resuelto: Document Control Register cubre los 87 archivos Markdown con responsable funcional, clasificación, estado y fecha |
 | P2 | Los anchors de encabezados no se generaban de forma consistente en la vista Markdown | Se añadieron IDs estables para H1–H6 y un check automático de anchors en CI |
 | P2 | OAuth Preview está limitado al branch `docs/enterprise-completion-review`; no habilita automáticamente el branch de esta auditoría | Mantener explícito el scope por `gitBranch`; no declarar autenticación Preview verificada para otro branch sin callback y secrets dedicados |
 | P2 | La navegación visual en un Preview autenticado no se ha validado para el branch de auditoría | Ejecutar revisión funcional después de provisionar callback OAuth específico; no reutilizar callback de otro branch |
@@ -131,3 +131,12 @@ Cambios documentales integrados en esta rama:
 - Glossary y `MarkdownContent.tsx`: OECP incorporado al glosario y al autoenlace del portal; la auditoría documental confirmó el mapeo.
 
 La propuesta no instala NeuralSplice, no añade dependencias ni código de ejecución, no selecciona proveedor, no habilita tráfico ni cambia el estado de ninguna capacidad implementada. ADR-012 permanece propuesto. Se corrigió una fila de tabla que contenía un salto de línea literal y se normalizó la descripción del PR. Para el HEAD `400f7433f288a5ec1bcc1c753d469663eaf617c6`, NEXUS CI (pruebas FastAPI, type check/build Next.js y auditoría de enlaces, anchors, índice y glosario) terminó en `success`; la sincronización de variables aisladas a Preview también terminó en `success`. La compilación de Next.js conservó la advertencia conocida de dependencias SWC ausentes del lockfile, aunque finalizó correctamente y generó 74 páginas. El deployment Preview quedó `READY` y el alias solicitado fue reasignado a ese deployment. La revisión semántica no se cierra todavía: falta inspección visual del portal y prueba funcional del login OAuth en el Preview autenticado. No fusionar ni iniciar implementación hasta cerrar esos puntos.
+
+
+## 12. Investigación de tecnologías externas — ampliación documental
+
+Se incorporó [External Technology Research](intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) como evaluación preliminar de proyectos para serving de inferencia, memoria, optimización de prompts, evaluación, observabilidad, ejecución durable, salidas estructuradas y guardrails. La propuesta se conecta con Model Gateway, Memory Manager, evaluación, ADRs, glosario e índice.
+
+La revisión inicial de metadata de GitHub confirmó la existencia y actividad reciente de múltiples repositorios candidatos y registró los identificadores SPDX disponibles. Para repositorios cuya metadata devuelve `NOASSERTION` o no se verificó en esta pasada, la licencia queda pendiente de inspección manual en el tag/commit candidato; no se presume permiso de uso. No se ha completado auditoría de código, revisión jurídica, SBOM, threat review exhaustiva ni benchmark.
+
+ADR-013 se añadió como propuesta de evaluación gobernada, sin seleccionar proveedores. Los candidatos permanecen no adoptados; no se añadieron dependencias, código de runtime, infraestructura, secretos ni cambios de Production. El nuevo documento se registra como revisión semántica en curso. El corpus actual suma 87 archivos Markdown y requiere ejecutar nuevamente auditoría documental y build del portal sobre el HEAD final.
