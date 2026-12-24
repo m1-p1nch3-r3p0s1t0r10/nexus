@@ -128,6 +128,6 @@ Cambios documentales integrados en esta rama:
 - Integration & Extensibility: descriptor, protocolo externo opcional y pruebas de conformidad.
 - Non-functional Requirements: NFR-SEC-011, NFR-REL-011, NFR-PERF-009, NFR-PORT-010, NFR-QUAL-006 y NFR-OBS-008.
 - Product Capability Catalog y Requirement Traceability: capacidad `planned`, asignada a S08; no se añade sprint ni se adelanta implementación.
-- Glossary: OECP.
+- Glossary y `MarkdownContent.tsx`: OECP incorporado al glosario y al autoenlace del portal; la auditoría documental confirmó el mapeo.
 
 La propuesta no instala NeuralSplice, no añade dependencias ni código de ejecución, no selecciona proveedor, no habilita tráfico ni cambia el estado de ninguna capacidad implementada. ADR-012 permanece propuesto. Las filas de los documentos afectados permanecen en revisión semántica en curso hasta ejecutar los checks automáticos, revisar anchors y referencias y validar el render del portal. No fusionar ni iniciar implementación por incorporar esta evaluación.
