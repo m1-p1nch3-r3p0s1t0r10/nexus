@@ -22,6 +22,7 @@
 - Reabierta la revisión semántica de `DEPLOYMENT-AUTOMATION.md`: se corrigió la rama Preview obsoleta `docs/enterprise-completion-review` por `docs/nexus-agent-platform-proposal`, alineando triggers, guard manual, destino Preview y alias estable con el workflow vigente. El registro pasa a 61 revisiones focalizadas, 20 semánticas y 6 históricas; login posterior a la reasignación aún pendiente.
 
 - Corregida la tabla de riesgos OAuth de `DOCUMENTATION-REVIEW.md`: separa la configuración histórica de PR #10, el branch autorizado de PR #11 y la reconfirmación funcional aún pendiente tras la reasignación del alias. No se declara login actual verificado.
+- Validado el HEAD `966039c2`: NEXUS CI (FastAPI, auditoría documental y build/type-check Next.js) y sincronización aislada Preview SUCCESS; deployment `dpl_683anCFJsBdvTApRzuNSr8YevQHP` READY. Reasignado y verificado el alias Preview estable al deployment de ese SHA. OAuth interactivo tras la reasignación sigue pendiente de confirmación del usuario; sin merge, cambios Production ni implementación.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
