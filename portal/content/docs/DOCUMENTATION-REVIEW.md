@@ -173,3 +173,6 @@ Se añadieron gates eliminatorios legal/supply-chain, seguridad, arquitectura, o
 **Validación del HEAD 54a3d89f753596f739eb600e56cb9c07c5dc4672:** NEXUS CI finalizó success en auditoría documental, build/type check Next.js y pruebas FastAPI. El workflow de sincronización aislada a Preview también finalizó success. El deployment dpl_H2Di1R3KBggmP2RUEKRtJkSkakD4 quedó READY; el alias nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app fue reasignado y verificado contra ese deployment. La autenticación GitHub y renderizado visual del Preview fueron confirmados previamente por el usuario; la reasignación del alias no se presenta como una nueva prueba de login.
 
 El PR #11 continúa Draft. No se fusionó, no se modificó Production y no se inició implementación. La revisión semántica del corpus sigue abierta; la matriz individual no equivale a cierre documental.
+
+
+Se añadió una restricción de plataforma para serving local: vLLM requiere Linux/WSL y el artefacto SGLang v1.0.1 declara una combinación específica PyTorch/CUDA. Se corrigió el enlace canónico del candidato Hindsight para que coincida con el catálogo. Estas precisiones no constituyen una validación de hardware ni una adopción.
