@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — investigación de tecnologías externas
+
+- Añadida investigación comparativa de repositorios para inferencia, memoria, optimización de prompts, evaluación, observabilidad, ejecución durable, salidas estructuradas y guardrails.
+- Añadido ADR-013 propuesto para gobernar evaluación/adopción mediante adapters, benchmarks, revisión de licencias, seguridad y estrategia de salida; no selecciona proveedores.
+- Ampliados Model Gateway, evaluación de agentes, glosario e índice documental con límites de autoridad, criterios de medición y referencias.
+- Registrado el nuevo documento en el control documental como revisión semántica en curso; no se declara cerrada la auditoría del corpus.
+- Documentación únicamente: sin dependencias, código de ejecución, configuración, secretos, OAuth ni despliegues Production.
+
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
 ## 2026-12-22 — Documentation integrity audit
