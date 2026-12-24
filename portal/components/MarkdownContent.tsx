@@ -19,7 +19,8 @@ const GLOSSARY_TERMS = [
   "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
   "TS", "UUID", "UTF-8", "VPS", "YAML",
   "CVE", "HMAC", "IaC", "JSON Schema", "JWT", "MIME", "ORM", "PII",
-  "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE"
+  "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE",
+  "GEPA", "KV", "MRR", "NDCG", "OTel", "SPDX", "TTFT"
 ];
 
 const NON_TEXT_NODES = new Set([
