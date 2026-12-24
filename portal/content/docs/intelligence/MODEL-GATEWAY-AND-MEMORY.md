@@ -128,3 +128,26 @@ No promover una ruta por un benchmark publicado por un tercero. Ejecutar pruebas
 
 ### 11.5 Estado de adopción
 Esta sección es especificación objetivo. No demuestra que exista el adapter, que NeuralSplice esté instalado, que sus protocolos estén integrados ni que se haya obtenido una mejora en hardware NEXUS. La evaluación debe pasar por ADR-012, conformance, threat review y aprobación por entorno.
+
+
+## 12. Investigación de proveedores y componentes externos
+
+La comparación de motores y librerías se mantiene en [External Technology Research](EXTERNAL-TECHNOLOGY-RESEARCH.md). Los candidatos actuales incluyen vLLM/SGLang para serving; LiteLLM para routing/proxy; Mem0, Graphiti y Cognee para memoria/conocimiento; DSPy/GEPA para optimización offline; Promptfoo/Ragas para evaluación; y Langfuse/Phoenix con OpenTelemetry para observabilidad. Ninguno queda adoptado por aparecer en la lista.
+
+### 12.1 Reglas de selección del Model Gateway
+- Comparar vLLM y SGLang bajo el mismo modelo, pesos, cuantización, hardware, contexto y concurrencia. Elegir por perfil medido, no por claims generales.
+- LiteLLM, si supera revisión de supply chain, solo implementa routing/protocol compatibility detrás del Model Gateway; NEXUS conserva elegibilidad, policy, presupuesto, redacción, residencia, auditoría y fallback permitido.
+- Fijar versiones y digests. Revisar advisories primarios y rangos afectados antes de cada adopción/actualización. No instalar `latest` ni exponer secretos amplios al proxy.
+- Una caché de prefijos/KV o respuestas debe incluir scope, clasificación, versión de modelo/prompt y política; no puede reutilizar contexto privado entre tenants, proyectos o ejecuciones.
+
+### 12.2 Reglas de selección de memoria
+- Mem0/Graphiti/Cognee se evalúan como backends o servicios derivados detrás de MemoryProvider, no como autoridad de ACL o fuente canónica.
+- PostgreSQL conserva registro, provenance, clasificación, owner, retención y tombstones; Qdrant/grafos son índices/proyecciones reconstruibles.
+- Medir retrieval temporal, precisión, duplicados, contradicciones, frescura, coste y latencia; probar cross-tenant negatives y borrado propagado.
+- Optimizar primero Qdrant existente (búsqueda híbrida, filtros, reranking y payload indexes) antes de introducir otra base vectorial.
+
+### 12.3 Optimización de prompts
+DSPy/GEPA son herramientas de optimización offline. Cada experimento fija prompt/program version, dataset, métricas, modelo y parámetros. Los conjuntos de entrenamiento/desarrollo no pueden reutilizarse como holdout; toda propuesta debe superar regresión de calidad, seguridad, coste y adherencia a políticas. La promoción requiere revisión humana y aprobación, nunca auto-publicación.
+
+### 12.4 Estado
+Esta sección amplía la especificación de evaluación. No demuestra que existan adapters, proveedores conectados, retrieval semántico, optimización automática ni benchmarks ejecutados.
