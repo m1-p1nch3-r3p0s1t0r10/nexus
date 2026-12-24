@@ -69,3 +69,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Añadido cribado preliminar de advisories para los siete candidatos P0. Se identificaron gates críticos específicos de SGLang, límites de seguridad del Graphiti reference server, reportes GHAD de Mem0, riesgo de ejecución de código de Promptfoo y advisories corregidas en tags de vLLM/DSPy/Graphiti/Mem0. La revisión queda parcial; no hay security clearance ni adopción.
 
 - Corrección de precisión: se inspeccionó SECURITY.md directamente en el tag Graphiti v1.0.1; ese tag sí declara soporte completo 1.x (y security-only para 0.32.x). Se eliminó la inferencia errónea tomada de SECURITY.md en main. Se mantiene el bloqueo de los reference servers por falta de authn/authz, protección de prompt injection y aislamiento group_id.
+
+- Fijada la referencia de SECURITY.md de Graphiti a la URL del tag v1.0.1 y registrado su Git blob SHA-1 para evitar que cambios futuros en main alteren la evidencia histórica.
