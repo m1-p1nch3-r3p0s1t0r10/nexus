@@ -137,8 +137,8 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 ## 16. Priorización
 | Prioridad | Capacidades | Resultado |
 |---|---|---|
-| P0 — Control Plane seguro | Proyectos/versiones, agentes/versiones, misión/tarea/DAG, Kernel, identidad base, contratos, auditoría mínima y cuotas | Administrar trabajo sin ejecutar agentes arbitrariamente |
-| P1 — Ejecución gobernada | Workers aislados, leases/fencing, outbox, Model Gateway, Tool Registry, approvals, memoria semántica, artefactos y observabilidad | Ejecutar tareas con límites, trazabilidad y recuperación |
+| P0 — Control Plane seguro | Proyectos y snapshots; agentes/manifiestos; misión/tarea y DAG acíclico determinista; Kernel; identidad y autorización server-side; tenant isolation; migraciones; modelo canónico Task/Execution/Attempt; idempotencia/reconciliación; auditoría, cuotas y registro transaccional de eventos/outbox | Administrar y validar trabajo con estado canónico, permisos y recuperación básica antes de habilitar ejecución autónoma |
+| P1 — Ejecución gobernada | Native Runtime; workers aislados, leases/fencing, sandbox y cancelación; dispatcher/colas y entrega durable desde outbox; Durable Engine Adapter; Tool Gateway/MCP; approvals; Model Gateway y usage ledger; memoria semántica, artefactos y observabilidad | Ejecutar tareas y efectos externos con aislamiento, autorización por invocación, coste medido, trazabilidad y recuperación |
 | P2 — Plataforma extensible | Workflows programados, conectores/canales, SDK/CLI, dashboard, evaluaciones avanzadas, marketplace privado, multi-región | Escalar adopción y operación |
 
 ## 17. Reglas de aceptación por capacidad
