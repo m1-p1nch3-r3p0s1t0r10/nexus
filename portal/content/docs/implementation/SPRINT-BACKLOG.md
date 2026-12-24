@@ -6,7 +6,9 @@
 
 - API versionada, configuración por entorno, Compose, health y CI.
 - Entidades iniciales y transiciones del Kernel.
-- Aceptación objetivo: arranque limpio, esquema de base de datos gestionado por migraciones, pruebas de transición válida/inválida, lint y build.
+- Identidad de usuarios y service identities del backend; autorización server-side deny-by-default, límites de tenant y ownership en cada acceso; cuotas base y auditoría mínima.
+- Aceptación objetivo: arranque limpio, esquema de base de datos gestionado por migraciones, pruebas de transición válida/inválida, autorización positiva/negativa, aislamiento cross-tenant y límites antes de exposición remota, lint y build.
+- No habilitar ejecución autónoma ni herramientas con efectos externos en S01; el Tool Gateway/approval enforcement integrado corresponde a S09.
 - **Estado observado:** baseline local parcial. El API usa SQLAlchemy create_all() en startup; no hay configuración/scripts Alembic en el árbol inspeccionado. La ruta health es agregada; no hay liveness/readiness separadas. Consultar Implementation Status.
 
 ## S02 — Project OS
