@@ -6,6 +6,8 @@
 - Añadido ADR-013 propuesto para gobernar evaluación/adopción mediante adapters, benchmarks, revisión de licencias, seguridad y estrategia de salida; no selecciona proveedores.
 - Ampliados Model Gateway, evaluación de agentes, glosario e índice documental con límites de autoridad, criterios de medición y referencias.
 - Registrado el nuevo documento en el control documental como revisión semántica en curso; no se declara cerrada la auditoría del corpus.
+- Segunda pasada de releases: referencias de versiones para vLLM, SGLang, Graphiti, DSPy, Promptfoo y Langfuse; añadidos hallazgos de compatibilidad/seguridad y campos de evidencia pendientes.
+- Corregida la clasificación de BAML como herramienta de funciones tipadas/salidas estructuradas; releases observados no se tratan como pins aprobados.
 - Documentación únicamente: sin dependencias, código de ejecución, configuración, secretos, OAuth ni despliegues Production.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
