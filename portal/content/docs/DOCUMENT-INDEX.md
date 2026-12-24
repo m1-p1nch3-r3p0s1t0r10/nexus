@@ -94,7 +94,7 @@ La carpeta implementation conserva tanto el inventario actual como documentos he
 
 La propuesta está integrada en la documentación vigente:
 - [Reference Architecture](architecture/REFERENCE-ARCHITECTURE.md): orquestación durable y superficie de operaciones.
-- [Architecture Decision Records](architecture/ADRS.md): ADR-009, ADR-010 y ADR-011 propuestos.
+- [Architecture Decision Records](architecture/ADRS.md): ADR-009, ADR-010, ADR-011 y ADR-012 propuestos; ADR-012 evalúa un compositor de inferencia opcional.
 - [Execution Plane](execution/EXECUTION-PLANE.md): motor durable, efectos inciertos y replay.
 - [Integration & Extensibility](platform/INTEGRATION-AND-EXTENSIBILITY.md): gobierno de adapters, MCP y supply chain.
 - [Security & Policies](governance/SECURITY-AND-POLICIES.md) y [Threat Model](governance/THREAT-MODEL.md): autorización por invocación y approvals inmutables.
