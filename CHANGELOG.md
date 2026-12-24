@@ -34,3 +34,4 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Distribuidas las capacidades en S01–S12; no se crea sprint adicional ni se declara implementada ninguna capacidad nueva.
 - Trazabilidad actualizada y 16 documentos (incluida la guía Preview OAuth) marcados para revisión semántica en el Document Control Register.
 - Corregida la evidencia de CI/Preview y documentada la reasignación del alias Preview existente al branch de la propuesta, sin afirmar que el login posterior al cambio ya fue validado.
+- Reconciliadas las prioridades P0/P1 del catálogo con requisitos y roadmap: autorización por invocación es P0; el Tool Gateway centralizado es P1 y bloquea el uso de herramientas con efectos externos hasta su entrega.
