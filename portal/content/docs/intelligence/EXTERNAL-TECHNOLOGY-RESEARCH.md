@@ -218,38 +218,6 @@ Las referencias enlazan repositorios y documentación oficiales de los proyectos
 
 Esta investigación es una síntesis arquitectónica inicial. No equivale a auditoría de código de cada repositorio, análisis jurídico de licencias, revisión exhaustiva de vulnerabilidades ni ejecución de benchmarks. Esas tareas permanecen pendientes en la Etapa A/B.
 
-## 14. Actualización de versiones y hallazgos de release — 2026-12-24
-
-Esta actualización añade una capa de inteligencia de versiones a la verificación inicial de metadata. Los números siguientes son **referencias observadas**, no pins aprobados para NEXUS. Una versión publicada no es automáticamente segura, compatible ni recomendable; cada candidato debe pasar pruebas propias y revisión de dependencias antes de cualquier adopción.
-
-| Proyecto | Release observado en fuentes consultadas | Hallazgo que cambia la evaluación | Implicación para NEXUS |
-|---|---|---|---|
-| [vLLM](https://github.com/vllm-project/vllm/releases) | v0.35.0, dic. 2026 | Se reportó un hazard de comportamiento reproducible en modelos Inkling2/short-conv en esa release, con fix posterior en main pero no incluido en el release señalado. Verificar el issue y el commit correctivo contra el tag antes de seleccionar versión. | No fijar v0.35.0 por ser latest; exigir revisión de issues bloqueantes y validación de outputs deterministas para los modelos objetivo. |
-| [SGLang](https://github.com/sgl-project/sglang/releases) | v1.0.1, dic. 2026 | La línea 1.0 introduce reglas más estrictas de compatibilidad y rechaza configuraciones no soportadas; la release v1.0.0 documenta además requisitos recientes de CUDA/toolkit para NVIDIA. | Tratar el salto 0.5→1.x como migración mayor; matriz explícita de GPU, driver, CUDA, PyTorch, modelos y flags. No asumir que una máquina compatible con vLLM soporta SGLang. |
-| [Graphiti](https://github.com/getzep/graphiti/releases) | v1.0.1, dic. 2026 | La API 1.0 requiere group_id/group_ids explícitos para operaciones de grafo; la release describe correcciones de aislamiento por grupo y cambios de API frente a 0.x. | El group_id de Graphiti no reemplaza tenant/project ACL de NEXUS. Antes de un adapter, probar lecturas, escrituras, búsquedas, actualizaciones y borrados cruzados, además de migración desde 0.x. |
-| [DSPy](https://github.com/stanfordnlp/dspy/releases) | v3.3.0, ago. 2026 (release visible en la consulta) | La release destaca optimización de estructura de programas y cambios en APIs experimentales/tipadas. | Fijar API exacta y evaluar compatibilidad del optimizador; no convertir ejemplos experimentales en contratos estables de NEXUS. |
-| [Promptfoo](https://github.com/promptfoo/promptfoo/releases) | 0.128.0, dic. 2026 | La release incluye breaking changes de dependencias opt-in; 0.127.0 había introducido requisitos Node.js explícitos y endurecimiento de PAC/proxy. | Antes de integrar en CI, fijar versión Node y lockfile, probar instalación offline/reproducible y revisar la configuración de proveedores/red. |
-| [Langfuse](https://github.com/langfuse/langfuse/releases) | v4.104.0, dic. 2026 | La actividad reciente incluye cambios en evaluadores, AI Gateway, exportación/auditoría y dashboards. | Revalidar permisos, retención, exportación y redacción de datos con la versión exacta; no asumir que self-hosted y cloud tienen paridad funcional. |
-
-### 14.1 Hallazgos de seguridad y compatibilidad que deben convertirse en pruebas
-
-- **Graphiti:** group_id es un límite funcional propio del grafo, pero NEXUS debe imponer autorización antes de llamar al adapter y no confiar en el identificador suministrado por el modelo o el cliente. Añadir pruebas negativas de UUID perteneciente a otro grupo, búsquedas multi-grupo, delete/update y fallback/default group.
-- **vLLM:** revisar issues asociados al tag exacto, no sólo advisories publicados. Una regresión de semántica o determinismo puede ser crítica aunque no sea CVE. Registrar issue, rango afectado, fix commit, primer release que lo contiene y prueba de regresión.
-- **SGLang:** la estabilidad de la línea 1.x no elimina el riesgo de incompatibilidad del stack CUDA/PyTorch/driver/modelo. La matriz de compatibilidad debe ser parte del artefacto de benchmark.
-- **Promptfoo:** un gate CI ejecuta proveedores, plugins y configuración externos. Ejecutarlo con secretos de producción está prohibido; usar credenciales efímeras, egress allowlist, datos sintéticos y permisos mínimos.
-- **Langfuse:** traces, prompts, inputs/outputs y evaluaciones pueden contener datos sensibles. Redacción en origen, retención mínima, RBAC y exportabilidad deben probarse antes de habilitar captura.
-
-### 14.2 Estado de evidencia por candidato
-
-La investigación no cuenta aún con un inventario completo y repetible de tags, SHA, SBOM, advisories y licencias por versión para los 24 candidatos. El estado correcto es:
-- **Release observado:** existe una referencia de release en la fecha de consulta; no equivale a revisión del artefacto.
-- **Licencia de metadata:** el SPDX del API de repositorio es una señal; no sustituye LICENSE, NOTICE, dependencias, assets ni términos de servicios.
-- **Seguridad:** una búsqueda de advisories vacía o no disponible no demuestra ausencia de vulnerabilidades.
-- **Compatibilidad:** no probada en hardware/stack NEXUS.
-- **Benchmark:** no ejecutado por esta investigación.
-
-La siguiente entrega de la Etapa A debe añadir por cada candidato repository, tag, commit_sha, release_date, license_file_sha, SPDX, NOTICE, SBOM_digest, advisory_reviewed_at, affected_ranges, fix_commit, runtime_matrix, deployment_mode, data_egress, maintenance_signal, exit_path y reviewer. Si un campo no se puede verificar, registrar unknown con motivo; nunca inferir none.
-
 ## 12. Historial de estado
 
 - **2026-12-24:** incorporada como investigación documental preliminar en PR #11. Sin cambios de runtime, dependencias, infraestructura, secrets, OAuth, despliegue Production ni estado de implementación.
@@ -287,3 +255,35 @@ La metadata de repositorio consultada confirma que los siguientes proyectos exis
 | NVIDIA-NeMo/Guardrails | No verificada en esta pasada | Pendiente de inspección de LICENSE y dependencias |
 
 Esta consulta es una verificación de existencia/metadata, no una auditoría de código ni de seguridad. Las fechas `updated_at` y `pushed_at` son señales de actividad, no indicadores suficientes de mantenimiento saludable.
+
+## 14. Actualización de versiones y hallazgos de release — 2026-12-24
+
+Esta actualización añade una capa de inteligencia de versiones a la verificación inicial de metadata. Los números siguientes son **referencias observadas**, no pins aprobados para NEXUS. Una versión publicada no es automáticamente segura, compatible ni recomendable; cada candidato debe pasar pruebas propias y revisión de dependencias antes de cualquier adopción.
+
+| Proyecto | Release observado en fuentes consultadas | Hallazgo que cambia la evaluación | Implicación para NEXUS |
+|---|---|---|---|
+| [vLLM](https://github.com/vllm-project/vllm/releases) | v0.35.0, dic. 2026 | Se reportó un hazard de comportamiento reproducible en modelos Inkling2/short-conv en esa release, con fix posterior en main pero no incluido en el release señalado. Verificar el issue y el commit correctivo contra el tag antes de seleccionar versión. | No fijar v0.35.0 por ser latest; exigir revisión de issues bloqueantes y validación de outputs deterministas para los modelos objetivo. |
+| [SGLang](https://github.com/sgl-project/sglang/releases) | v1.0.1, dic. 2026 | La línea 1.0 introduce reglas más estrictas de compatibilidad y rechaza configuraciones no soportadas; la release v1.0.0 documenta además requisitos recientes de CUDA/toolkit para NVIDIA. | Tratar el salto 0.5→1.x como migración mayor; matriz explícita de GPU, driver, CUDA, PyTorch, modelos y flags. No asumir que una máquina compatible con vLLM soporta SGLang. |
+| [Graphiti](https://github.com/getzep/graphiti/releases) | v1.0.1, dic. 2026 | La API 1.0 requiere group_id/group_ids explícitos para operaciones de grafo; la release describe correcciones de aislamiento por grupo y cambios de API frente a 0.x. | El group_id de Graphiti no reemplaza tenant/project ACL de NEXUS. Antes de un adapter, probar lecturas, escrituras, búsquedas, actualizaciones y borrados cruzados, además de migración desde 0.x. |
+| [DSPy](https://github.com/stanfordnlp/dspy/releases) | v3.3.0, ago. 2026 (release visible en la consulta) | La release destaca optimización de estructura de programas y cambios en APIs experimentales/tipadas. | Fijar API exacta y evaluar compatibilidad del optimizador; no convertir ejemplos experimentales en contratos estables de NEXUS. |
+| [Promptfoo](https://github.com/promptfoo/promptfoo/releases) | 0.128.0, dic. 2026 | La release incluye breaking changes de dependencias opt-in; 0.127.0 había introducido requisitos Node.js explícitos y endurecimiento de PAC/proxy. | Antes de integrar en CI, fijar versión Node y lockfile, probar instalación offline/reproducible y revisar la configuración de proveedores/red. |
+| [Langfuse](https://github.com/langfuse/langfuse/releases) | v4.104.0, dic. 2026 | La release v4.105.0 del 24 de diciembre incluye correcciones de dashboards y charts, persistencia de filtros y navegación de observaciones; el release es incremental y no prueba por sí mismo una ventaja funcional para NEXUS. | Revalidar permisos, retención, exportación y redacción de datos con la versión exacta; no asumir que self-hosted y cloud tienen paridad funcional. |
+
+### 14.1 Hallazgos de seguridad y compatibilidad que deben convertirse en pruebas
+
+- **Graphiti:** group_id es un límite funcional propio del grafo, pero NEXUS debe imponer autorización antes de llamar al adapter y no confiar en el identificador suministrado por el modelo o el cliente. Añadir pruebas negativas de UUID perteneciente a otro grupo, búsquedas multi-grupo, delete/update y fallback/default group.
+- **vLLM:** revisar issues asociados al tag exacto, no sólo advisories publicados. Una regresión de semántica o determinismo puede ser crítica aunque no sea CVE. Registrar issue, rango afectado, fix commit, primer release que lo contiene y prueba de regresión.
+- **SGLang:** la estabilidad de la línea 1.x no elimina el riesgo de incompatibilidad del stack CUDA/PyTorch/driver/modelo. La matriz de compatibilidad debe ser parte del artefacto de benchmark.
+- **Promptfoo:** un gate CI ejecuta proveedores, plugins y configuración externos. Ejecutarlo con secretos de producción está prohibido; usar credenciales efímeras, egress allowlist, datos sintéticos y permisos mínimos.
+- **Langfuse:** traces, prompts, inputs/outputs y evaluaciones pueden contener datos sensibles. Redacción en origen, retención mínima, RBAC y exportabilidad deben probarse antes de habilitar captura.
+
+### 14.2 Estado de evidencia por candidato
+
+La investigación no cuenta aún con un inventario completo y repetible de tags, SHA, SBOM, advisories y licencias por versión para los 24 candidatos. El estado correcto es:
+- **Release observado:** existe una referencia de release en la fecha de consulta; no equivale a revisión del artefacto.
+- **Licencia de metadata:** el SPDX del API de repositorio es una señal; no sustituye LICENSE, NOTICE, dependencias, assets ni términos de servicios.
+- **Seguridad:** una búsqueda de advisories vacía o no disponible no demuestra ausencia de vulnerabilidades.
+- **Compatibilidad:** no probada en hardware/stack NEXUS.
+- **Benchmark:** no ejecutado por esta investigación.
+
+La siguiente entrega de la Etapa A debe añadir por cada candidato repository, tag, commit_sha, release_date, license_file_sha, SPDX, NOTICE, SBOM_digest, advisory_reviewed_at, affected_ranges, fix_commit, runtime_matrix, deployment_mode, data_egress, maintenance_signal, exit_path y reviewer. Si un campo no se puede verificar, registrar unknown con motivo; nunca inferir none.
