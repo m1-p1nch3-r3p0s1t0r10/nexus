@@ -19,6 +19,8 @@
 - Endurecido el workflow de sincronización Preview: workflow_dispatch solo se ejecuta desde el branch documental autorizado; los Pull Requests también validan el branch de origen. `scripts/audit_docs.py` ahora comprueba los guards y el destino Preview para evitar regresiones. Documentado el gate y actualizado el índice para incluir ADR-013. Alineadas las fechas/alcance de auditoría y trazabilidad con la distinción entre baseline de código histórico y HEAD documental actual.
 - Reconciliados los gates P0 de identidad, autorización deny-by-default, aislamiento de tenant y cuotas entre Product Requirements, Roadmap, Sprint Backlog y Requirement Traceability; el Tool Gateway/approvals sigue siendo gate S09 y ninguna tool externa se habilita antes de ese enforcement.
 
+- Reabierta la revisión semántica de `DEPLOYMENT-AUTOMATION.md`: se corrigió la rama Preview obsoleta `docs/enterprise-completion-review` por `docs/nexus-agent-platform-proposal`, alineando triggers, guard manual, destino Preview y alias estable con el workflow vigente. El registro pasa a 61 revisiones focalizadas, 20 semánticas y 6 históricas; login posterior a la reasignación aún pendiente.
+
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
 ## 2026-12-22 — Documentation integrity audit
