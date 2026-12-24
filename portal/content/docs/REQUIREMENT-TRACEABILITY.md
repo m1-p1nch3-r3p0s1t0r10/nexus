@@ -52,3 +52,12 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | NFR-DUR-001, NFR-DUR-002, NFR-DUR-003, NFR-DUR-004; NFR-COST-001, NFR-COST-002; NFR-PORT-007, NFR-PORT-008, NFR-PORT-009; NFR-OPS-001; NFR-OBS-007 | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
 
 No elevar un requisito compuesto a verified si algún criterio esencial no se ha probado. Desglosar la fila cuando sus subcapacidades tengan estados distintos.
+
+## Trazabilidad adicional — composición de inferencia
+
+| Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
+|---|---|---:|---|---|
+| Composición opcional de inferencia | Intelligence / Model Gateway | S08 | `planned` | Requiere ADR-012, adapter NEXUS, destinos allowlisted, matriz por motor/modelo/hardware, paridad determinista, benchmark pareado, threat review y fallback sin cambio de política. NeuralSplice es solo candidato de evaluación. |
+| NFR-SEC-011, NFR-REL-011, NFR-PERF-009, NFR-PORT-010, NFR-QUAL-006, NFR-OBS-008 | Quality attributes | S08/S10/S12 | `planned` | Pruebas de destinos, aislamiento, recuperación, paridad, benchmarks reproducibles, compatibilidad y telemetría sin secretos. |
+
+Estas filas no alteran el estado de implementación ni añaden un sprint al roadmap. La capacidad permanece `planned` hasta que exista implementación aprobada y evidencia verificable.
