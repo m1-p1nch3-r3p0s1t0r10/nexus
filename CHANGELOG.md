@@ -32,4 +32,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Añadidos ADR-009 (motor durable), ADR-010 (modularidad) y ADR-011 (aprobaciones inmutables), todos propuestos y pendientes de aprobación.
 - Ampliados Execution Plane, adapters/MCP, seguridad, threat model, Model Gateway, presupuestos, evaluación, requisitos y criterios de aceptación.
 - Distribuidas las capacidades en S01–S12; no se crea sprint adicional ni se declara implementada ninguna capacidad nueva.
-- Trazabilidad actualizada y 15 documentos marcados para revisión semántica en el Document Control Register.
+- Trazabilidad actualizada y 16 documentos (incluida la guía Preview OAuth) marcados para revisión semántica en el Document Control Register.
+- Corregida la evidencia de CI/Preview y documentada la reasignación del alias Preview existente al branch de la propuesta, sin afirmar que el login posterior al cambio ya fue validado.
