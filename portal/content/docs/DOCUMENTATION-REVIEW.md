@@ -251,3 +251,8 @@ El HEAD `966039c2ac42bdadab5cd200c29f128a449c8d14` de `docs/nexus-agent-platform
 El deployment Vercel `dpl_683anCFJsBdvTApRzuNSr8YevQHP`, asociado exactamente a ese SHA y branch, llegó a `READY`. Después de comprobar CI y deployment, el alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` fue reasignado a ese deployment y la consulta posterior confirmó la asociación. El deployment anterior dejó de ser el destino del alias. Esta operación afectó únicamente al alias Preview; no se modificó Production ni se fusionó PR #11.
 
 La autenticación GitHub OAuth y la navegación protegida después de esta última reasignación siguen pendientes de confirmación funcional del usuario. Los checks automáticos no prueban el login interactivo. PR #11 permanece Draft; la revisión semántica del corpus y la Etapa A/B de evaluación externa continúan abiertas. No iniciar implementación ni declarar documentación completa por esta validación.
+
+
+## 25. Reconciliación de release de Langfuse — 2026-12-24
+
+La revisión semántica de `intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md` detectó que la fila de Langfuse identificaba `v4.104.0` como release observado, pero describía cambios publicados en `v4.105.0` el 24 de diciembre. Se corrigió la fila para identificar `v4.105.0` como la referencia observada al corte de esta revisión y se conservó la advertencia de que un release incremental no demuestra una ventaja para NEXUS. La ficha sigue siendo investigación preliminar: no es pin aprobado, adopción ni validación de compatibilidad. Los gates de Etapa A/B permanecen abiertos.
