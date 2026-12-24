@@ -1,6 +1,6 @@
 # Revisión integral de documentación NEXUS AI
 
-**Última revisión:** 23 de diciembre de 2026. **Tipo:** auditoría documental de coherencia contra el código del commit `34130347f910a08b0860b5012a3b7d779b1c56d2`, rutas, modelos, configuración, Compose, pruebas y workflows. No implica auditoría legal, certificación de seguridad ni prueba de carga.
+**Última revisión documental:** 24 de diciembre de 2026. **Baseline de código inspeccionado:** commit `34130347f910a08b0860b5012a3b7d779b1c56d2` en `main`; es una fotografía histórica del backend, no el HEAD actual del PR. Las validaciones de documentación/portal/Preview se registran por SHA en las secciones operativas de esta auditoría. No implica auditoría legal, certificación de seguridad ni prueba de carga.
 
 ## 1. Resultado ejecutivo
 
@@ -150,7 +150,7 @@ El usuario confirmó visualmente el acceso GitHub OAuth y la renderización de l
 
 Para el HEAD `281a5550d9b379876a91af8735fd514cc701300c`, el workflow NEXUS CI terminó en `success` y el workflow de sincronización aislada a Vercel Preview terminó en `success`. El deployment `dpl_GyhSKoHabFEk8jpq1V3tJCTRa3AT` está `READY`; el alias `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` se verificó apuntando a ese deployment. No se modificó Production ni se fusionó el PR.
 
-La revisión semántica del corpus permanece abierta: el registro central conserva 17 documentos en revisión semántica en curso. La investigación externa es una propuesta preliminar y no una auditoría de código/licencias completa ni evidencia de benchmarks. La redundancia visual del título H1 observada en páginas documentales queda registrada como incidencia de presentación por evaluar; no se cambió el renderer en esta revisión. El PR #11 continúa Draft y no autoriza implementación.
+La revisión semántica del corpus permanece abierta: el registro central conserva 19 documentos en revisión semántica en curso. La investigación externa es una propuesta preliminar y no una auditoría de código/licencias completa ni evidencia de benchmarks. La redundancia visual del título H1 observada en páginas documentales queda registrada como incidencia de presentación por evaluar; no se cambió el renderer en esta revisión. El PR #11 continúa Draft y no autoriza implementación.
 
 
 ## 14. Segunda pasada de investigación externa — 2026-12-24
@@ -196,3 +196,12 @@ La auditoría detectó inicialmente que TOCTOU y SSRF estaban definidos en el gl
 Vercel reportó una advertencia no bloqueante de dependencias SWC ausentes en el lockfile, aunque compiló y generó las 75 páginas estáticas. Se conserva como observación de reproducibilidad para revisión posterior; no se modificaron dependencias ni lockfiles. La redundancia visual H1 registrada previamente permanece pendiente de evaluación. El PR #11 continúa Draft; no se fusionó, no se modificó Production y no se inició implementación.
 
 Esta sección documenta la validación del HEAD indicado. Cualquier commit posterior vuelve a requerir CI y Preview propios antes de considerar validado el nuevo HEAD.
+
+
+## 18. Revisión de aislamiento de workflow Preview y reconciliación del índice — 2026-12-24
+
+La revisión del workflow `.github/workflows/vercel-preview-env-sync.yml` detectó que la condición del job aceptaba cualquier `workflow_dispatch`, aunque el flujo de Pull Request estaba limitado al branch de NEXUS. Se endureció el gate: una ejecución manual solo continúa cuando `github.ref` es exactamente `refs/heads/docs/nexus-agent-platform-proposal`; el evento Pull Request requiere el mismo branch de origen. El workflow conserva secretos dedicados de Preview, fija el destino a target `preview` y `gitBranch=docs/nexus-agent-platform-proposal`, y no escribe Production. La sincronización ejecutada con la revisión previa no prueba el nuevo guard; la nueva versión debe pasar CI y una verificación de rama negativa/positiva antes de cerrar la revisión de seguridad del workflow.
+
+Se actualizó el índice para incluir ADR-013, que ya existe en `architecture/ADRS.md` y permanece propuesto. Se corrigió la fecha y el alcance del encabezado de esta auditoría para distinguir la inspección histórica del backend en `main` de las validaciones operativas del PR. La matriz de trazabilidad conserva `34130347...` como baseline de código inspeccionado; no se presenta como HEAD actual. El registro conserva 87 filas (62 focalizadas, 19 semánticas en curso y 6 históricas), sin elevar estados por esta revisión parcial.
+
+El HEAD previo `e30af451b7f036b0bd682289637c74c5aec2b561` pasó NEXUS CI y sincronización Preview; deployment `dpl_9x7qcr3ECYWsQWCmQNJN8qPHN2PB` quedó READY y el alias estable fue verificado contra él. Este nuevo cambio documental/de workflow crea un nuevo HEAD y debe validarse nuevamente. PR #11 sigue Draft; no merge, no cambios Production y no implementación.
