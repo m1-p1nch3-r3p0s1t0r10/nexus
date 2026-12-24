@@ -212,3 +212,12 @@ El HEAD previo `e30af451b7f036b0bd682289637c74c5aec2b561` pasó NEXUS CI y sincr
 La revisión cruzada detectó que algunos requisitos P0 de autorización, denegación por defecto y aislamiento aparecían asignados solo a S09 en la matriz, aunque el backlog ya exigía identidad, autorización y aislamiento antes de exposición remota. Se armonizaron Roadmap y S01 para declarar identidad de servicio, autorización server-side deny-by-default, límites de tenant, auditoría mínima y cuotas base como gates previos a exposición. S09 conserva la integración centralizada de Tool Registry/Gateway, schemas/riesgo y approvals; ninguna tool con efectos externos se habilita antes de ese enforcement.
 
 Se amplió Requirement Traceability para incluir FR-EXE-001–004, FR-TSK-007 y separar FR-TOL-001/002 de FR-TOL-003. FR-GOV-002 se asigna a S01/S09 y FR-GOV-003 a S01/S08/S09. Los estados permanecen `planned` donde no hay evidencia de implementación; no se modificó código de runtime. Esta reconciliación no cierra los documentos ni cambia el orden de los doce sprints.
+
+
+## 20. Primera captura de evidencia versionada para candidatos P0 — 2026-12-24
+
+Se verificaron tags/releases publicados, commit SHA del tag, fecha de publicación y Git blob SHA-1 del LICENSE raíz para vLLM v0.35.0, SGLang v1.0.1, Mem0 Python SDK v2.2.1, Graphiti v1.0.1, DSPy 3.5.1, Promptfoo 0.128.0 y OpenTelemetry Specification v1.64.0. Los textos LICENSE inspeccionados corresponden a Apache-2.0 para vLLM/SGLang/Mem0/Graphiti/OpenTelemetry y MIT para DSPy/Promptfoo. La búsqueda del árbol de tags no identificó NOTICE raíz salvo un NOTICE anidado en la integración Mem0 Strands; tampoco verificó un SBOM de release con digest. Se documentan los detalles y límites en §16 de External Technology Research.
+
+Hallazgo específico: vLLM issue #74329 permanece abierto y reporta hazard de prefix cache same-step en v0.35.0 para Inkling2 short-conv; fix commit 974bded89... existe en main, pero el issue indica que aún no estaba en release publicado. Bloquea únicamente ese caso de uso/configuración del tag, no todos los usos de vLLM.
+
+La evidencia no cierra Etapa A: advisories, dependencias transitivas, assets/modelos, SBOM firmado, runtime matrix, egress, estrategia de salida y reviewer permanecen pendientes/unknown. Los tags no se convierten en pins aprobados ni en adopciones.
