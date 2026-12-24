@@ -2,7 +2,7 @@
 
 **Repositorio:** `m1-p1nch3-r3p0s1t0r10/nexus`  
 **Fecha de inventario:** 2026-12-22  
-**Alcance:** los 86 archivos Markdown del repositorio, no solo el portal documental.  
+**Alcance:** los 87 archivos Markdown del repositorio, no solo el portal documental.  
 **Estado general:** auditoría en curso; no declarar corpus completo hasta que cada fila tenga revisión semántica cerrada y los checks automáticos pasen.
 
 Este registro es la fuente central para responsable funcional, clasificación, estado de revisión y fecha. La fecha indica la última inspección/inventario, no aprobación ni revisión semántica completa. Los responsables son roles funcionales, no personas asignadas. La asignación individual deberá hacerse en el proceso de ejecución del proyecto.
