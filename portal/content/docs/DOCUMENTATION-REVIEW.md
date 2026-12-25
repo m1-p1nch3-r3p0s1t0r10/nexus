@@ -1,6 +1,6 @@
 # Revisión integral de documentación NEXUS AI
 
-**Última revisión documental:** 24 de diciembre de 2026. **Baseline de código inspeccionado:** commit `34130347f910a08b0860b5012a3b7d779b1c56d2` en `main`; es una fotografía histórica del backend, no el HEAD actual del PR. Las validaciones de documentación/portal/Preview se registran por SHA en las secciones operativas de esta auditoría. No implica auditoría legal, certificación de seguridad ni prueba de carga.
+**Última revisión documental:** 25 de diciembre de 2026. **Baseline de código inspeccionado:** commit `34130347f910a08b0860b5012a3b7d779b1c56d2` en `main`; es una fotografía histórica del backend, no el HEAD actual del PR. Las validaciones de documentación/portal/Preview se registran por SHA en las secciones operativas de esta auditoría. No implica auditoría legal, certificación de seguridad ni prueba de carga.
 
 ## 1. Resultado ejecutivo
 
@@ -368,3 +368,14 @@ La revisión de Memory Architecture, Data Governance, Reliability and Recovery, 
 Se especificó PostgreSQL como autoridad de estado/generación deseada; Outbox transaccional con entrega at-least-once; Inbox/deduplicación; secuencia por agregado; version fencing; precedencia absoluta de tombstone; desired/applied generation y watermarks; DLQ/quarantine y redrive auditado; reindex por snapshot + high-water mark + catch-up + cutover fenced; e invalidación/revalidación de cache. Se ordenó el restore para aplicar primero el ledger de borrados/revocaciones y reconstruir Redis/Qdrant desde canónicos reconciliados antes de reabrir tráfico.
 
 Se añadieron FR-MEM-011–013 y criterios de S05/S06/S07/S10/S12. La consistencia de proyecciones es eventual; la autorización y el borrado son fail-closed. No se inventaron SLO numéricos: quedan sujetos a medición representativa. Los requisitos permanecen planned. El baseline no demuestra dispatcher/Inbox/DLQ, fencing de indexación, watermarks, cache de memoria ni restore coordinado. La revisión semántica continúa abierta y no se inicia implementación.
+
+
+## 38. Propiedad de agregados y límites transaccionales — 2026-12-25
+
+La lectura cruzada de Domain Model, API and Event Contracts, Agent Runtime Contracts, Integration and Extensibility, Threat Model, Reliability and Recovery, Requirement Traceability y Sprint Backlog detectó una ambigüedad de modelado: Mission y Task compartían referencias a dependencias, mientras Task y Execution podían interpretarse como propietarios del mismo lifecycle. También faltaba expresar en un único lugar la regla de transacción local frente a coordinación entre agregados y stores.
+
+Se corrigió Domain Model para separar propiedad del DAG versionado (MissionPlanVersion), lifecycle de negocio (Task), ejecución durable (Execution), intento técnico (ExecutionAttempt) y proceso externo (RuntimeInstance). Se añadieron raíces de escritura, entidades subordinadas, límites transaccionales, regla de una raíz por transacción, coordinación multiagregado mediante procesos durables/Outbox/Inbox, y distinción entre aggregate_version, schema_version, event_id, causation_id y correlation_id. Se corrigió además la numeración duplicada de la sección de identidad.
+
+La revisión confirma alineación conceptual con los contratos existentes: runtime emite observaciones, Kernel acepta transiciones canónicas, DomainEvent registra hechos confirmados y Outbox entrega at-least-once; MCP/adapters no adquieren autoridad; efectos externos inciertos requieren reconciliación. No se declara consistencia distribuida ACID ni exactly-once.
+
+Pendientes de cierre semántico: contrastar esta propiedad con todos los contratos de ejecución, APIs de misión/tarea, snapshots, cancelación y recuperación; validar que los requisitos/estados y la matriz de trazabilidad cubren cada frontera; inspeccionar el baseline de código para no presentar el modelo como implementado. Las nuevas reglas son objetivo documental, no implementación. PR #11 permanece Draft; no se inicia desarrollo ni se fusiona.
