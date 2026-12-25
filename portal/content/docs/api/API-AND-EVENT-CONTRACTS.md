@@ -57,3 +57,32 @@ Autenticar cada request y webhook; autorizar por recurso/acción/contexto; valid
 ## 9. Evidencia
 
 Cada contrato debe tener schema, ejemplos válidos e inválidos, pruebas, owner, versión, política de compatibilidad, documentación OpenAPI y correlación con requisito/ADR. El contrato publicado debe corresponder al commit liberado.
+
+
+## 10. Outbox transaccional y entrega de eventos
+
+El registro de un DomainEvent dentro de la transacción de negocio no equivale a una Outbox ni acredita publicación durable. Cuando un caso de uso exige notificación asíncrona, el cambio de agregado, el DomainEvent y el OutboxMessage se escriben en una única transacción de la base canónica. Si el commit falla, ninguno queda confirmado; si el commit tiene éxito, el mensaje queda disponible para entrega eventual. La publicación externa nunca ocurre dentro de la transacción de negocio.
+
+### 10.1 Modelo y estados del mensaje
+
+El registro Outbox debe incluir, como mínimo: `message_id`, `event_id`, `tenant_id`, `aggregate_type/id/version`, `event_type`, `schema_version`, payload mínimo o referencia inmutable, `occurred_at`, `available_at`, `attempt_count`, `lease_owner`, `lease_until`, `last_error_code`, `published_at` y timestamps. La unicidad de `event_id` y de la clave de publicación definida por contrato debe imponerse en persistencia.
+
+Estados conceptuales: `PENDING`, `CLAIMED`, `PUBLISHED`, `RETRY_WAIT`, `DEAD_LETTER` y `CANCELLED` (solo cuando la semántica del evento permita cancelación). El claim usa una operación atómica y lease con fencing; un dispatcher que perdió el lease no puede confirmar el mensaje. Un mensaje no se marca `PUBLISHED` hasta recibir confirmación del destino según el contrato del adapter. Si el destino acepta y la confirmación se pierde, la entrega puede repetirse: el consumidor debe deduplicar por `event_id`.
+
+### 10.2 Orden, duplicados y consumidores
+
+La entrega es at-least-once, no exactly-once. Se garantiza orden solo dentro del agregado y únicamente cuando el contrato lo requiera: el dispatcher no debe publicar la versión N+1 mientras una versión anterior obligatoria siga sin resolver. Consumidores que toleren reordenamiento validan `aggregate_version`, ignoran versiones ya aplicadas y detectan gaps; los que requieran orden estricto retienen/reconcilian el gap antes de aplicar eventos posteriores.
+
+Cada consumidor mantiene Inbox/idempotency record en la misma transacción que sus efectos locales. Una repetición de `event_id` no duplica el efecto; misma clave con hash de payload distinto es conflicto y genera alerta. Los efectos externos del consumidor requieren idempotency key propia o estado `OUTCOME_UNKNOWN` y reconciliación antes de retry.
+
+### 10.3 Reintentos, poison messages y recuperación
+
+El dispatcher aplica backoff exponencial con jitter, máximo de intentos y límites de edad/retención configurables por tipo de evento. Errores permanentes, schema incompatible o payload inválido se aíslan en `DEAD_LETTER` con diagnóstico saneado y alerta; no se descartan ni se reintentan indefinidamente. El replay/redrive requiere autorización, motivo, actor, destino y versión de schema; conserva el mensaje original y registra una nueva acción de redrive auditable.
+
+La recuperación incluye reclaim de leases vencidos, fencing de publishers obsoletos, detección de mensajes atascados, reconciliación de confirmaciones ambiguas, backup/restore y replay controlado. No purgar eventos/outbox antes de la ventana de retención, auditoría y confirmación de consumidores establecida por policy. El aislamiento tenant se aplica en claim, lectura, métricas, redrive y administración; el dispatcher no recibe permisos globales implícitos.
+
+### 10.4 Observabilidad y pruebas obligatorias
+
+Medir backlog/edad máxima, throughput, retries, dead-letter, lease expirations, publish latency, gaps por agregado y lag por consumidor. Correlacionar message/event/aggregate/tenant IDs sin exponer payload sensible.
+
+Tests mínimos: rollback entre mutación/event/outbox; commit seguido de caída antes de publicar; destino acepta pero ACK se pierde; dispatcher duplicado y lease expirado; worker antiguo intenta confirmar; N+1 antes de N; consumidor recibe duplicados/reordenados/gaps; mismo event_id con payload distinto; poison message y redrive autorizado; restore/replay; aislamiento cross-tenant. Estos criterios son objetivos contractuales, no evidencia de Outbox, dispatcher, broker, Inbox ni entrega implementados.
