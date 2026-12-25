@@ -172,3 +172,11 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Ampliados los contratos HTTP con compatibilidad/deprecación, OpenAPI diff, paginación estable, concurrencia, semántica de Idempotency-Key, errores, rate limits, correlación, privacidad y pruebas de conformidad.
 - Corregida la evidencia de Alembic: sí figura en pyproject.toml y requirements.txt; faltan configuración, revisiones y runner, mientras API startup usa create_all(). Dependencia declarada no equivale a migraciones operativas.
 - Reabiertas las revisiones semánticas de API Standards y del inventario API baseline. Sin implementación ni cambio de prioridad.
+
+## 2026-12-25 — Seguridad de herramientas, MCP y egress
+
+- Ampliado Threat Model con SSRF/DNS rebinding, spoofing de servidor MCP, manifest tampering, tool-output injection, exfiltración, confusión de credenciales y sandbox/resource abuse.
+- Formalizado ToolManifest, estados de confianza sin bypass de policy, autenticación/ciclo de vida MCP, contexto delegado autenticado y ejecución segura por invocación.
+- Añadidos FR-TOL-008–012 y FR-SEC-013, criterios de capacidad y trazabilidad, gates S09/S12 y pruebas negativas.
+- Alineados Agent Runtime Contracts e Integration & Extensibility con identidad de servidor, digest de manifests/schemas, egress por conexión, clasificación/provenance y revocación.
+- Todos los requisitos permanecen planned; no se implementaron Tool Gateway, MCP adapters, egress proxy, sandbox endurecido ni verificación de firmas. PR #11 permanece Draft; sin merge ni cambios en main/Production/OAuth/secretos.
