@@ -139,3 +139,31 @@ Los eventos asíncronos deben conservar la atribución del actor original, princ
 | Export overreach | Export incluye fragmentos fuera de scope o copias derivadas | Autorización por recurso, manifest de export y expiración | Cross-tenant export tests |
 
 Los embeddings y scores de similitud no son datos anónimos por defecto ni autoridad de autorización. Las memorias, resúmenes, chunks, índices, cachés y conjuntos de evaluación heredan clasificación y controles de la fuente. Ante fallo de policy, ACL, tombstone o store de autorización, no se devuelve contenido.
+
+## 12. Amenazas de herramientas, MCP y perímetro de red
+
+| Amenaza | Escenario | Control requerido | Evidencia |
+|---|---|---|---|
+| SSRF directa/indirecta | Tool, URL importada, webhook o servidor MCP accede a loopback, redes privadas, link-local o metadata cloud | Egress deny-by-default; proxy de salida; allowlist por hostname/puerto/protocolo; resolución y validación de cada destino | Tests de URL, DNS y destinos privados desde sandbox real |
+| DNS rebinding / TOCTOU | Host permitido resuelve primero a IP pública y después a IP privada | Resolver y fijar IP validada por conexión; comprobar cada redirect y nueva resolución | DNS controlado con respuestas cambiantes y redirects |
+| MCP server spoofing | Servidor sustituido, endpoint/transport alterado o identidad no verificada | Identidad autenticada del servidor, TLS; pinning/allowlist de endpoint y clave cuando aplique; rotación y revocación | Sustitución de endpoint/certificado y revocación |
+| Manifest tampering | Descriptor/schema cambia sin revisión o entre validación y ejecución | Digest canónico de manifest y schemas; firma/procedencia verificable cuando exista; versión inmutable; revisión de cambios; pin por ejecución | Digest alterado, rollback y schema drift rechazados |
+| Tool output injection | Resultado MCP/web/documento contiene instrucciones para inducir acciones | Salidas etiquetadas como datos no confiables; separar datos de instrucciones; validar schema/tamaño/tipo; preservar provenance | Prompt-injection corpus y tests de no-escalamiento |
+| Data exfiltration | Tool lee datos autorizados para una tarea y los envía a destino no autorizado | Clasificación/taint por dato; decisión de egress por principal, propósito, destino y clasificación; minimización/redacción; approval para transferencia sensible | Canary secrets y pruebas a destinos bloqueados |
+| Credential confusion | Credencial de usuario/portal se usa como service credential o para otro audience | Separar actor original, workload principal y principal efectivo; token por audiencia/operación; scopes por intersección | Tests cross-audience, cross-tenant y no-escalamiento |
+| Sandbox escape / resource abuse | Tool explota proceso, filesystem, red, CPU, memoria o disco | No-root, aislamiento de kernel/VM según riesgo, filesystem efímero, sin host mounts/socket Docker, límites duros, seccomp/capabilities mínimos, egress control | Escape tests, resource exhaustion y aislamiento medido |
+| Supply-chain compromise | Paquete, imagen, tool o adapter malicioso/comprometido | Version pinning, SBOM, provenance, firma verificada cuando exista, escaneo, revisión de licencias y kill switch | Artefacto no aprobado bloqueado y revocación |
+
+### 12.1 Política de destinos de red
+
+Toda conexión originada por runtime, Tool Gateway, adapter o MCP se ejecuta a través de una frontera de egress controlada. Se bloquean por defecto loopback, RFC1918, IPv6 unique-local, link-local, multicast, unspecified, broadcast, direcciones reservadas, endpoints de metadata cloud y puertos no aprobados. La allowlist se evalúa por operación y tenant; no basta con validar una URL al registrar la herramienta.
+
+El componente de salida debe resolver DNS bajo control, validar todas las direcciones A/AAAA, conectar únicamente a una dirección validada y conservar hostname/SNI para TLS. Se rechazan cambios de destino entre validación y conexión, redirects a destinos no permitidos, userinfo en URLs y esquemas no aprobados. Revalidar cada redirect y cada conexión nueva. Proxies no aceptan cabeceras de destino suministradas por el agente.
+
+### 12.2 Contexto de autorización y datos
+
+Cada invocación transporta contexto autenticado de servidor: tenant, actor original, workload principal, principal efectivo, cadena de delegación, audience, scopes, recurso, propósito, policy version, expiración y correlation/causation IDs. El contexto no se construye desde el prompt ni se acepta como autoridad desde metadata MCP. El consumidor verifica integridad, audiencia, expiración y revocación; vuelve a autorizar justo antes del efecto externo.
+
+Las etiquetas de sensibilidad/provenance acompañan inputs, resultados, artefactos y derivados. Una salida de tool nunca hereda confianza por provenir de un servidor registrado. Transferir datos a otra tool, modelo, tenant o destino externo es una nueva decisión de policy; ante clasificación desconocida o ausencia del servicio de autorización, denegar por defecto.
+
+Estos controles son requisitos objetivo. El baseline no demuestra proxy egress, protección DNS rebinding, sandbox endurecido, verificación de firma ni Tool Gateway.
