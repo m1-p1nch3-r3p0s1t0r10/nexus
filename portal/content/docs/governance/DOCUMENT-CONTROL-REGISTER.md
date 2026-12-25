@@ -1,7 +1,7 @@
 # Registro de control documental
 
 **Repositorio:** `m1-p1nch3-r3p0s1t0r10/nexus`  
-**Fecha de inventario:** 2026-12-24  
+**Fecha de inventario:** 2026-12-25  
 **Alcance:** los 87 archivos Markdown del repositorio, no solo el portal documental.  
 **Estado general:** auditoría en curso; no declarar corpus completo hasta que cada fila tenga revisión semántica cerrada y los checks automáticos pasen.
 
@@ -34,10 +34,10 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`agents/ADAPTER-CONFORMANCE.md`](../agents/ADAPTER-CONFORMANCE.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CATALOG.md`](../agents/AGENT-CATALOG.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CONTRACT.md`](../agents/AGENT-CONTRACT.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`agents/AGENT-SYSTEM.md`](../agents/AGENT-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/SKILLS-SYSTEM.md`](../agents/SKILLS-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`api/API-STANDARDS.md`](../api/API-STANDARDS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`architecture/ADRS.md`](../architecture/ADRS.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/ARCHITECTURE-INVARIANTS.md`](../architecture/ARCHITECTURE-INVARIANTS.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
@@ -79,7 +79,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`operations/PREVIEW-OAUTH-SETUP.md`](../operations/PREVIEW-OAUTH-SETUP.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`operations/SRE-OPERATIONS-AND-CAPACITY.md`](../operations/SRE-OPERATIONS-AND-CAPACITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
+| [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`product/PRODUCT-OPERATING-MODEL.md`](../product/PRODUCT-OPERATING-MODEL.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
