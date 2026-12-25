@@ -1,3 +1,11 @@
+## 2026-12-25 — Propiedad de agregados y límites transaccionales
+
+- Aclarada la propiedad única de MissionPlanVersion/DAG, Task lifecycle, Execution durable, ExecutionAttempt técnico y RuntimeInstance efímero.
+- Añadida matriz de raíz de agregado/estado gobernado y reglas de transacción local, coordinación multiagregado y efectos externos.
+- Separadas aggregate_version, schema_version, event_id, causation_id y correlation_id; reforzada la frontera entre eventos de runtime, DomainEvents y Outbox.
+- Corregida la numeración duplicada de la sección de identidad en Domain Model.
+- Actualizada la auditoría y el registro; revisión semántica sigue abierta, PR #11 Draft. Cambio documental solamente, sin implementación ni merge.
+
 ## 2026-12-25 — Consistencia cross-store y carreras de indexación
 
 - Cerrada la especificación objetivo de Outbox transaccional, entrega at-least-once, Inbox/deduplicación, retries/DLQ y redrive auditado.
