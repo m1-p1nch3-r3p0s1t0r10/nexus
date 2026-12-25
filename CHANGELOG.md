@@ -2,6 +2,14 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Memory OS: taxonomía, indexación y borrado coherentes
+
+- Separados memory_type, scope_type y categorías semánticas; Project/Agent se tratan como scopes.
+- Alineado commit canónico + Outbox y generación de embeddings post-commit con Inbox/fencing.
+- Prohibido servir versiones superseded/tombstoned durante reindexación.
+- Separados deny lógico, purga online, legal hold y expiración de backups; restore aplica ledger antes de reabrir retrieval.
+- Baseline de memoria documentado con evidencia del código; capacidades avanzadas siguen planned/no implementadas.
+
 ## 2026-12-25 — Model Gateway y evaluación robusta
 
 - Separada la provenance de configuración NEXUS, mediciones Gateway y usage/cost declarados y conciliados por proveedor.
