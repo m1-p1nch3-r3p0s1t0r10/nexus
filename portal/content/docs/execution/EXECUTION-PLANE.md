@@ -8,7 +8,7 @@ El Execution Plane convierte tareas aprobadas en intentos controlados. No es aut
 
 Responsabilidades:
 - reclamar trabajo y administrar concurrencia;
-- crear Execution y ExecutionAttempt inmutables por intento;
+- crear una Execution durable y un registro append-only por cada ExecutionAttempt;
 - fijar versiones de proyecto, agente, skill, tool, modelo y contratos;
 - provisionar y terminar runtimes aislados;
 - imponer límites de CPU, memoria, disco, red, tiempo, tokens, coste y llamadas;
@@ -138,3 +138,35 @@ Cada ejecución fija workflow/plan version, project snapshot, agent/skill/tool v
 
 ### 12.3 Criterios de selección
 La prueba comparativa debe incluir caída de worker/dispatcher, mensaje duplicado, señal tardía, cancelación, timeout con efecto externo incierto, cambio de versión, rollback, aislamiento de tenants y recuperación desde backup. Registrar latencia, throughput, coste, complejidad operativa y esfuerzo de migración. La decisión se formaliza en ADR-009.
+
+
+## 13. Snapshot de ejecución y reproducibilidad
+
+La creación de una Execution debe fijar un conjunto coherente de referencias inmutables antes de que cualquier worker pueda reclamarla. El snapshot incluye, cuando aplique: versión de proyecto y misión/plan; Task y dependencias relevantes; agente y digest del manifiesto; versiones de skills, tools y schemas; perfil y versión de modelo; adapter/runtime/profile; policy y decision references; clasificación, contexto autorizado, input hash y límites efectivos.
+
+Reglas del snapshot:
+- Cada referencia apunta a una versión inmutable o a un objeto direccionado por contenido; no se admite una etiqueta mutable como `latest` como identidad reproducible.
+- Registrar digest criptográfico, algoritmo, versión de canonicalización y origen de cada objeto relevante. El hash del input se calcula sobre una representación canónica versionada, no sobre serialización incidental.
+- Capturar referencias y versión esperada de los agregados bajo una operación consistente; si una versión cambia durante la captura, abortar y reintentar la creación, no mezclar generaciones.
+- Persistir el snapshot y el registro inicial de Execution de forma atómica. Si parte del contenido reside en object storage, primero verificar disponibilidad, checksum y ACL del objeto; después confirmar las referencias canónicas.
+- Una Execution ya creada no cambia su snapshot. Una corrección material, replanificación o cambio de política que altere la semántica requiere una nueva Execution y una nueva decisión del Kernel.
+- Los secretos nunca forman parte del snapshot. Se registran referencias de credenciales efímeras y scopes, con resolución y autorización en tiempo de operación.
+
+La suite debe probar mutación posterior de proyecto/agente/policy, referencias inexistentes, digest incorrecto, carrera de publicación durante snapshot y recuperación tras fallo entre escritura de objeto y commit canónico.
+
+## 14. Presupuestos de ejecución y reservas
+
+Los presupuestos efectivos se resuelven antes de crear o activar trabajo ejecutable y se aplican de forma acumulativa a todos los límites heredados (organización, proyecto, misión, agente y Execution). Un límite local no puede ampliar el límite de un ancestro. La reserva debe cubrir el consumo máximo permitido o una unidad conservadora definida por policy; la ausencia de un límite requerido bloquea el inicio.
+
+Protocolo mínimo:
+1. Calcular la política efectiva y la versión exacta aplicable.
+2. En una transacción serializable o mecanismo equivalente de compare-and-swap, comprobar límites y crear reservas con clave idempotente vinculada a tenant, Execution, Attempt, tipo de recurso y ventana.
+3. Rechazar reservas duplicadas con payload distinto; la repetición idéntica devuelve el mismo resultado.
+4. Antes de cada operación facturable, comprobar y consumir la reserva disponible; nunca confiar en el contador reportado por el runtime.
+5. Conciliar uso observado contra unidades reservadas, registrar estimado y cargo confirmado por separado y liberar únicamente el remanente verificable.
+6. Si la conciliación es incierta, mantener la reserva en estado pendiente y bloquear gasto adicional que pudiera superar el límite.
+7. Registrar actor, decisión, policy version, ledger entries y motivo de denegación sin almacenar datos sensibles innecesarios.
+
+La concurrencia debe probarse con múltiples workers y solicitudes simultáneas contra un presupuesto pequeño: el total comprometido nunca puede superar el límite efectivo. Los tests también deben cubrir retries idempotentes, caída entre reserva/consumo/conciliación, cargos tardíos del proveedor y cambio de policy mientras una reserva está activa. La política de migración de reservas activas debe ser explícita; una policy nueva no reescribe silenciosamente la reserva ya comprometida.
+
+Estos contratos son especificación objetivo; no afirman que existan snapshots transaccionales, ledger, reservas concurrentes ni enforcement en el baseline.
