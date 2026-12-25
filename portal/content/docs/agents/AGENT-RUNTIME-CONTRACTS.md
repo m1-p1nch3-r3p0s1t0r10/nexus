@@ -115,7 +115,7 @@ tool.requested es una solicitud, no una autorización. NEXUS valida identidad, g
 
 Incluye execution_id, attempt_id, fencing_token, contract_version, status, timestamps, summary saneado, output validable, artifact_refs con checksum/MIME/tamaño/ACL, evidence_refs, usage, warnings, error normalizado y extensions.
 
-Estados propuestos: succeeded, failed, cancelled, timed_out, rejected y unknown. El runtime no declara una Task completada ni cambia estado de negocio. Kernel acepta, rechaza o solicita corrección según criterios y policy.
+Estados propuestos del resultado de runtime: `succeeded`, `failed`, `cancelled`, `timed_out`, `rejected` y `unknown` (`unknown_outcome` en errores). Son observaciones del proceso, no estados de Task ni de Execution. `succeeded` conduce a validación; solo el Kernel puede aceptar el resultado y cerrar la Execution. `failed`, `cancelled`, `timed_out` y `rejected` se registran en el Attempt y la policy determina si la Execution termina o pasa a `RETRY_WAIT`. `unknown`/`unknown_outcome` debe quedar como `OUTCOME_UNKNOWN`, con efectos externos bloqueados para retry hasta completar reconciliación. `EXPIRED` es un estado del Control Plane previo al inicio y nunca lo declara el runtime. El runtime no declara una Task completada ni cambia estado de negocio. Kernel acepta, rechaza o solicita corrección según criterios y policy.
 
 ## 7. Errores y retry
 
@@ -133,7 +133,7 @@ Estados propuestos: succeeded, failed, cancelled, timed_out, rejected y unknown.
 | invalid_output | Resultado inválido | No aceptar |
 | unknown_outcome | Efecto posiblemente realizado | Reconciliar; nunca retry ciego |
 
-La clasificación del runtime es observación; Execution Plane aplica la política de reintento.
+La clasificación del runtime es observación; Execution Plane aplica la política de reintento. Un nuevo retry técnico crea otro `attempt_id` dentro de la misma `execution_id`; replanificación o cambio de snapshot requiere una nueva Execution. Nunca reabrir un Attempt terminal.
 
 ## 8. Extensiones y versionado
 
