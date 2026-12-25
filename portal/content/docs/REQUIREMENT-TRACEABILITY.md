@@ -59,6 +59,12 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | FR-TOL-007 | Tool Gateway enforcement | S09 | planned | Enforcement centralizado de schemas, policy y autorización en cada tool/MCP invocation; la autorización base P0 de FR-TOL-003/FR-POL-001 debe existir desde S01; no habilitar tools con efectos externos antes de S09 |
 | FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
 | FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
+| FR-EXE-002 / FR-MDL-001 | Model provenance & capability conformance | S08 | `planned` | Recibo distingue configuración NEXUS, métricas Gateway y usage/cost reportados; model deployment revision fijada o alias resuelto; capabilities probadas por adapter/API/model/modalidad; unknown bloquea requisitos obligatorios. |
+| FR-MDL-002 | Routing and fallback governance | S08 | `planned` | Fallback conserva clasificación, residencia, retención, consentimiento, capacidades y techo de coste; no elude policy, denegación, rate limit o budget; cada cambio de target queda auditado. |
+| FR-MDL-003/004 | Usage evidence & budget reconciliation | S08 | `planned` | Ledger append-only con estimado/reportado/conciliado y pricing snapshot; streaming/timeouts/retries/cargos tardíos; idempotencia, reserva y no liberación ante outcome incierto. |
+| FR-QLT-003 | Holdout integrity | S10 | `planned` | Splits versionados, owner independiente, holdout sellado, detección de contaminación/duplicados y acceso auditado; una exposición invalida el holdout. |
+| FR-QLT-004 | Evaluator integrity | S10 | `planned` | Jueces calibrados contra adjudicación humana; sesgo/false positives/negatives medidos; no son árbitros únicos ni pueden cambiar rúbrica/policy/dataset o autoaprobar. |
+| FR-QLT-005 | Experiment reproducibility & rollback | S10/S12 | `planned` | Prompt/model/adapter/dataset/evaluator digest fijados; muestra y dispersión/intervalos, guardrails por segmento; shadow/canary aislados y rollback probado. |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
 | NFR-DUR-001, NFR-DUR-002, NFR-DUR-003, NFR-DUR-004; NFR-COST-001, NFR-COST-002; NFR-PORT-007, NFR-PORT-008, NFR-PORT-009; NFR-OPS-001; NFR-OBS-007 | Quality attributes | S06–S12 | planned | Failure tests, límites, compatibilidad, exportación, correlación y runbooks |
 
