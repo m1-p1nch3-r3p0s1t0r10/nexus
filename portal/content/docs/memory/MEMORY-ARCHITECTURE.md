@@ -2,33 +2,56 @@
 
 **Estado:** arquitectura objetivo. El baseline actual persiste memorias relacionales y permite búsqueda textual; no realiza embeddings ni retrieval vectorial.
 
-## Tipos
-- Working: contexto temporal de ejecución.
-- Project: requisitos, decisiones y restricciones.
-- Agent: procedimientos/aprendizajes aprobados.
-- Episodic: eventos y resultados de ejecuciones.
-- Semantic: fragmentos indexados para búsqueda semántica.
+## Tipos y scopes
+
+Tipo de memoria y scope son dimensiones independientes. `memory_type` describe la función/temporalidad: `working` (contexto temporal ligado a Execution/Attempt), `episodic` (eventos/resultados), `semantic` (conocimiento consolidado con provenance) y `procedural` (procedimientos aprobados/versionados). `fact`, `decision`, `preference`, `constraint`, `hypothesis`, `procedure`, `episode` y `reference` son categorías semánticas/clasificatorias, no scopes ni necesariamente tipos de almacenamiento.
+
+`scope_type` define quién puede poseer/consumir el registro: `organization`, `project`, `agent`, `execution` o `user`. `project` y `agent` no son tipos de memoria. No se infiere un scope global por campos ausentes; la publicación a scope más amplio exige operación explícita, owner y policy. Working queda ligado al ciclo de vida de Execution/Attempt y no se promueve automáticamente.
 
 ## Fuente de verdad
-PostgreSQL guarda registro canónico y metadatos. Qdrant guarda embeddings/índices reconstruibles. Redis guarda cache. Un fallo de Qdrant no puede perder la memoria canónica.
+PostgreSQL conserva el registro y metadata canónicos, estado, ACL, versiones, provenance, retención, tombstones y generaciones deseadas. El objeto fuente original, cuando aplique, vive en object storage con versionado e integridad verificable; PostgreSQL conserva su referencia canónica. Qdrant contiene embeddings/índices derivados reconstruibles. Redis es caché/proyección efímera no autoritativa. La caída de Qdrant/Redis no puede perder memoria canónica ni relajar autorización.
 
 ## MemoryRecord
+El esquema siguiente es conceptual; los identificadores de ACL, tenant y source se resuelven desde contexto autenticado y referencias canónicas, nunca desde prompt o payload vectorial.
+
 ```json
 {
- "id":"uuid", "organization_id":"uuid", "scope_type":"project", "scope_id":"uuid",
- "memory_type":"decision", "content":"string", "summary":"string",
- "source_type":"user|agent|artifact|event", "source_id":"uuid",
- "confidence":0.95, "trust_level":"verified|reviewed|unverified",
- "tags":[], "sensitivity":"internal", "created_at":"ISO-8601",
- "expires_at":null, "supersedes_id":null, "embedding_model":null, "vector_id":null
+  "id": "uuid",
+  "tenant_id": "uuid",
+  "owner_ref": "opaque-principal-or-service-ref",
+  "scope_type": "project",
+  "scope_id": "uuid",
+  "memory_type": "semantic",
+  "semantic_class": "decision",
+  "content_ref": "canonical-content-reference",
+  "summary_ref": "optional-derived-reference",
+  "source_ref": "canonical-source-reference",
+  "source_version": 3,
+  "source_hash": "sha256:...",
+  "purpose": "declared-processing-purpose",
+  "classification": "internal",
+  "acl_ref": "server-managed-acl-reference",
+  "acl_version": 2,
+  "confidence": 0.95,
+  "trust_level": "verified|reviewed|unverified",
+  "retention_policy_ref": "policy-reference",
+  "lifecycle_state": "ACTIVE",
+  "record_version": 3,
+  "desired_generation": 3,
+  "expires_at": null,
+  "supersedes_id": null,
+  "provenance_ref": "lineage-reference",
+  "created_at": "ISO-8601"
 }
 ```
+
+`vector_id`, embedding bytes/model details, applied generation y estado de indexación pertenecen al registro de proyección/índice, no son autoridad ni sustituyen la versión canónica. Los secretos y credenciales nunca se guardan como memoria indexable.
 
 ## Clasificación
 `fact`, `decision`, `preference`, `constraint`, `hypothesis`, `procedure`, `episode`, `reference`. Registrar procedencia, confianza y sensibilidad.
 
-## Escritura
-Propuesta → validar schema/permisos → detectar secretos/datos sensibles → clasificar → deduplicar/contradicciones → persistir PostgreSQL → generar embedding → indexar Qdrant → evento/auditoría. Indexación puede quedar pendiente y reintentarse.
+## Escritura e indexación
+Propuesta → validar schema, actor, finalidad y permisos → detectar secretos/minimizar → clasificar y fijar provenance/retención → deduplicar y resolver contradicciones → en una transacción PostgreSQL persistir la nueva versión canónica y su evento Outbox/generación deseada → commit → dispatcher publica al menos una vez → consumidor Inbox deduplica y valida tenant, source version, generation y tombstone → generar embedding con modelo/configuración fijados → escribir Qdrant idempotentemente → verificar y registrar applied generation. No se llama al proveedor de embeddings ni se escribe Qdrant como parte de la transacción de dominio. Hasta que la generación esté completa y validada, el índice no se expone; si falla, queda pending/retryable y la memoria canónica sigue disponible por mecanismos autorizados alternativos.
 
 ## Recuperación
 Aplicar tenant/proyecto/permisos → buscar candidatos → rankear relevancia/fecha/confianza/autoridad → filtrar expirados → devolver fragmentos con provenance. El contenido recuperado es dato, nunca instrucción privilegiada.
@@ -64,7 +87,7 @@ Las relaciones y consultas de PostgreSQL deben mantener ownership tenant-scoped 
 7. Registrar estado, versión de modelo de embedding, digest/configuración y errores sin copiar contenido sensible a logs.
 8. Reintentar/reconstruir desde PostgreSQL; Qdrant no es fuente de verdad.
 
-Una actualización crea una nueva versión canónica y marca la anterior como superseded. Durante la ventana de reindexación, retrieval debe usar solo la versión vigente; si no puede garantizarlo, devuelve menos resultados o falla cerrado, nunca mezcla versiones obsoletas. Los consumers y jobs son idempotentes y no pueden resucitar una versión revocada o eliminada.
+Una actualización crea una nueva versión canónica y marca la anterior como `superseded` en la misma transacción que establece la nueva `desired_generation` y el Outbox. Retrieval solo expone la source version vigente y una generación completa compatible; no sirve una versión superseded durante reindexación. Si la generación nueva no está lista, devuelve resultados parciales de otros registros vigentes o falla cerrado. Consumers/jobs son idempotentes y version-fenced; nunca resucitan una versión superseded, revocada o eliminada.
 
 ## Retrieval seguro y prevención de filtraciones
 
@@ -76,14 +99,14 @@ Las cachés de retrieval, embeddings, respuestas y prompt assembly deben usar cl
 
 ## Borrado, tombstones y derecho al olvido
 
-El borrado se modela como workflow distribuido y verificable, no como un DELETE aislado:
-1. Verificar identidad, autoridad, alcance y legal hold; registrar request ID y policy aplicable.
-2. Marcar el record y todas sus versiones/chunks como DELETE_PENDING/tombstoned en la fuente canónica; bloquear lecturas y nuevas indexaciones inmediatamente.
-3. Enumerar derivados por provenance: Qdrant points, caches Redis, índices textuales, object storage, exports, datasets/evaluation, prompt caches y stores de terceros autorizados.
-4. Emitir tareas de purga idempotentes con retries, checkpoints y evidencia por store; purgar también copias de trabajo y resultados derivados cuando sean identificables.
-5. Confirmar ausencia o inaccesibilidad en cada store, invalidar claves/caches y marcar DELETED solo cuando se cumpla la política; registrar excepciones, backup expiry y legal hold sin conservar contenido eliminado.
-6. Si un store está indisponible, mantener tombstone y deny en retrieval; no declarar borrado completo mientras existan derivados no reconciliados.
-7. Reconciliar periódicamente y tras restauración. Aplicar tombstones/revocaciones posteriores al backup antes de reabrir lecturas o indexación.
+El borrado/restricción es un workflow distribuido verificable, no un DELETE aislado. Separar estado de solicitud, disponibilidad lógica y purga física:
+1. Verificar identidad, autoridad, alcance, finalidad y legal hold; registrar request ID, policy y decisión del owner de datos/jurídico cuando aplique. Un legal hold impide la purga física del contenido cubierto mientras esté vigente; no autoriza uso adicional. Aplicar la restricción de acceso/processing que determine la policy y mantener el caso abierto, sin declarar borrado completado.
+2. Para una solicitud aprobada sin hold impeditivo, en una transacción PostgreSQL marcar record y todas sus versiones/chunks `DELETE_PENDING`/tombstoned, incrementar generation y escribir Outbox. Desde el commit, bloquear retrieval, cache hits, prompt assembly y nuevas indexaciones para esos IDs; no esperar a la purga vectorial.
+3. Enumerar derivados por provenance: Qdrant, Redis, índices textuales, object storage, exports, datasets/evaluation, prompt caches, logs permitidos y stores de terceros autorizados.
+4. Emitir purgas idempotentes con retries, checkpoints y evidencia por store; incluir copias de trabajo/resultados identificables y exigir confirmación del proveedor cuando proceda.
+5. Mantener estados separados por store: `PENDING`, `PURGED`, `INACCESSIBLE_BY_POLICY`, `FAILED` o `EXCEPTION`. Si un store está caído, conservar tombstone/deny y estado pendiente; no declarar purga completa.
+6. `DELETED` significa que el contenido ya no es accesible desde fuentes primarias ni stores online/derivados bajo control del sistema y que la evidencia de purga requerida está conciliada. Backups inmutables sujetos a retención documentada se registran aparte como `BACKUP_EXPIRY_PENDING`; permanecen inaccesibles y no se reindexan. No afirmar borrado físico universal antes de su expiración. Si hay legal hold, el estado no pasa a `DELETED`.
+7. Reconciliar periódicamente y tras restore. Aplicar ledger de borrados/restricciones posterior al backup antes de reabrir lecturas o indexación.
 
 El tombstone conserva solo un identificador no reversible o referencia mínima, scope, timestamps, estado y evidencia necesaria; no conserva texto, embeddings, prompts ni secretos. Las retenciones de backups se documentan por política y no se inventa una duración universal. Una restauración nunca puede reintroducir una memoria borrada: aplicar un ledger de borrados posterior al punto de recuperación, mantener el deny hasta completar purga/rebuild y verificarlo antes de reabrir servicios.
 
@@ -118,7 +141,7 @@ La consistencia se define por autoridad y versión, no por disponibilidad aparen
 
 Cada cambio incrementa una versión/generación canónica. Un worker solo puede publicar si la versión sigue siendo la deseada y no existe tombstone. El borrado gana frente a cualquier evento de indexación concurrente: tombstone y deny se confirman primero en PostgreSQL; los workers comprueban ese estado antes de escribir y antes de marcar una generación lista. Un evento tardío nunca elimina ni sobreescribe el tombstone. Si la comprobación canónica no está disponible, el worker no publica.
 
-La visibilidad de retrieval requiere que la generación consultada esté completa, corresponda a la source version vigente y haya pasado la revalidación canónica. Durante actualización/reindexación se puede servir la versión anterior solo si sigue autorizada y la política permite expresamente su uso; de lo contrario se devuelve resultado parcial o se falla cerrado. Nunca se mezcla silenciosamente contenido de generaciones.
+La visibilidad de retrieval requiere que la generación consultada esté completa, corresponda a la source version vigente y haya pasado la revalidación canónica. Una versión marcada `superseded`, `DELETE_PENDING` o tombstoned nunca puede servirse, aunque el índice anterior siga disponible físicamente. Durante actualización/reindexación se omite ese registro hasta que la generación vigente esté completa; nunca se usa stale serving para compensar indisponibilidad. Nunca se mezcla silenciosamente contenido de generaciones.
 
 ### Reintentos, DLQ y reconstrucción
 
