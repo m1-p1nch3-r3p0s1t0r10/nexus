@@ -90,3 +90,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Fijada la referencia de SECURITY.md de Graphiti a la URL del tag v1.0.1 y registrado su Git blob SHA-1 para evitar que cambios futuros en main alteren la evidencia histórica.
 
 - Reconciliada la referencia de Langfuse en `EXTERNAL-TECHNOLOGY-RESEARCH.md`: la versión observada descrita es v4.105.0 (24 dic. 2026), no v4.104.0; se actualizó `DOCUMENTATION-REVIEW.md`. La ficha continúa preliminar y sin adopción.
+
+- Separadas las máquinas de estado de Task, Execution, ExecutionAttempt y RuntimeInstance; normalizado el mapeo de resultados del runtime, el tratamiento de `OUTCOME_UNKNOWN` y la distinción entre retry técnico y nueva Execution. Cambio documental; no acredita implementación ni cierre de gates.
