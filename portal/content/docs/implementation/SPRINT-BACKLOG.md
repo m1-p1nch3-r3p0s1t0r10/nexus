@@ -38,6 +38,8 @@
 - Modelo canónico Task/Execution/Attempt con snapshots inmutables; contratos runtime versionados y fixtures; Native Runtime de referencia sin framework; worker, lease, heartbeat, cancelación y sandbox.
 - Aceptación: suite de conformidad, aislamiento de filesystem/red/privilegios, límites y fencing.
 
+- **Cancelación S06/S07:** CancelTask escribe solo Task; coordinador durable emite CancelExecution por cada Execution activa; cierre Task solo tras terminalidad/reconciliación. Probar caída entre agregados, redelivery Outbox, múltiples Executions, resultado incierto y carrera cancel/complete. No exigir transacción distribuida.
+
 ## S07 — Durable Orchestration
 
 - Scheduler, outbox, dispatcher, cola, recuperación, retries, reconciliación y deduplicación.
