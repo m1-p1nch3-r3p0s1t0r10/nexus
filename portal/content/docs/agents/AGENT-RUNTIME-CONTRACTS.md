@@ -174,3 +174,12 @@ Cada ejecución de suite produce evidencia versionada con adapter, commit, contr
 7. Posponer migración/checkpoints avanzados hasta disponer de evidencia.
 
 No es necesario instalar ni seleccionar hoy un framework externo.
+
+
+## 12. Secuencia y entrega de eventos del runtime
+
+La secuencia del Execution Envelope es monotónica dentro de cada `attempt_id`; el runtime no puede reiniciarla ni reutilizarla con otro Attempt. NEXUS valida identidad, fencing token, contrato y secuencia antes de aceptar un evento. Duplicados con el mismo event ID/hash son idempotentes; mismo ID con contenido distinto se rechaza y audita. Los gaps se tratan según el tipo de evento: eventos de progreso pueden tolerar pérdida/reordenamiento si el contrato lo declara; eventos que representen una transición o efecto requieren reconciliación y no se aplican fuera de orden.
+
+Los eventos emitidos por el runtime son observaciones/solicitudes, no DomainEvents confirmados. Kernel valida y decide si una observación produce transición canónica; la persistencia de esa transición y su OutboxMessage sigue el contrato transaccional de API/Event Contracts. No confundir stream de runtime, DomainEvent, OutboxMessage y entrega al consumidor.
+
+La desconexión del stream no demuestra que el runtime haya terminado. NEXUS consulta/termina el RuntimeInstance, reconcilia operaciones en curso y registra un outcome explícito. Los checkpoints y replay solo están disponibles cuando la extensión está negociada y el snapshot/adapter garantizan compatibilidad; nunca reproducir efectos externos sin idempotencia o reconciliación.
