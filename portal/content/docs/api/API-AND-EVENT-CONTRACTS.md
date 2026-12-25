@@ -40,7 +40,25 @@ Reservar la clave de forma atómica antes del efecto. La misma clave y mismo has
 
 Envelope mínimo: event_id, event_type, schema_version, aggregate_type, aggregate_id, aggregate_version, tenant_id, actor_ref, occurred_at, correlation_id, causation_id y payload mínimo. Evitar PII, secretos y documentos completos.
 
+### 5.1 Identidad, delegación y autorización en eventos
+
+- `actor_ref` identifica al principal autenticado que originó el comando (humano, servicio o agente), mediante referencia opaca y estable; nunca contiene token, email, nombre ni claims sin filtrar.
+- Cuando la operación se ejecuta bajo delegación, el envelope incluye `effective_principal_ref`, `workload_ref` cuando aplique y `delegation_chain_ref` como referencias auditables. `authorization_context_ref` enlaza el contexto íntegro validado por NEXUS (tenant, audience, scopes, recurso, propósito, expiración y versión de policy) sin copiar credenciales ni convertir el evento en un grant.
+- Para operaciones del sistema, `actor_ref` representa un ServicePrincipal explícito; no se omite ni se suplanta con el worker que entrega el mensaje. El principal que publica/consume el evento se registra por separado en telemetría operacional.
+- Las referencias de identidad y autorización son evidencia de procedencia, no autorización vigente. Cada consumidor valida tenant, integridad, audience y estado del recurso; antes de un efecto protegido vuelve a evaluar membership, grants, delegación, policy y revocación vigentes.
+- `causation_id` identifica el comando o evento inmediato que produjo el hecho; `correlation_id` agrupa el flujo completo. La cadena de delegación no se reconstruye a partir de texto del payload ni de headers aportados por el runtime.
+
 Los eventos representan hechos ya confirmados. Cuando una mutación requiera publicación durable, guardar evento/outbox en la misma transacción que el cambio. Entrega at-least-once; consumidores deduplican por event_id y toleran reordenamiento cuando el contrato lo permita.
+
+### 5.2 Diferencia entre eventos de runtime y eventos de dominio
+
+Los eventos de runtime pertenecen al contrato del adapter y usan su propio `contract_version`, secuencia por Attempt e identidad del emisor. Son observaciones o solicitudes no autoritativas. Los DomainEvents usan `schema_version`, identifican la raíz de agregado y solo se emiten después de una transición canónica aceptada por Kernel. No se reutiliza un identificador ni se convierte un evento de runtime en DomainEvent por copiar su payload; Kernel valida y produce un hecho nuevo con `causation_id` hacia la observación aceptada.
+
+### 5.3 Aceptación asíncrona de comandos
+
+Cuando un comando inicia coordinación durable o trabajo que no termina dentro de la request, la API responde `202 Accepted` con un envelope estable que incluye `command_id`, `command_type`, `resource_ref`, `accepted_at`, `status` inicial, `correlation_id` y una referencia consultable de estado/progreso cuando exista. El 202 confirma que NEXUS aceptó y registró el comando; no confirma ejecución, terminación, cancelación ni éxito del efecto externo. El cliente consulta el recurso/estado canónico y no infiere finalización del código HTTP.
+
+Una repetición idempotente devuelve la referencia y el resultado de aceptación originales; no crea un segundo coordinador ni duplica efectos. Misma clave con hash distinto produce conflicto. Si la API no puede confirmar si el comando fue registrado, devuelve un error/referencia de correlación que permita reconciliar; no invita a repetir con una clave nueva. Los endpoints concretos, schemas y políticas de retención deben publicarse antes de habilitar cada comando.
 
 ## 6. Webhooks
 
