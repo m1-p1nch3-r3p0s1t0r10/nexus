@@ -26,8 +26,9 @@ Organization
 | Organization | User, Team, Membership, ServiceAccount | aislamiento tenant y membresía explícita |
 | Project | ProjectVersion, ProjectDecision, Requirement, Milestone | versiones publicadas inmutables |
 | Agent | AgentVersion, SkillVersion, EvaluationRun | versión publicada validada |
-| Mission | MissionPlanVersion, Task, TaskDependency | DAG acíclico y plan versionado |
-| Task | Execution, Assignment, Dependency | transición validada por Kernel |
+| Mission | MissionPlanVersion | DAG acíclico y plan versionado; la versión del plan posee la composición y las dependencias |
+| Task | Assignment vigente | lifecycle de negocio y transiciones validadas por Kernel; no posee Execution ni el DAG del plan |
+| Execution | ExecutionAttempt, Lease, RuntimeInstance (recursos subordinados) | snapshot y lifecycle durable; intentos append-only y fencing |
 | Execution | ExecutionAttempt, Lease, RuntimeInstance | intentos separados, fencing y límites |
 | Tool | ToolVersion, ToolConnection, ToolInvocation | autorización por llamada |
 | Model | Provider, ModelProfile, ModelInvocation | perfil fijado y usage contabilizado |
