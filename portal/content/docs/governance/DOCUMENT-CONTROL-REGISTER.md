@@ -34,14 +34,14 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`agents/ADAPTER-CONFORMANCE.md`](../agents/ADAPTER-CONFORMANCE.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CATALOG.md`](../agents/AGENT-CATALOG.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CONTRACT.md`](../agents/AGENT-CONTRACT.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`agents/AGENT-SYSTEM.md`](../agents/AGENT-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/SKILLS-SYSTEM.md`](../agents/SKILLS-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`api/API-STANDARDS.md`](../api/API-STANDARDS.md) | API & Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`architecture/ADRS.md`](../architecture/ADRS.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/ARCHITECTURE-INVARIANTS.md`](../architecture/ARCHITECTURE-INVARIANTS.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`architecture/DOMAIN-MODEL.md`](../architecture/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`architecture/DOMAIN-MODEL.md`](../architecture/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md`](../architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`architecture/REFERENCE-ARCHITECTURE.md`](../architecture/REFERENCE-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/SYSTEM-ARCHITECTURE.md`](../architecture/SYSTEM-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
@@ -51,7 +51,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`delivery/ROADMAP.md`](../delivery/ROADMAP.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`domain/DOMAIN-MODEL.md`](../domain/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`domain/LIFECYCLE.md`](../domain/LIFECYCLE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
+| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
