@@ -1,10 +1,3 @@
-## 2026-12-25 — Identidad de eventos y comandos asíncronos
-
-- Precisada la procedencia en DomainEvents: actor original, principal efectivo, workload y referencias de delegación/autorización sin incluir credenciales.
-- Separadas las observaciones versionadas del runtime de los DomainEvents canónicos aceptados por Kernel.
-- Definido el significado de 202 Accepted y la referencia idempotente de comando; aceptación no equivale a terminación.
-- Cambio documental; no añade endpoints ni implica IAM, Outbox/Inbox, dispatcher o cancelación implementados.
-
 ## 2026-12-25 — Cancelación coordinada entre agregados
 
 - Separados CancelTask (raíz Task) y CancelExecution (raíz Execution); eliminada la suposición de CAS/transacción compartida.
@@ -101,6 +94,14 @@
 - Validado el HEAD `966039c2`: NEXUS CI (FastAPI, auditoría documental y build/type-check Next.js) y sincronización aislada Preview SUCCESS; deployment `dpl_683anCFJsBdvTApRzuNSr8YevQHP` READY. Reasignado y verificado el alias Preview estable al deployment de ese SHA. OAuth interactivo tras la reasignación sigue pendiente de confirmación del usuario; sin merge, cambios Production ni implementación.
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
+
+## 2026-12-25 — Identidad de eventos y comandos asíncronos
+
+- Precisada la procedencia en DomainEvents: actor original, principal efectivo, workload y referencias de delegación/autorización sin incluir credenciales.
+- Separadas las observaciones versionadas del runtime de los DomainEvents canónicos aceptados por Kernel.
+- Definido el significado de 202 Accepted y la referencia idempotente de comando; aceptación no equivale a terminación.
+- Cambio documental; no añade endpoints ni implica IAM, Outbox/Inbox, dispatcher o cancelación implementados.
+
 
 ## 2026-12-22 — Documentation integrity audit
 
