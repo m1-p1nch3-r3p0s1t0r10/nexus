@@ -31,7 +31,7 @@ Los canales, conectores y runtimes opcionales se habilitan por perfil/configurac
 
 ## Migraciones de esquema y compatibilidad de releases
 
-**Estado actual:** el backend observado usa SQLAlchemy `create_all()` durante el startup. No se encontró Alembic, historial de revisiones, comando migrator ni job de migración. Por tanto, no existe todavía un proceso de migración versionado y controlado; `create_all()` no sustituye migraciones ni gestiona cambios destructivos, backfills o compatibilidad entre versiones.
+**Estado actual:** `pyproject.toml` y `requirements.txt` declaran Alembic (rango `>=1.13,<2.0`). Sin embargo, el árbol inspeccionado no contiene configuración Alembic, revisiones versionadas, comando migrator ni job de migración; el startup de API ejecuta SQLAlchemy `create_all()`. La dependencia declarada no demuestra que Alembic esté configurado o se use. No existe todavía un proceso de migración versionado y controlado; `create_all()` no sustituye migraciones ni gestiona cambios destructivos, backfills o compatibilidad.
 
 ### Contrato objetivo de migración
 
@@ -48,7 +48,7 @@ Los canales, conectores y runtimes opcionales se habilitan por perfil/configurac
 7. Las revisiones deben incluir pruebas desde base vacía y upgrade desde la revisión soportada anterior con datos representativos; comprobar downgrade solo si está expresamente diseñado y probado. Añadir pruebas de lock contention, timeout, interrupción/reanudación y drift.
 8. El pipeline de release ejecuta migrator como etapa separada antes de activar código dependiente; valida backup recuperable, compatibilidad, revisión aplicada, smoke tests y readiness. Si falla, bloquear promoción y conservar evidencia.
 
-Alembic es el candidato natural por el uso actual de SQLAlchemy, pero su adopción/configuración debe quedar aprobada y fijada antes de implementarlo. No declarar Alembic instalado ni disponible hoy.
+Alembic ya está declarado como dependencia del proyecto; no debe describirse como ausente del manifiesto. Su configuración, revisiones, runner, políticas y uso efectivo siguen sin existir en el baseline inspeccionado. La decisión de utilizarlo como mecanismo oficial requiere confirmar ADR/owner y completar configuración, pruebas y gates; no confundir dependencia declarada con migraciones operativas.
 
 ### Rollback y recuperación
 
