@@ -1,8 +1,6 @@
-# Arquitectura de memoria — especificación objetivo
+# Arquitectura de memoria — referencia histórica
 
-**Estado:** referencia heredada; la arquitectura canónica de memoria está en [Memory Architecture](../memory/MEMORY-ARCHITECTURE.md). Este archivo se conserva por trazabilidad y no describe implementación vectorial disponible.
-
-**Estado:** diseño de evolución. El baseline actual implementa almacenamiento relacional y búsqueda textual; no implementa embeddings, retrieval vectorial ni sincronización de índices. Consultar [Implementation Status](IMPLEMENTATION-STATUS.md).
+**Estado:** histórico/no normativo. Este archivo se conserva por trazabilidad y sus tipos/flows heredados están superseded. La única especificación objetivo vigente es [Memory Architecture](../memory/MEMORY-ARCHITECTURE.md); el estado real del código está en [Implementation Status](IMPLEMENTATION-STATUS.md). No implementar a partir de este documento ni interpretar sus flujos como capacidades disponibles.
 
 ## Modelo objetivo de almacenamiento
 
