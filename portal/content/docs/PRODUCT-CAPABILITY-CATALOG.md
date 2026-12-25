@@ -201,3 +201,10 @@ No invertir primero en editor visual, marketplace público, multiagente universa
 La capacidad Identity & Authorization incluye principals humanos, de servicio, agente y delegados; issuer+subject; audience por servicio; lifecycle de memberships y credenciales; contexto server-side; RBAC + ABAC; ownership por recurso; delegación con privilegio limitado; revocación y revalidación en procesos asíncronos.
 
 **Criterio de aceptación:** pruebas negativas de token, audience, issuer, tenant spoofing, IDOR/BOLA, service credential revocada, escalamiento por delegación, contexto expirado y revocación entre enqueue/consume. La autenticación OAuth del portal documental es un dominio separado y no satisface la identidad del API de plataforma.
+
+
+## 24. Memory OS — aislamiento, provenance y borrado
+
+La capacidad Memory OS debe aplicar tenant/scope/ACL antes de retrieval, revalidar permisos antes de prompt assembly, mantener lineage de fuente y derivados, heredar clasificación/retención a embeddings y caches, y ejecutar tombstone deny-first con purga idempotente y reconciliación. Los índices vectoriales son reconstruibles y no tienen autoridad de permisos. Backup/restore y reindex deben respetar ledger de borrados para impedir resurrección.
+
+Gates: FR-MEM-005–008 son P0 para cualquier memoria multi-tenant/remota; FR-MEM-009–010 habilitan capacidades P1 solo después de los controles base. Aceptación exige pruebas cross-tenant en Qdrant/Redis y contexto final, revocación entre retrieval y uso, store outage durante borrado, export limitado, y restore desde backup anterior al tombstone. La memoria semántica sigue siendo planned y no se habilita por disponer de Qdrant en Compose.
