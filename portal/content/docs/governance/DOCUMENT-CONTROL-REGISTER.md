@@ -25,9 +25,9 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión semántica en curso | 2026-12-24 |
 | [`DOCUMENT-INDEX.md`](../DOCUMENT-INDEX.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
-| [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
-| [`PRODUCT-CAPABILITY-CATALOG.md`](../PRODUCT-CAPABILITY-CATALOG.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
-| [`PRODUCT-REQUIREMENTS.md`](../PRODUCT-REQUIREMENTS.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
+| [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
+| [`PRODUCT-CAPABILITY-CATALOG.md`](../PRODUCT-CAPABILITY-CATALOG.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
+| [`PRODUCT-REQUIREMENTS.md`](../PRODUCT-REQUIREMENTS.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`PROJECT-CHARTER.md`](../PROJECT-CHARTER.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`PROJECT-DEFINITION.md`](../PROJECT-DEFINITION.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`REQUIREMENT-TRACEABILITY.md`](../REQUIREMENT-TRACEABILITY.md) | Quality & Requirements | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
@@ -41,7 +41,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`api/API-STANDARDS.md`](../api/API-STANDARDS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`architecture/ADRS.md`](../architecture/ADRS.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/ARCHITECTURE-INVARIANTS.md`](../architecture/ARCHITECTURE-INVARIANTS.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`architecture/DOMAIN-MODEL.md`](../architecture/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`architecture/DOMAIN-MODEL.md`](../architecture/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md`](../architecture/FRAMEWORK-AGNOSTIC-AGENT-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`architecture/REFERENCE-ARCHITECTURE.md`](../architecture/REFERENCE-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/SYSTEM-ARCHITECTURE.md`](../architecture/SYSTEM-ARCHITECTURE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
