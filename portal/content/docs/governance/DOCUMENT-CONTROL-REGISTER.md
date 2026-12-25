@@ -24,13 +24,13 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 |---|---|---|---|---|
 | [`governance/DOCUMENT-CONTROL-REGISTER.md`](DOCUMENT-CONTROL-REGISTER.md) | Documentation Governance | Registro de control | Revisión semántica en curso | 2026-12-24 |
 | [`DOCUMENT-INDEX.md`](../DOCUMENT-INDEX.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
-| [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión semántica en curso | 2026-12-24 |
+| [`DOCUMENTATION-REVIEW.md`](../DOCUMENTATION-REVIEW.md) | Documentation Governance | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
 | [`GLOSSARY.md`](../GLOSSARY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`PRODUCT-CAPABILITY-CATALOG.md`](../PRODUCT-CAPABILITY-CATALOG.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`PRODUCT-REQUIREMENTS.md`](../PRODUCT-REQUIREMENTS.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`PROJECT-CHARTER.md`](../PROJECT-CHARTER.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`PROJECT-DEFINITION.md`](../PROJECT-DEFINITION.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`REQUIREMENT-TRACEABILITY.md`](../REQUIREMENT-TRACEABILITY.md) | Quality & Requirements | Observed status/audit | Revisión semántica en curso | 2026-12-24 |
+| [`REQUIREMENT-TRACEABILITY.md`](../REQUIREMENT-TRACEABILITY.md) | Quality & Requirements | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
 | [`agents/ADAPTER-CONFORMANCE.md`](../agents/ADAPTER-CONFORMANCE.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CATALOG.md`](../agents/AGENT-CATALOG.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/AGENT-CONTRACT.md`](../agents/AGENT-CONTRACT.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
@@ -55,8 +55,8 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
-| [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
+| [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
+| [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/AGENT-CONTRACT.md`](../implementation/AGENT-CONTRACT.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/API-CONTRACTS.md`](../implementation/API-CONTRACTS.md) | Engineering Delivery | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
@@ -67,7 +67,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`implementation/PROJECT-DEFINITION.md`](../implementation/PROJECT-DEFINITION.md) | Product | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/SECURITY-BASELINE.md`](../implementation/SECURITY-BASELINE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`implementation/SPRINT-BACKLOG.md`](../implementation/SPRINT-BACKLOG.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`implementation/SPRINT-BACKLOG.md`](../implementation/SPRINT-BACKLOG.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`implementation/SPRINT-ROADMAP.md`](../implementation/SPRINT-ROADMAP.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`intelligence/MODEL-GATEWAY-AND-MEMORY.md`](../intelligence/MODEL-GATEWAY-AND-MEMORY.md) | Architecture & Intelligence | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md`](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) | Architecture & Research | Research/proposal | Revisión semántica en curso | 2026-12-24 |
