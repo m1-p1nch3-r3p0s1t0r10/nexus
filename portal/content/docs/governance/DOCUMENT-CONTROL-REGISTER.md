@@ -63,7 +63,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`implementation/IMPLEMENTATION-GOVERNANCE.md`](../implementation/IMPLEMENTATION-GOVERNANCE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/IMPLEMENTATION-STATUS.md`](../implementation/IMPLEMENTATION-STATUS.md) | Engineering Delivery | Observed status/audit | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/LOCAL-DEVELOPMENT.md`](../implementation/LOCAL-DEVELOPMENT.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`implementation/MEMORY-ARCHITECTURE.md`](../implementation/MEMORY-ARCHITECTURE.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
+| [`implementation/MEMORY-ARCHITECTURE.md`](../implementation/MEMORY-ARCHITECTURE.md) | Engineering Delivery | Historical/reference | Histórico/no normativo; superseded por memory/MEMORY-ARCHITECTURE.md | 2026-12-25 |
 | [`implementation/PROJECT-DEFINITION.md`](../implementation/PROJECT-DEFINITION.md) | Product | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/SECURITY-BASELINE.md`](../implementation/SECURITY-BASELINE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`implementation/SPRINT-01.md`](../implementation/SPRINT-01.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
