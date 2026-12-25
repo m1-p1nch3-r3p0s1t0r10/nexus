@@ -92,3 +92,5 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Reconciliada la referencia de Langfuse en `EXTERNAL-TECHNOLOGY-RESEARCH.md`: la versión observada descrita es v4.105.0 (24 dic. 2026), no v4.104.0; se actualizó `DOCUMENTATION-REVIEW.md`. La ficha continúa preliminar y sin adopción.
 
 - Separadas las máquinas de estado de Task, Execution, ExecutionAttempt y RuntimeInstance; normalizado el mapeo de resultados del runtime, el tratamiento de `OUTCOME_UNKNOWN` y la distinción entre retry técnico y nueva Execution. Cambio documental; no acredita implementación ni cierre de gates.
+
+- Reconciliado `architecture/DOMAIN-MODEL.md` con los contratos de Execution Plane y Agent Runtime: estados separados para Execution, ExecutionAttempt y RuntimeInstance; Lease/fencing ortogonal; retry técnico separado de replanificación. El registro de control refleja revisión semántica en curso para los documentos afectados.
