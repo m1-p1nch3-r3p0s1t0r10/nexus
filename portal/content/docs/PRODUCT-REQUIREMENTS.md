@@ -154,5 +154,8 @@ Los requisitos son gates previos a exposición remota. Su prioridad exacta y rep
 - FR-MEM-008 P0: restore/reindex no puede resucitar memorias borradas, revocadas o superseded; aplicar ledger de borrados posterior al backup antes de habilitar retrieval.
 - FR-MEM-009 P1: cache y retrieval context aislados por tenant/scope/ACL digest/policy/source version; revalidación en cada hit y prohibición de reutilizar contenido privado entre scopes.
 - FR-MEM-010 P1: clasificación heredada para embeddings y datos de evaluación; redacción de secretos y control de transferencias a proveedores externos.
+- FR-MEM-011 P1: indexación derivada confiable mediante Outbox transaccional, entrega at-least-once, Inbox/deduplicación, retries y DLQ/redrive auditado; no asumir exactly-once.
+- FR-MEM-012 P0: fencing por source version/generación y precedencia de tombstone ante eventos atrasados, reintentos, backfill, reindex y restore; ningún derivado stale o borrado puede hacerse visible.
+- FR-MEM-013 P1: watermarks desired/applied, freshness observable y cutover de reindex seguro mediante snapshot/high-water mark/catch-up; SLO numéricos pendientes de medición y aprobación.
 
 Los gates P0 de autorización y aislamiento deben estar verificados antes de habilitar memoria multi-tenant o acceso remoto. La recuperación semántica P1 no puede habilitarse antes de los filtros ACL y las pruebas negativas de FR-MEM-005/006. Todos los requisitos permanecen planned hasta evidencia ejecutable.
