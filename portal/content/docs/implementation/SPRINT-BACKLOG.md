@@ -114,3 +114,12 @@ No comenzar ejecución agentic autónoma antes de identidad/autorización, aisla
 Antes de exposición remota, S01 debe demostrar autenticación backend y autorización deny-by-default. La aceptación incluye: issuer+subject estable; audience separada por servicio; validación criptográfica y temporal; lifecycle de memberships; service principals no compartidos; contexto tenant/actor construido server-side; ownership por recurso; RBAC+ABAC; revocación y propagación segura a jobs. Los agentes reciben identidad subordinada y delegación limitada por la intersección de permisos, nunca credenciales humanas reutilizables.
 
 Pruebas bloqueantes: token inválido/expirado/audience incorrecta, revocación, tenant spoofing, IDOR/BOLA, escalamiento por delegación, revocación entre enqueue/consume, credencial de servicio expirada y cache stale. No aceptar solo mocks para aislamiento y enforcement: probar contra PostgreSQL y los stores/IdP seleccionados. La autenticación GitHub del portal documental no satisface este gate ni autentica el API FastAPI.
+
+
+### Gate ampliado S05 — Memory OS y datos derivados
+
+S05 debe entregar memoria canónica con tenant/scope/owner/ACL, clasificación, provenance y retención por record/chunk. Antes de retrieval se construye el filtro autorizado; antes de prompt assembly se revalida permiso, versión de fuente y tombstone. Qdrant es derivado reconstruible; Redis no puede compartir contenido privado entre scopes y cada cache hit revalida policy. La indexación se publica desde outbox y debe ser idempotente y version-aware.
+
+El borrado crea tombstone deny-first, bloquea lecturas y cache hits de inmediato, y coordina purga de PostgreSQL, Qdrant, Redis, object storage, exports y otros derivados identificables. Un store indisponible conserva estado pending y retries; no se declara borrado completo. Restore/reindex aplica ledger de tombstones posterior al backup antes de reabrir retrieval.
+
+Pruebas bloqueantes: dos tenants y ACL distintas; retrieval y reranking cross-scope; revocación entre search y prompt assembly; cache collision; chunk stale/out-of-order; secret canaries; Qdrant/Redis outage durante delete; export parcial; restore anti-resurrection. No aceptar solo mocks para enforcement: usar PostgreSQL y stores reales seleccionados. El baseline actual no demuestra embeddings, vector retrieval, ACL, cache de memoria ni borrado distribuido.
