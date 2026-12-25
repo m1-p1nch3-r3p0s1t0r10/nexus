@@ -91,6 +91,8 @@ Execution Plane invoca runtimes mediante el contrato neutral de NEXUS y no media
 
 Todo resultado debe incluir `execution_id`, `attempt_id`, `fencing_token`, estado terminal, timestamps UTC, versión del contrato, resumen saneado, referencias de artefactos, métricas de uso, correlation ID y evidencia de validación. Validar schema, tamaño, MIME, checksum, ACL y criterios de aceptación antes de aceptar el resultado.
 
+Los `artifact_refs` entregados por Runtime son referencias no confiables, no publicación canónica. El Storage Adapter recibe cada objeto en staging/quarantine con tenant, Execution, Attempt y límites asociados; verifica ownership, digest calculado por el servidor, tamaño real, MIME detectado, clasificación, ACL y análisis de contenido requerido por policy. Solo después de validar y promover el objeto a una versión inmutable puede el Kernel aceptar su referencia como parte del resultado. El runtime no puede elegir tenant, owner, clasificación, ACL, URL pública ni estado de publicación. Una referencia inválida rechaza el resultado correspondiente; un blob staged huérfano se limpia mediante GC seguro sin borrar versiones referenciadas. Las URLs de acceso son temporales y se emiten tras autorización vigente.
+
 ## 9. Observabilidad y auditoría
 
 Correlacionar Task → Execution → Attempt → Worker → Model/Tool → Artifact. Emitir eventos para claim, lease renewal/expiry, runtime start/stop, tool invocation, timeout, cancellation, retry, reconciliation y finalización. No registrar prompts, secretos ni documentos completos por defecto.
