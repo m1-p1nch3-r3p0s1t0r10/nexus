@@ -106,3 +106,18 @@ Un incidente debe poder detener nuevas claims, cancelar runtimes activos, revoca
 | Aprobación antigua se reutiliza | Acción fuera de consentimiento | Hash/destino/scope/policy version y expiración | Replay con policy version antigua |
 
 La respuesta a incidentes debe poder detener nuevas claims, invalidar fencing, revocar credenciales, cancelar runtimes y bloquear gateways sin borrar el historial. Si el estado de un efecto externo no puede conocerse, preservar `OUTCOME_UNKNOWN` y reconciliar antes de retry o cierre. La recuperación de datos no debe restaurar grants o credenciales revocados ni reactivar leases/caches de policy obsoletos.
+
+
+## 10. Amenazas de identidad, delegación y contexto distribuido
+
+| Amenaza | Escenario | Control requerido | Evidencia |
+|---|---|---|---|
+| Confusión de issuer/subject | Dos IdP emiten el mismo subject o cambia el email | Identidad compuesta por issuer + subject; no vincular por email | Tests de colisión y account-linking |
+| Confused deputy por delegación | Agente usa permisos del operador o de otro tenant | Intersección de grants; actor original y principal efectivo separados | Tests de no-escalamiento |
+| Audience confusion | Token del portal se acepta en API/workers | Audience distinta por servicio y validación estricta | Tests de token cross-audience |
+| Context spoofing | Cliente falsifica tenant/user en headers o job payload | Contexto creado por servidor; headers/payload no autoritativos | Tests de header/job tampering |
+| Stale authorization | Job en cola se ejecuta tras revocación | Revalidación de membresía, grants y policy al consumir y antes del efecto | Test enqueue → revoke → consume |
+| Credential replay | API key/token o contexto delegado se reutiliza | Expiración, nonce, audience, rotación y revocación | Tests de replay/expiry |
+| Break-glass abuse | Operador mantiene acceso elevado | Elevación temporal, motivo, aprobación y audit trail | Test de expiración y revisión |
+
+Los eventos asíncronos deben conservar la atribución del actor original, principal efectivo, agente, servicio emisor y cadena de delegación. La identidad técnica que publica un mensaje no sustituye a la identidad que autorizó la operación. En una restauración o replay se reevalúan grants actuales; no restaurar credenciales, memberships o delegaciones revocadas. Ningún contexto propagado constituye un permiso permanente.
