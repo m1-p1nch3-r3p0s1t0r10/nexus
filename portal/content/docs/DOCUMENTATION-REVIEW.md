@@ -388,3 +388,11 @@ La revisión de Execution Plane, Domain Model, Reliability and Recovery, Agent R
 Se fijó la separación: CancelTask registra cancellation_requested en Task y publica Outbox en su propia transacción; un coordinador durable emite CancelExecution idempotente por cada Execution activa; cada Execution cambia solo su propia raíz; el cierre de Task ocurre mediante CAS independiente cuando todas las Executions requeridas son terminales y no queda incertidumbre externa. La cancelación directa de Execution tampoco modifica Task en su misma transacción. Se añadieron semántica de fencing sin bloquear el canal de control, respuestas asíncronas 202, replay idempotente y pruebas de caída/redelivery entre agregados.
 
 Se incorporó cancellation_requested a los estados de Task y Execution y se alinearon Product Requirements, Traceability y Sprint Backlog. Los requisitos permanecen planned. No se afirma que exista coordinador, endpoint, worker, lease, runtime ni reconciliación implementados. La auditoría semántica sigue abierta; PR #11 permanece Draft y no se inicia implementación ni merge.
+
+## 40. Auditoría de Tool/MCP trust boundary y egress
+
+Se amplió la especificación de herramientas y MCP para cubrir autenticación de servidor, identidad separada de actor/workload/principal efectivo, manifests y schemas inmutables con digest, niveles de confianza, revocación, outputs no confiables, provenance/clasificación, egress deny-by-default, SSRF, DNS rebinding, redirects, sandbox y supply chain.
+
+Se añadieron FR-TOL-008–012 y FR-SEC-013, criterios de aceptación en S09/S12 y trazabilidad explícita. Las pruebas requeridas incluyen endpoint spoofing, cross-audience/delegation, manifest drift, SSRF/DNS rebinding, prompt injection, secret canaries, egress, sandbox escape, kill switch y revocación.
+
+**Estado:** especificación documental ampliada; todos los requisitos permanecen planned. No se afirma implementación de Tool Gateway, MCP adapters, egress proxy, sandbox endurecido ni verificación de firmas. La revisión semántica del corpus continúa abierta; PR #11 permanece Draft.
