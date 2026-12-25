@@ -64,10 +64,10 @@ El producto debe ofrecer flujos controlados para exportar, corregir, restringir 
 Cada transformación conserva una relación navegable desde el dato canónico hasta sus derivados: chunks, embeddings, índices, caches, resúmenes, exports, datasets de evaluación y copias enviadas a proveedores. La relación incluye source ID/version/hash, transformador y versión, timestamp, tenant/scope, clasificación, finalidad, ACL y política de retención. No se puede publicar un derivado sin provenance suficiente para localizarlo, autorizarlo, corregirlo y eliminarlo.
 
 ### 10.2 Deny-first durante borrado
-Una solicitud aceptada crea un tombstone en el registro canónico y bloquea inmediatamente lecturas, retrieval, cache hits y nuevas indexaciones para todas las versiones afectadas. La purga física es asíncrona, idempotente y reconciliable. Si un store derivado está caído, el sistema conserva el deny y el estado DELETE_PENDING; no presenta la solicitud como completada. El tombstone no conserva contenido borrado ni embedding.
+Una solicitud aprobada sin impedimento legal crea en una transacción canónica el tombstone/estado `DELETE_PENDING`, incrementa la generación y escribe Outbox. Desde ese commit se bloquean retrieval, lecturas, cache hits, prompt assembly y nuevas indexaciones para todas las versiones afectadas; la purga física es asíncrona, idempotente y reconciliable. Mantener estado por store (`PENDING`, `PURGED`, `INACCESSIBLE_BY_POLICY`, `FAILED`, `EXCEPTION`) y no presentar la solicitud como completada mientras queden stores online sin reconciliar. El tombstone conserva solo referencias mínimas no sensibles, no contenido ni embedding.
 
 ### 10.3 Restauración y no resurrección
-La restauración aplica un ledger de borrados, restricciones, revocaciones y cambios de retención posteriores al backup antes de habilitar consultas o workers. Redis y Qdrant se reconstruyen desde fuentes canónicas ya reconciliadas; nunca se confía en snapshots derivados como fuente autoritativa. La verificación de restore debe incluir consultas negativas para IDs borrados, versiones superseded y scopes revocados.
+La restauración aplica un ledger durable de borrados, restricciones, revocaciones, legal holds y cambios de retención posteriores al backup antes de habilitar consultas o workers. Redis se reconstruye vacío y Qdrant desde fuentes canónicas reconciliadas; nunca se confía en snapshots derivados como autoridad. Mantener retrieval/index workers bloqueados hasta reconciliar tombstones y desired/applied generations. Verificar consultas negativas para IDs borrados, versiones superseded, scopes revocados y datos bajo hold.
 
 ### 10.4 Embeddings, logs y proveedores
 Los embeddings pueden revelar características del texto de origen y se clasifican al menos al mismo nivel que la fuente, salvo evaluación aprobada que justifique otro nivel. No incluir secretos, credenciales ni Restricted data en embeddings o evaluaciones por defecto. Logs y trazas almacenan IDs, decisiones, versiones, métricas y referencias; el contenido completo solo bajo necesidad, autorización y retención explícita. Proveedores externos reciben solo el mínimo autorizado y los derivados quedan incluidos en el inventario de transferencia, región, contrato y borrado.
@@ -76,6 +76,11 @@ Los embeddings pueden revelar características del texto de origen y se clasific
 Cada cache entry sensible queda vinculada a tenant, scope, principal/ACL digest, policy version, source version y clasificación. Revalidar permiso y tombstone en cada hit. La expiración TTL es una medida de reducción de riesgo, no mecanismo de revocación o borrado suficiente. Los caches compartidos entre tenants se prohíben para contenido privado, embeddings, prompt context y resultados recuperados.
 
 ### 10.6 Criterios de aceptación adicionales
+- `memory_type` y `scope_type` son dimensiones independientes; Project/Agent no son tipos de memoria.
+- No se generan embeddings ni se escribe Qdrant dentro de la transacción canónica; Outbox/Inbox y version fencing gobiernan la proyección.
+- Una versión superseded, tombstoned o DELETE_PENDING nunca se sirve durante reindexación.
+- Legal hold bloquea la purga física cubierta y mantiene la solicitud abierta; no equivale a borrado completado.
+- `DELETED` se refiere a purga/inaccesibilidad de fuentes y stores online bajo control; backups retenidos se rastrean como `BACKUP_EXPIRY_PENDING`, inaccesibles y no reindexables.
 - Borrado bloquea inmediatamente lectura y cache hit, aunque la purga vectorial esté pendiente.
 - Cada derivado tiene provenance suficiente para purga y auditoría.
 - Embedding no reduce clasificación ni elimina obligaciones de la fuente.
@@ -86,7 +91,7 @@ Cada cache entry sensible queda vinculada a tenant, scope, principal/ACL digest,
 
 ## 11. Consistencia de derivados, eventos y borrado concurrente
 
-La consistencia entre fuente y derivados es parte del control de privacidad. La transacción que cambia un registro canónico debe persistir la intención de indexación, invalidación o purga en Outbox; la entrega asíncrona es at-least-once y los consumidores deduplican. Cada derivado conserva source version, event ID/generación, tenant/scope y provenance. Un evento duplicado o atrasado no puede restaurar una versión superseded.
+La consistencia entre fuente y derivados es parte del control de privacidad. La transacción que cambia un registro canónico persiste la intención de indexación, invalidación o purga en Outbox; la entrega asíncrona es at-least-once y los consumidores deduplican mediante Inbox/event ID y secuencia/generación. Los workers generan embeddings solo después del commit. Cada derivado conserva source version, event ID/generación, tenant/scope y provenance. Un evento duplicado/atrasado no puede restaurar una versión superseded ni una purga pendiente.
 
 El tombstone canónico prevalece sobre cualquier indexación, backfill, retry o restore concurrente. Los workers comprueban tombstone y versión deseada inmediatamente antes de escribir y antes de confirmar el trabajo. Si la fuente canónica no está disponible, no se escribe ni se expone el derivado. La autorización debe permanecer fail-closed aunque Qdrant, Redis, Outbox o un proveedor estén degradados.
 
