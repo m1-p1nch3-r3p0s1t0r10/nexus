@@ -40,12 +40,14 @@ La CI de PR se ejecutó sobre el SHA de la rama antes del merge. El deployment R
 | Agent Definitions | Crear y listar; validación mínima de presencia de `name`, `role` y `system_prompt` | Catálogo declarativo básico |
 | Misiones | Crear, listar y consultar | Parcial; no hay comandos de transición de misión |
 | Tareas | Crear/listar por misión, consultar y solicitar transición | Parcial |
-| Memoria | Almacenamiento relacional y búsqueda textual | Parcial; sin embeddings ni retrieval vectorial funcional |
+| Memoria | `MemoryRecord` relacional; `MemoryService.store` persiste project/agent/scope/kind/content/metadata; búsqueda `ILIKE` con filtro opcional `project_id`; ruta registra `memory.stored` como DomainEvent | Parcial; sin tenant/ACL enforcement observado, embeddings, Outbox de indexación, retrieval vectorial, cache, tombstones ni borrado distribuido |
 | Redis | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa como cola/scheduler en los flujos inspeccionados |
 | Qdrant | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa para embeddings/retrieval en los flujos inspeccionados |
 | Portal | Next.js 15 / React 19, Auth.js, GitHub OAuth y allowlist | Implementado para documentación; no es dashboard operativo |
 | Agentes iniciales | Manifiestos YAML y skills declarativas | Catálogo; no ejecuta agentes |
 | CI | Workflow NEXUS CI con pruebas FastAPI y typecheck/build del portal | Validación del PR #9 aprobada |
+
+La inspección del flujo de memoria confirma que `POST /memories` valida existencia de Project/Agent, llama a `MemoryService.store`, registra `memory.stored` en DomainEvent y confirma la sesión; `GET /memories/search` ejecuta búsqueda textual con filtro opcional por proyecto. Esto no es Outbox/dispatcher ni prueba de autorización tenant/ACL. El modelo `MemoryRecord` contiene project_id, agent_id, scope, kind, content, metadata y qdrant_point_id opcional; no contiene las generaciones, tombstones, provenance/ACL version ni estados de purga especificados como objetivo.
 
 ## 4. API observada
 
