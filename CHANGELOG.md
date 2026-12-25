@@ -1,3 +1,11 @@
+## 2026-12-25 — Cancelación coordinada entre agregados
+
+- Separados CancelTask (raíz Task) y CancelExecution (raíz Execution); eliminada la suposición de CAS/transacción compartida.
+- Añadido cancellation_requested, coordinador durable idempotente por Execution y cierre de Task tras reconciliación.
+- Definidos replay idempotente, 202 Accepted, fencing compatible con canal de control, resultados tardíos y pruebas de caída/redelivery entre agregados.
+- Alineados Domain Model, Execution Plane, Product Requirements, Traceability, Sprint Backlog y Documentation Review.
+- Todo sigue planned y documental; no se implementa ni fusiona. PR #11 permanece Draft.
+
 ## 2026-12-25 — Propiedad de agregados y límites transaccionales
 
 - Aclarada la propiedad única de MissionPlanVersion/DAG, Task lifecycle, Execution durable, ExecutionAttempt técnico y RuntimeInstance efímero.
