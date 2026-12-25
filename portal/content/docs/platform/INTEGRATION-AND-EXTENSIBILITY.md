@@ -99,3 +99,13 @@ Una etiqueta de compatibilidad OpenAI no acredita capacidades avanzadas. Una lis
 
 ### 11.4 Evidencia y activación
 La evidencia incluye commit y artefacto fijados, versiones de motores, modelo y cuantización, hardware, configuración, dataset, métricas, pruebas negativas, SBOM, licencias, threat review y plan de rollback. La habilitación es por entorno y perfil; discovery no habilita tráfico. La evaluación de NeuralSplice se mantiene como `proposed` hasta completar estas pruebas y ADR-012.
+
+## 11. Frontera de red, identidad y procedencia de extensiones
+
+Los adapters y conectores no pueden abrir conexiones arbitrarias desde el proceso de control. Toda salida de red pasa por un egress boundary con deny-by-default, allowlist por operación, validación DNS/IP en el momento de conexión, bloqueo de redes privadas/link-local/metadata, validación de redirects y límites de protocolo/puerto. La validación de URL en el registro no sustituye la validación por conexión; se deben prevenir SSRF y DNS rebinding.
+
+La identidad del servidor externo se verifica por TLS y endpoint aprobado; cuando exista distribución firmada, se valida firma/provenance y digest. Versiones, schemas, manifests, imágenes y dependencias quedan fijados por ejecución. Cambios de identidad, digest, capabilities o scopes reinician revisión y conformidad. Los conectores MCP no reciben autoridad por descubrimiento ni por aparecer en catálogo.
+
+Cada adapter declara separación de actor humano, workload y principal efectivo, audiences, scopes, TTL, datos que procesa, destinos, subprocesadores y política de retención. Las credenciales se obtienen por referencia y se inyectan para una operación; jamás se comparten entre tenants ni se pasan al prompt. Resultados y artefactos mantienen provenance y clasificación; transferirlos a otro proveedor o destino requiere una nueva decisión de policy.
+
+La aceptación exige pruebas de endpoint spoofing, certificado/credencial revocados, schema/manifest drift, SSRF/DNS rebinding/redirect, egress no autorizado, prompt injection en outputs, secret canaries, aislamiento real y kill switch. Estos controles permanecen objetivo/planned; no se afirma que los adapters existentes los apliquen.
