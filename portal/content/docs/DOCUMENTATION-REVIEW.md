@@ -414,3 +414,12 @@ La auditoría cruzada de `architecture/DOMAIN-MODEL.md`, `execution/EXECUTION-PL
 Se alineó la tabla §2 con los límites transaccionales de §12: Mission posee la versión inmutable del plan/DAG; Task gobierna su lifecycle de negocio; Execution gobierna snapshot y lifecycle durable con Attempts append-only y recursos runtime subordinados. Se incorporó `CANCELLATION_REQUESTED` a la máquina de Execution y se definió la ruta de salida a `CANCELLED` solo después de verificar terminación y reconciliar efectos externos, o `OUTCOME_UNKNOWN` cuando persista incertidumbre. El protocolo de cancelación ahora registra explícitamente esa transición CAS.
 
 La inspección del baseline confirma que esto sigue siendo especificación objetivo: el modelo SQLAlchemy actual solo contiene Mission, Task y TaskDependency básicos; no existen agregados Execution/Attempt, estados de cancelación coordinada, snapshots ni runtime. La API observada solo expone lectura/transición básica de Task; no hay endpoints de cancelación ni Execution. No se elevan estados de requisitos ni se afirma implementación. PR #11 continúa Draft y la revisión semántica de los documentos afectados permanece abierta.
+
+
+## 43. Alineación de cancelación entre ejecución, trazabilidad y recuperación — 2026-12-25
+
+La revisión extendida de `EXECUTION-PLANE.md`, `DOMAIN-MODEL.md`, `RELIABILITY-AND-RECOVERY.md`, `SPRINT-BACKLOG.md` y `REQUIREMENT-TRACEABILITY.md` verificó que la separación de raíces ya estaba descrita, pero los criterios de aceptación de S06/S07 y la documentación de recuperación no nombraban de forma uniforme los estados de cancelación de cada nivel.
+
+Se alinearon los criterios: Task usa `cancellation_requested`; Execution usa `CANCELLATION_REQUESTED`; Attempt usa `CANCELLING`; Execution solo alcanza `CANCELLED` tras terminación verificada y reconciliación, y conserva `OUTCOME_UNKNOWN` si existe incertidumbre. Task cierra por transición propia solo después de reconciliar todas las Executions requeridas. No se introduce atomicidad distribuida ni se cambia prioridad/sprint.
+
+Los cambios son contractuales. El baseline no tiene modelo Execution/Attempt ni cancelación coordinada; los requisitos permanecen planned. La revisión semántica continúa abierta y PR #11 sigue Draft.
