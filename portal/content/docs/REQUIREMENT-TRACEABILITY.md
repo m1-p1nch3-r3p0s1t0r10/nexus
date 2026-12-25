@@ -8,7 +8,7 @@
 | FR-PRJ | Project | S02 | `partial` | API crea/lista/consulta proyectos; no hay versiones inmutables, update/archive ni ownership por tenant. |
 | FR-AGT | Agent | S03 | `partial` | Manifiestos declarativos y Agent Definitions básicas; no hay ciclo completo de versionado/publicación/evaluación. |
 | FR-TSK | Mission/Task | S04 | `partial` | API de misión/tarea, transiciones y dependencias básicas; no hay detección de ciclos, orden topológico, plan versionado ni lifecycle de misión. |
-| FR-MEM / FR-GOV-005 | Memory/Data | S05 | `partial` | Almacenamiento relacional y búsqueda textual; embeddings, ACL, provenance completo, retención y borrado coordinado pendientes. |
+| FR-MEM-001–003 / FR-GOV-005 | Memory/Data | S05 | `partial` | Persistencia relacional y búsqueda textual observadas; ACL, lineage de derivados, embeddings/retrieval, borrado distribuido y restore anti-resurrection no demostrados. FR-MEM-004 y FR-MEM-005–010 permanecen planned según sus gates desglosados abajo. |
 | FR-EXE-001 | Execution record & snapshots | S06 | `planned` | Crear Execution ligada a Task, versión de agente y snapshots inmutables; el registro canónico no habilita ni implica worker/runtime. Modelo y pruebas de identidad/consistencia pendientes. |
 | FR-EXE-002 | Provider/model provenance | S08 | `planned` | Registrar proveedor, modelo y parámetros efectivos por inferencia a través del Model Gateway; no aceptar metadatos declarados por el agente como evidencia. |
 | FR-EXE-003 | Execution budgets | S01/S06/S08 | `planned` | Cuotas base y autorización antes de exposición en S01; límites de ejecución antes de worker en S06 y budgets/metering de inferencia en S08. No habilitar ejecución si algún límite aplicable no puede imponerse. |
