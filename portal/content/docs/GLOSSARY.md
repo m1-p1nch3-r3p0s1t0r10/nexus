@@ -224,6 +224,12 @@ Proceso o motor que ejecuta el comportamiento de un agente dentro de los límite
 ### JSON Schema
 Especificación para describir y validar la estructura, tipos, restricciones y campos de documentos JSON.
 
+### IAM
+*Identity and Access Management* — gestión de identidades y accesos: ciclo de vida de principales, credenciales, membresías, roles, atributos y revocación.
+
+### IdP
+*Identity Provider* — proveedor de identidad que autentica principales y emite tokens o assertions verificables por los servicios consumidores.
+
 ### JWT
 *JSON Web Token* — formato compacto de token que transporta claims y puede protegerse mediante firma o cifrado. Su uso requiere validar emisor, audiencia, expiración y firma.
 
