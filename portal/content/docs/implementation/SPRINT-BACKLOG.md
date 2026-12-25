@@ -9,7 +9,7 @@
 - Identidad de usuarios y service identities del backend; autorización server-side deny-by-default, límites de tenant y ownership en cada acceso; cuotas base y auditoría mínima.
 - Aceptación objetivo: arranque limpio, esquema de base de datos gestionado por migraciones, pruebas de transición válida/inválida, autorización positiva/negativa, aislamiento cross-tenant y límites antes de exposición remota, lint y build.
 - No habilitar ejecución autónoma ni herramientas con efectos externos en S01; el Tool Gateway/approval enforcement integrado corresponde a S09.
-- **Estado observado:** baseline local parcial. El API usa SQLAlchemy create_all() en startup; no hay configuración/scripts Alembic en el árbol inspeccionado. La ruta health es agregada; no hay liveness/readiness separadas. Consultar Implementation Status.
+- **Estado observado:** baseline local parcial. El API usa SQLAlchemy create_all() en startup; no hay configuración/scripts Alembic, historial de revisiones ni migrator en el árbol inspeccionado. La ruta health es agregada; no hay liveness/readiness separadas. Consultar Implementation Status.
 
 ## S02 — Project OS
 
@@ -81,7 +81,7 @@
 La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 ni se alteran los gates de cierre.
 
 ### Criterios de aceptación ampliados por sprint
-- **S01:** migraciones revisadas; identidad backend; autorización y aislamiento probados antes de exposición.
+- **S01:** migraciones revisadas; identidad backend; autorización y aislamiento probados antes de exposición. El gate de migraciones incluye runner single-writer, historial versionado, expand/contract, backfill reanudable, compatibilidad N/N-1, detección de drift y pruebas de upgrade/rollback o forward-fix.
 - **S02:** snapshots de proyecto inmutables y referencias versionadas.
 - **S03:** manifiestos y capacidades declarativas validados; registro no ejecuta contenido.
 - **S04:** DAG acíclico, orden topológico determinista, plan versionado y replanificación controlada.
@@ -96,3 +96,14 @@ La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 n
 
 ### Dependencias bloqueantes
 No comenzar ejecución agentic autónoma antes de identidad/autorización, aislamiento, migraciones, idempotencia y contratos de ejecución. No activar tools con efectos externos antes de Tool Gateway y approval policy. No habilitar UI visual antes de contratos y permisos. No seleccionar motor durable sin ADR-009 y benchmark. Estas dependencias no autorizan a saltarse el orden ni a marcar sprints cerrados sin evidencia.
+
+
+### Gate de migraciones S01 — detalle verificable
+
+- La API no modifica el esquema al arrancar. Un job migrator separado aplica una revisión exacta y reporta revisión previa/nueva.
+- La base mantiene historial de revisiones; migraciones concurrentes se serializan con lock y timeout explícitos.
+- La suite prueba DB vacía y upgrade desde revisión soportada anterior con datos representativos, incluyendo interrupción durante backfill y reanudación.
+- La política de compatibilidad define la matriz aplicación/esquema para rolling deploy y el periodo N/N-1. Las migraciones contract se separan del release que introduce expand.
+- No se promete downgrade automático. Una migración no reversible requiere forward-fix o restore/PITR aprobado y reconciliación de writes posteriores.
+- El release bloquea promoción ante drift, revisión desconocida, backup no verificable, fallo de migración o código incompatible.
+- La elección de Alembic se mantiene como recomendación pendiente de aprobación; no forma parte del baseline instalado.
