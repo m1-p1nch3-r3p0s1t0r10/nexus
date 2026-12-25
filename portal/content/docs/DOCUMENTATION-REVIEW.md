@@ -436,3 +436,17 @@ La auditoría cruzada de `execution/EXECUTION-PLANE.md`, `agents/AGENT-RUNTIME-C
 Correcciones: snapshot mediante referencias inmutables, captura de aggregate versions y revalidación optimista/fencing antes del commit local de Execution; no se asume atomicidad entre raíces. Object storage usa staging tenant-scoped/content-addressed, verificación server-side y promoción de metadata/referencia dentro de la transacción local; GC de huérfanos con período de gracia y comprobación de referencias. Artifact refs de Runtime son datos no confiables y no pueden fijar tenant, owner, ACL ni publicación. Execution solo cierra `CANCELLED` con terminación runtime confirmada y resultado terminal verificable o compensación confirmada para cada efecto externo; incertidumbre conserva `OUTCOME_UNKNOWN`. Se actualizaron los gates S06 y la trazabilidad.
 
 Baseline: la inspección de `IMPLEMENTATION-STATUS.md` sigue sin demostrar Execution/Attempt, snapshots, Storage Adapter, staging/promoción de artefactos, GC ni runtime. Cambios documentales; requisitos permanecen planned. La revisión semántica integral continúa abierta y PR #11 permanece Draft.
+
+
+## 45. Model Gateway, provenance de inferencia y evaluación resistente a contaminación — 2026-12-25
+
+La auditoría cruzada de `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `quality/AGENT-EVALUATION-AND-QUALITY.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `SPRINT-BACKLOG.md` y el baseline de `IMPLEMENTATION-STATUS.md` detectó riesgos que la especificación previa no cerraba:
+
+1. El registro de proveedor/modelo/uso no distinguía de forma normativa configuración observada por NEXUS, métricas medidas por Gateway y consumo/coste declarados por el proveedor. Tampoco resolvía aliases mutables ni fijaba qué hacer con deployment exacto desconocido.
+2. Las capabilities declaradas por un adapter podían confundirse con capacidades verificadas para una combinación concreta de API, modelo, modalidad y versión.
+3. Streaming, timeout después del envío, retries y cargos tardíos podían producir doble contabilización, liberar reservas antes de tiempo o asumir que una desconexión equivalía a cero consumo.
+4. El protocolo de optimización protegía el holdout en principio, pero no definía ownership separado, contaminación tras exposición, suficiencia estadística, sesgos del juez ni ataques de reward hacking.
+
+Correcciones: recibo de inferencia con fuente/confianza/tiempo de observación por campo; separación entre target solicitado y deployment efectivo; aliases resueltos y auditados; capabilities unknown hasta conformance exacta; ledger append-only con usage estimado/reportado/conciliado y pricing snapshot; reconciliación de timeout/stream/cargos tardíos antes de retry o liberar reserva; fallback que no elude policy, presupuesto ni restricciones de datos. En evaluación se añadieron splits con owner independiente, holdout sellado y rotación por contaminación, protocolo estadístico predeclarado, intervalos/dispersión y análisis por segmento, calibración y sesgos de jueces LLM, ataques de reward hacking y gates de shadow/canary/rollback ligados a digests.
+
+Se alinearon FR-EXE-002, FR-MDL-001–004, FR-QLT-003–005, Capability Catalog, trazabilidad y gates S08/S10. Los requisitos permanecen `planned`. El baseline documentado no demuestra Model Gateway, proveedores conectados, usage ledger, evaluación continua ni optimización automática. No se instalaron dependencias ni se ejecutó benchmark; no se inicia implementación.
