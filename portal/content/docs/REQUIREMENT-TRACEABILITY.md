@@ -110,10 +110,10 @@ Estos identificadores formalizan criterios de aceptación documentales; no afirm
 
 | Requisito | Dominio / sprint | Estado observado | Criterio de aceptación |
 |---|---|---|---|
-| FR-MEM-005 | Memory authorization / S01-S05 | planned | ACL/tenant/scope aplicada antes de retrieval y revalidada por fragmento antes de prompt assembly; tests reales cross-tenant y revocación TOCTOU. |
+| FR-MEM-005 | Memory authorization / S01-S05 | planned | `memory_type` y `scope_type` ortogonales; tenant/scope/ACL derivadas de AuthorizationContext server-side y aplicadas antes de retrieval; revalidación canónica por fragmento antes de prompt assembly; pruebas reales cross-tenant, spoofing y revocación TOCTOU. |
 | FR-MEM-006 | Memory provenance / S05 | planned | Lineage source→chunk→embedding/cache/export con source version/hash, owner, classification, purpose y retention; cada derivado localizable. |
-| FR-MEM-007 | Erasure / S05-S12 | planned | Tombstone deny-first, purga idempotente en stores/derivados, estado pending ante fallos y evidencia por store; no declarar completado con purga parcial. |
-| FR-MEM-008 | Recovery / S05/S12 | planned | Restore/reindex aplica ledger de borrados posterior al backup antes de reabrir consultas; pruebas anti-resurrection. |
+| FR-MEM-007 | Erasure / S05-S12 | planned | Commit canónico `DELETE_PENDING` + tombstone + Outbox bloquea lecturas/cache/prompt/index inmediatamente; purga idempotente con estados por store y evidencia. Legal hold impeditivo bloquea purga física y mantiene caso abierto; `DELETED` solo tras conciliar fuentes/stores online; backup expiry separado como `BACKUP_EXPIRY_PENDING`, inaccesible y no reindexable. |
+| FR-MEM-008 | Recovery / S05/S12 | planned | Restore aplica ledger posterior de tombstones, restricciones, revocaciones, legal holds y retención antes de habilitar workers/retrieval; backup-retained data permanece inaccesible/no reindexable; pruebas anti-resurrection. |
 | FR-MEM-009 | Cache isolation / S05/S10 | planned | Cache key incluye tenant/scope/ACL/policy/source version; cada hit revalida; cero reuse cross-scope. |
 | FR-MEM-010 | Classification / S05/S08/S10 | planned | Embeddings/evaluation heredan clasificación; secret scanning, minimización y provider policy; no envío externo no autorizado. |
 
@@ -124,11 +124,11 @@ La matriz existente FR-MEM/FR-GOV-005 se desglosa para distinguir persistencia t
 
 | Requisito | Dominio / sprint | Estado observado | Criterio de aceptación |
 |---|---|---|---|
-| FR-MEM-011 | Outbox/index delivery / S05-S07 | planned | Escritura canónica + Outbox atómica; at-least-once, Inbox/deduplicación, retries, DLQ, checkpoints y redrive auditado; pruebas de crash y ack ambiguo. |
-| FR-MEM-012 | Version fencing / S05-S12 | planned | Source version/generación monotónica; eventos stale/duplicados no-op; tombstone prevalece ante carreras update/delete/reindex/restore; pruebas con workers concurrentes. |
-| FR-MEM-013 | Freshness/reindex / S05/S10/S12 | planned | Desired/applied generation y watermarks; retrieval solo de generación completa/autorizada; backfill con snapshot, high-water mark, catch-up y cutover verificado; métricas y SLO aprobados. |
+| FR-MEM-011 | Outbox/index delivery / S05-S07 | planned | Registro canónico + desired generation + Outbox en una transacción; solo tras commit se genera embedding/indexa; entrega at-least-once, Inbox/dedup, retries, DLQ, checkpoints y redrive auditado; pruebas crash/ack ambiguo. |
+| FR-MEM-012 | Version fencing / S05-S12 | planned | Source version/generación monotónica; eventos stale/duplicados no-op; `superseded`, `DELETE_PENDING` y tombstone nunca visibles; tombstone prevalece ante update/delete/reindex/restore; pruebas con workers concurrentes y write race. |
+| FR-MEM-013 | Freshness/reindex / S05/S10/S12 | planned | Desired/applied generation y watermarks; retrieval solo de generación completa y source version vigente; nunca stale-serving de versión superseded; backfill con snapshot/high-water mark/catch-up/cutover fenced; métricas/SLO aprobados. |
 
-Estos requisitos amplían FR-MEM-005–010. La entrega at-least-once no es exactly-once; la idempotencia y fencing son obligatorios. El retraso de una proyección puede reducir disponibilidad/resultados, nunca relajar autorización ni permitir datos stale.
+Estos requisitos amplían FR-MEM-005–010. `memory_type` (working/episodic/semantic/procedural) y `scope_type` (organization/project/agent/execution/user) son ejes separados. La entrega at-least-once no es exactly-once; la idempotencia y fencing son obligatorios. El retraso de una proyección puede reducir disponibilidad/resultados, nunca relajar autorización ni permitir datos stale. La solicitud de borrado, deny lógico, purga online y expiración de backups son estados distintos y no pueden resumirse en un único booleano.
 
 ## Trazabilidad — Tool/MCP trust boundary y egress
 
