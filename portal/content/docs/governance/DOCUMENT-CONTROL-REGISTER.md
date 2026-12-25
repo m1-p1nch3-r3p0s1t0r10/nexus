@@ -130,3 +130,10 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 La revisión de seguridad de herramientas/MCP amplió los documentos governance/THREAT-MODEL.md, governance/TOOLS-AND-MCP.md, agents/AGENT-RUNTIME-CONTRACTS.md, platform/INTEGRATION-AND-EXTENSIBILITY.md, PRODUCT-REQUIREMENTS.md, PRODUCT-CAPABILITY-CATALOG.md, REQUIREMENT-TRACEABILITY.md e implementation/SPRINT-BACKLOG.md.
 
 Alcance: identidad del servidor, contexto delegado, manifests/schemas con digest, trust lifecycle, SSRF/DNS rebinding/redirect, egress deny-by-default, outputs no confiables, clasificación/provenance, sandbox, supply chain y kill switch. La actualización de fecha refleja inspección focalizada; no equivale a revisión semántica integral cerrada. Todos los requisitos nuevos siguen planned.
+
+
+## Actualización de revisión — 2026-12-25 (ownership y cancelación)
+
+La inspección cruzada de `architecture/DOMAIN-MODEL.md`, `execution/EXECUTION-PLANE.md`, `agents/AGENT-RUNTIME-CONTRACTS.md`, `implementation/IMPLEMENTATION-STATUS.md` y el baseline FastAPI detectó y corrigió la tabla heredada de ownership de agregados y la omisión del estado `CANCELLATION_REQUESTED` en la máquina de Execution. Los documentos afectados ya figuran como revisión semántica en curso; esta actualización no cierra la revisión integral ni cambia estados de implementación.
+
+La evidencia del código sigue limitada a Mission/Task/TaskDependency y transiciones básicas de Task; no se encontraron Execution/Attempt, snapshots, cancelación coordinada, Outbox/Inbox ni runtime. PR #11 continúa Draft. Los cambios son documentales y permanecen sujetos a CI y validación del Preview.
