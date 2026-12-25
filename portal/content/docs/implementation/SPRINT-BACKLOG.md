@@ -123,3 +123,13 @@ S05 debe entregar memoria canónica con tenant/scope/owner/ACL, clasificación, 
 El borrado crea tombstone deny-first, bloquea lecturas y cache hits de inmediato, y coordina purga de PostgreSQL, Qdrant, Redis, object storage, exports y otros derivados identificables. Un store indisponible conserva estado pending y retries; no se declara borrado completo. Restore/reindex aplica ledger de tombstones posterior al backup antes de reabrir retrieval.
 
 Pruebas bloqueantes: dos tenants y ACL distintas; retrieval y reranking cross-scope; revocación entre search y prompt assembly; cache collision; chunk stale/out-of-order; secret canaries; Qdrant/Redis outage durante delete; export parcial; restore anti-resurrection. No aceptar solo mocks para enforcement: usar PostgreSQL y stores reales seleccionados. El baseline actual no demuestra embeddings, vector retrieval, ACL, cache de memoria ni borrado distribuido.
+
+
+#### Consistencia cross-store y recuperación de S05/S06/S07/S12
+
+- S05: escritura canónica + Outbox en una transacción; consumidores idempotentes con Inbox/event ID; versionado de fuente/generación y fencing para rechazar eventos duplicados, atrasados o stale.
+- S05: tombstone deny-first prevalece ante update, retry, backfill y reindex concurrentes; comprobar estado canónico antes y después de cada write derivado.
+- S05/S10: reportar desired/applied generation y watermark; retrieval solo usa generación completa y autorizada; cache hit revalida policy/tombstone y nunca depende solo de TTL.
+- S06/S07: dispatcher con leases/fencing, backoff, checkpoint, DLQ/quarantine, redrive auditado y reconciliación de ack ambiguo; no prometer exactly-once.
+- S12: backfill/reindex con snapshot + high-water mark + catch-up + cutover fenced; restore aplica primero ledger de tombstones/revocaciones y reconstruye stores derivados antes de reabrir tráfico.
+- Pruebas con servicios reales seleccionados: crash entre commit/publish, ack perdido, duplicados, orden invertido, worker viejo, poison/DLQ, delete/update race, tombstone durante reindex, cache invalidation fallida, restore y backup resurrection. Métricas de lag, backlog, DLQ y propagación; umbrales aprobados con evidencia.
