@@ -66,6 +66,9 @@ P0 no significa que toda capacidad de ejecución se entregue en S01. FR-EXE-001 
 ## 7. Calidad, experiencia y operación
 - FR-QLT-001 P1: datasets de evaluación versionados y reproducibles.
 - FR-QLT-002 P1: gates de publicación por seguridad, calidad, coste y regresión.
+- FR-QLT-003 P1: holdout sellado, splits versionados, prevención de contaminación/leakage y evidencia estadística por segmento antes de promover modelos/prompts/agentes.
+- FR-QLT-004 P1: integridad/calibración de evaluadores; jueces LLM no son autoridad única y no pueden alterar rúbricas, policy, datasets ni autoaprobar.
+- FR-QLT-005 P1: reproducibilidad de experimentos y rollback por digest de prompt/model/adapter/dataset/evaluator; shadow/canary aislados de efectos externos.
 - FR-OBS-001 P1: correlación de proyecto/misión/tarea/ejecución/model/tool.
 - FR-OPS-001 P1: backups, restore drills y reconciliación.
 - FR-OPS-002 P1: métricas de capacidad, presupuesto, latencia y coste.
@@ -124,6 +127,11 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-POL-001 P0: autorización por actor, tenant, proyecto, acción, recurso y contexto.
 - FR-APR-001 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
 - FR-COST-001 P1: presupuesto jerárquico con reserva, metering y conciliación.
+- FR-EXE-002 P1: provenance efectiva de inferencia con separación de configuración observada por NEXUS, métricas medidas por Gateway y usage/cost reportados por proveedor; fijar deployment/model revision o registrar limitación del alias mutable.
+- FR-MDL-001 P1: catálogo de deployments y perfiles versionados; capabilities verificadas por combinación exacta de adapter/API/modelo/modalidad, no aceptadas como declaraciones sin conformance.
+- FR-MDL-002 P1: routing/fallback explícito, auditable y compatible con clasificación, residencia, retención, consentimiento, capacidades y presupuesto; sin fallback para eludir policy o límites.
+- FR-MDL-003 P1: recibos de inferencia y ledger append-only que distingan uso estimado, reportado y conciliado; streaming, cancelación, timeout, retries, cargos tardíos y pricing snapshot.
+- FR-MDL-004 P1: reserva/concilación presupuestaria fail-closed, idempotente y protegida contra doble cargo, doble contabilización y liberación prematura tras outcome incierto.
 - FR-TOL-007 P1: centralizar en Tool Gateway la validación y el enforcement de cada tool/MCP invocation; la autorización por invocación es una obligación P0 y ninguna herramienta con efectos externos se habilita antes de disponer de ese enforcement.
 - FR-AUTO-001 P2: self-healing detecta/propone/simula por defecto; cambios requieren aprobación y enforcement.
 
