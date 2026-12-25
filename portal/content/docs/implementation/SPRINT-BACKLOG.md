@@ -135,3 +135,15 @@ Pruebas bloqueantes: dos tenants y ACL distintas; retrieval y reranking cross-sc
 - S06/S07: dispatcher con leases/fencing, backoff, checkpoint, DLQ/quarantine, redrive auditado y reconciliación de ack ambiguo; no prometer exactly-once.
 - S12: backfill/reindex con snapshot + high-water mark + catch-up + cutover fenced; restore aplica primero ledger de tombstones/revocaciones y reconstruye stores derivados antes de reabrir tráfico.
 - Pruebas con servicios reales seleccionados: crash entre commit/publish, ack perdido, duplicados, orden invertido, worker viejo, poison/DLQ, delete/update race, tombstone durante reindex, cache invalidation fallida, restore y backup resurrection. Métricas de lag, backlog, DLQ y propagación; umbrales aprobados con evidencia.
+
+### Gate ampliado S09 — Tool Gateway, MCP y egress
+
+Antes de habilitar una tool o servidor MCP con acceso a datos privados o efectos externos, demostrar: identidad de servidor/endpoint; manifiesto y schemas versionados con digest; estado de revisión aprobado; actor original/workload/principal efectivo; scopes por intersección; autorización por invocación y revalidación antes del efecto; credenciales efímeras; aprobación ligada a payload/destino cuando aplique; auditoría y revocación.
+
+El egress debe bloquear por defecto y prevenir SSRF/DNS rebinding: loopback, redes privadas, link-local, IPv6 unique-local, metadata cloud, redirects, CNAME/DNS cambiante, puertos y protocolos no aprobados. Validar DNS/IP por conexión, no solo al registrar URL. Todo output de tool/MCP se valida, clasifica y marca como no confiable; no puede alterar policy, permisos ni instrucciones privilegiadas. La transferencia de datos sensibles a otro proveedor/destino requiere policy y, según riesgo, approval independiente.
+
+Pruebas bloqueantes con componentes reales: endpoint spoofing/certificado revocado; manifest/schema drift; token cross-audience; delegación revocada; tenant spoofing; SSRF/DNS rebinding/redirect; prompt injection y secret canaries; egress deny; sandbox escape/resource exhaustion; kill switch y outcome incierto. Ninguna tool de riesgo se habilita si falla un control.
+
+### Gate ampliado S12 — hardening y respuesta a incidentes
+
+Repetir threat review y pruebas adversariales con inventario real de adapters/tools, versiones, manifests, imágenes, dependencias, destinos y scopes. Demostrar SBOM/provenance disponible, pinning, escaneo, revocación, suspensión de servidor y kill switch; validar runbooks de filtración de secretos, compromiso de MCP, SSRF, sandbox escape y exfiltración. Registrar excepciones con owner, riesgo, mitigación y expiración; no liberar con P0 abierto.
