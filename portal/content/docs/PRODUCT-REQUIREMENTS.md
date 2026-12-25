@@ -31,7 +31,7 @@
 
 ## 4. Ejecución y runtimes
 - FR-EXE-001 P0: ejecución referencia tarea y versión de agente.
-- FR-EXE-002 P0: registrar proveedor, modelo y parámetros.
+- FR-EXE-002 P0: registrar provenance efectiva de proveedor/modelo/parámetros por inferencia mediante Model Gateway; separar configuración observada por NEXUS, métricas medidas por Gateway y usage/cost reportados por proveedor; fijar deployment/model revision o declarar limitación de alias mutable.
 - FR-EXE-003 P0: imponer límites de tokens, tiempo, coste e iteraciones.
 - FR-EXE-004 P0: publicar eventos de ciclo de vida.
 - FR-EXE-005 P1: ejecutar Native Runtime de referencia bajo contrato versionado.
@@ -127,7 +127,6 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-POL-001 P0: autorización por actor, tenant, proyecto, acción, recurso y contexto.
 - FR-APR-001 P1: approvals ligadas a payload hash, destino, scopes, expiración y policy version.
 - FR-COST-001 P1: presupuesto jerárquico con reserva, metering y conciliación.
-- FR-EXE-002 P1: provenance efectiva de inferencia con separación de configuración observada por NEXUS, métricas medidas por Gateway y usage/cost reportados por proveedor; fijar deployment/model revision o registrar limitación del alias mutable.
 - FR-MDL-001 P1: catálogo de deployments y perfiles versionados; capabilities verificadas por combinación exacta de adapter/API/modelo/modalidad, no aceptadas como declaraciones sin conformance.
 - FR-MDL-002 P1: routing/fallback explícito, auditable y compatible con clasificación, residencia, retención, consentimiento, capacidades y presupuesto; sin fallback para eludir policy o límites.
 - FR-MDL-003 P1: recibos de inferencia y ledger append-only que distingan uso estimado, reportado y conciliado; streaming, cancelación, timeout, retries, cargos tardíos y pricing snapshot.
