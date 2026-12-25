@@ -124,7 +124,7 @@ All notable repository changes are recorded here. This file tracks repository ch
 
 
 - Definido contrato objetivo para migraciones versionadas, runner single-writer, expand/contract, backfills reanudables, compatibilidad app/esquema, detección de drift y rollback/forward-fix.
-- Aclarado que el baseline aún usa SQLAlchemy create_all() en startup y no incluye Alembic ni servicio migrator; Alembic queda como candidato pendiente de aprobación.
+- Aclarado que el baseline declara Alembic en pyproject.toml/requirements.txt, pero carece de configuración, revisiones y migrator; el startup sigue usando SQLAlchemy create_all().
 - Alineado el gate S01 y reabierta revisión semántica de Deployment, Technical Stack y Sprint Backlog. Sin implementación ni cambio de prioridad.
 
 
