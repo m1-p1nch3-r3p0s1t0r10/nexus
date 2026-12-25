@@ -82,3 +82,12 @@ Cada cache entry sensible queda vinculada a tenant, scope, principal/ACL digest,
 - Restore no resucita borrados/revocaciones posteriores al backup.
 - Una purga parcial o store no disponible se reporta como pendiente, nunca como borrado completo.
 - El test cross-tenant se ejecuta también sobre reranking, caché, export y contexto final del modelo.
+
+
+## 11. Consistencia de derivados, eventos y borrado concurrente
+
+La consistencia entre fuente y derivados es parte del control de privacidad. La transacción que cambia un registro canónico debe persistir la intención de indexación, invalidación o purga en Outbox; la entrega asíncrona es at-least-once y los consumidores deduplican. Cada derivado conserva source version, event ID/generación, tenant/scope y provenance. Un evento duplicado o atrasado no puede restaurar una versión superseded.
+
+El tombstone canónico prevalece sobre cualquier indexación, backfill, retry o restore concurrente. Los workers comprueban tombstone y versión deseada inmediatamente antes de escribir y antes de confirmar el trabajo. Si la fuente canónica no está disponible, no se escribe ni se expone el derivado. La autorización debe permanecer fail-closed aunque Qdrant, Redis, Outbox o un proveedor estén degradados.
+
+Una purga pendiente mantiene el estado restringido y la evidencia por store. El redrive de mensajes y la reconstrucción de índices son operaciones controladas, idempotentes y auditadas; no pueden modificar el alcance original ni saltarse validaciones. El cutover de un índice nuevo exige snapshot consistente, high-water mark, catch-up de eventos y pruebas negativas antes de retirar el anterior. Los SLO de frescura y propagación se fijan con mediciones reales, sin usar TTL como sustituto de revocación.
