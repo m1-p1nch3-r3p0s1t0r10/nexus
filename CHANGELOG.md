@@ -116,3 +116,8 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Formalizado aislamiento tenant en relaciones/consultas, stores secundarios, caches, outbox, jobs y operaciones de soporte; añadido requisito de pruebas negativas en servicios reales.
 - Definida consistencia temporal de PolicyVersion: snapshot para provenance, reautorización vigente por efecto, revocación, invalidación de cache y rollback mediante versión nueva.
 - Actualizados Domain Model, Security and Policies, Threat Model, Requirement Traceability y Documentation Review. Requisitos siguen planned; cambio documental, sin implementación ni cambio de sprint.
+
+
+- Corregida la contradicción de modelo en Reliability and Recovery: Execution es agregado durable; ExecutionAttempt es el intento técnico.
+- Ampliado Disaster Recovery con PITR/WAL, manifiesto de consistencia PostgreSQL/artefactos, reconstrucción de Redis/Qdrant, reconciliación Outbox/Execution, fencing epoch nuevo y protección contra resurrección de revocaciones, borrados y cancelaciones.
+- Reabierta revisión semántica de ambos documentos operativos; backups/restore drills y recovery runtime siguen sin evidencia de implementación.
