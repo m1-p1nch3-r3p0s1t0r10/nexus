@@ -145,3 +145,14 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - **FR-IAM-006 P0:** revocar sesiones, memberships, service credentials y delegaciones; invalidar caches y bloquear nuevas acciones dentro de una ventana verificable.
 
 Los requisitos son gates previos a exposición remota. Su prioridad exacta y reparto S01/S06/S07/S09/S12 deben conservar la dependencia: identidad y autorización base P0 en S01; propagación para ejecución cuando existan jobs; enforcement integrado de tools en S09. Ningún ID nuevo implica implementación.
+
+
+### Requisitos ampliados — Memory OS y datos derivados
+- FR-MEM-005 P0: aislamiento tenant/scope y autorización por fragmento antes de retrieval; revalidación canónica y de ACL antes de prompt assembly.
+- FR-MEM-006 P0: provenance navegable source→chunk→embedding/cache/export; clasificación y retención heredadas por cada derivado.
+- FR-MEM-007 P0: tombstone deny-first y borrado/restricción idempotente propagado a fuentes, índices, caches y derivados; estados pendientes y evidencia por store.
+- FR-MEM-008 P0: restore/reindex no puede resucitar memorias borradas, revocadas o superseded; aplicar ledger de borrados posterior al backup antes de habilitar retrieval.
+- FR-MEM-009 P1: cache y retrieval context aislados por tenant/scope/ACL digest/policy/source version; revalidación en cada hit y prohibición de reutilizar contenido privado entre scopes.
+- FR-MEM-010 P1: clasificación heredada para embeddings y datos de evaluación; redacción de secretos y control de transferencias a proveedores externos.
+
+Los gates P0 de autorización y aislamiento deben estar verificados antes de habilitar memoria multi-tenant o acceso remoto. La recuperación semántica P1 no puede habilitarse antes de los filtros ACL y las pruebas negativas de FR-MEM-005/006. Todos los requisitos permanecen planned hasta evidencia ejecutable.
