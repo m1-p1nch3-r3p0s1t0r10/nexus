@@ -423,3 +423,16 @@ La revisión extendida de `EXECUTION-PLANE.md`, `DOMAIN-MODEL.md`, `RELIABILITY-
 Se alinearon los criterios: Task usa `cancellation_requested`; Execution usa `CANCELLATION_REQUESTED`; Attempt usa `CANCELLING`; Execution solo alcanza `CANCELLED` tras terminación verificada y reconciliación, y conserva `OUTCOME_UNKNOWN` si existe incertidumbre. Task cierra por transición propia solo después de reconciliar todas las Executions requeridas. No se introduce atomicidad distribuida ni se cambia prioridad/sprint.
 
 Los cambios son contractuales. El baseline no tiene modelo Execution/Attempt ni cancelación coordinada; los requisitos permanecen planned. La revisión semántica continúa abierta y PR #11 sigue Draft.
+
+
+## 44. Snapshot consistente, staging de artefactos y cierre estricto de cancelación — 2026-12-25
+
+La auditoría cruzada de `execution/EXECUTION-PLANE.md`, `agents/AGENT-RUNTIME-CONTRACTS.md`, `architecture/DOMAIN-MODEL.md`, `operations/RELIABILITY-AND-RECOVERY.md`, `REQUIREMENT-TRACEABILITY.md` y `implementation/SPRINT-BACKLOG.md` detectó tres riesgos de interpretación:
+
+1. La captura de snapshot hablaba de una operación consistente sin explicar cómo evitar mezclar versiones entre raíces independientes, pese a que el modelo prohíbe transacciones ACID distribuidas.
+2. El flujo de artefactos enumeraba checksum/MIME/ACL, pero no separaba claramente la referencia propuesta por Runtime de la versión canónica promovida por NEXUS ni definía el tratamiento de blobs staged huérfanos.
+3. La frase “clasificados conforme a una política explícita” en el cierre de cancelación podía interpretarse como autorización para cerrar `CANCELLED` sin resultado verificable del proveedor.
+
+Correcciones: snapshot mediante referencias inmutables, captura de aggregate versions y revalidación optimista/fencing antes del commit local de Execution; no se asume atomicidad entre raíces. Object storage usa staging tenant-scoped/content-addressed, verificación server-side y promoción de metadata/referencia dentro de la transacción local; GC de huérfanos con período de gracia y comprobación de referencias. Artifact refs de Runtime son datos no confiables y no pueden fijar tenant, owner, ACL ni publicación. Execution solo cierra `CANCELLED` con terminación runtime confirmada y resultado terminal verificable o compensación confirmada para cada efecto externo; incertidumbre conserva `OUTCOME_UNKNOWN`. Se actualizaron los gates S06 y la trazabilidad.
+
+Baseline: la inspección de `IMPLEMENTATION-STATUS.md` sigue sin demostrar Execution/Attempt, snapshots, Storage Adapter, staging/promoción de artefactos, GC ni runtime. Cambios documentales; requisitos permanecen planned. La revisión semántica integral continúa abierta y PR #11 permanece Draft.
