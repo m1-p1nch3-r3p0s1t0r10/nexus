@@ -274,3 +274,12 @@ La revisión cruzada de `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.m
 Se desglosó la trazabilidad por requisito y se aclaró que P0 es un gate obligatorio previo a habilitar la capacidad, no una promesa de entrega íntegra en S01. S06 entrega primero el modelo canónico y snapshots sin workers; S08 aporta provenance y enforcement de budgets de inferencia; S06/S07 distinguen eventos de ciclo de vida de la entrega durable outbox/dispatcher. Los workers y sandbox permanecen P1 y bloqueados por los controles P0 aplicables. Los requisitos continúan `planned`; no se acredita implementación ni aprobación de arquitectura.
 
 Esta corrección es documental. No cambia prioridades aprobadas, no inicia ejecución, no altera Production, OAuth ni secretos. Los cambios deben superar CI y Preview en su propio HEAD; PR #11 permanece Draft.
+
+
+## 28. Reconciliación de máquinas de estado de ejecución — 2026-12-24
+
+La revisión cruzada de `execution/EXECUTION-PLANE.md` y `agents/AGENT-RUNTIME-CONTRACTS.md` detectó que la máquina descrita como `Execution` incluía estados operativos de claim/start/run que pertenecen al `ExecutionAttempt`, mientras que el contrato de runtime exponía `unknown` sin una traducción normativa a estado canónico. Tampoco quedaban explicitados los estados del recurso `RuntimeInstance` ni la naturaleza ortogonal de Lease/fencing. Esta ambigüedad podía provocar que retries técnicos se confundieran con nuevas Executions, que un `succeeded` del runtime se aceptara sin validación o que un resultado incierto se reintentara antes de reconciliar.
+
+Se separaron las máquinas de estado del agregado `Execution`, del historial append-only `ExecutionAttempt`, del recurso efímero `RuntimeInstance` y del lease/fencing. Se definió el mapeo de resultados del runtime, el uso de `OUTCOME_UNKNOWN`, la condición de validación antes de aceptar éxito, y la diferencia entre retry técnico (nuevo Attempt) y replanificación (nueva Execution). Task permanece bajo autoridad exclusiva del Kernel; su taxonomía y transiciones deben especificarse en el contrato de Mission/Task y no se infieren del runtime.
+
+La corrección es documental y mantiene los requisitos como `planned`; no demuestra schemas ejecutables, migraciones, workers, scheduler, runtime, sandbox ni reconciliación implementados. No se modifica prioridad, sprint, Production, OAuth ni secretos. PR #11 continúa Draft y los cambios deben superar CI/Preview en el nuevo HEAD.
