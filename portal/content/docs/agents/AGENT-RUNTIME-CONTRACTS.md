@@ -183,3 +183,13 @@ La secuencia del Execution Envelope es monotónica dentro de cada `attempt_id`; 
 Los eventos emitidos por el runtime son observaciones/solicitudes, no DomainEvents confirmados. Kernel valida y decide si una observación produce transición canónica; la persistencia de esa transición y su OutboxMessage sigue el contrato transaccional de API/Event Contracts. No confundir stream de runtime, DomainEvent, OutboxMessage y entrega al consumidor.
 
 La desconexión del stream no demuestra que el runtime haya terminado. NEXUS consulta/termina el RuntimeInstance, reconcilia operaciones en curso y registra un outcome explícito. Los checkpoints y replay solo están disponibles cuando la extensión está negociada y el snapshot/adapter garantizan compatibilidad; nunca reproducir efectos externos sin idempotencia o reconciliación.
+
+## 13. Seguridad de herramientas y contexto delegado
+
+El Execution Envelope no concede por sí mismo permiso para invocar herramientas. Cada ToolInvocation referencia un contexto de autorización verificable y de corta duración que preserve actor_principal, workload_principal, effective_principal, delegation_chain, tenant_id, audience, scopes, resource, purpose, policy_version, expires_at y correlation/causation IDs. El contexto se origina en NEXUS, no en el agente, runtime, prompt o metadata MCP.
+
+El adapter verifica integridad, audience, expiración y estado de revocación; el Tool Gateway reevalúa autorización al ejecutar el efecto. Los permisos efectivos son la intersección de grants del actor, workload, delegación y policy. No se transfieren bearer tokens del portal ni credenciales humanas. El runtime recibe únicamente referencias a credenciales efímeras por operación, nunca secretos globales.
+
+El manifiesto de runtime/adapter fija versión, digest de schemas y capacidades; cualquier cambio requiere nueva conformidad. Las salidas de runtime/tool/MCP son datos no confiables, con provenance y clasificación preservadas; no pueden alterar policy, contexto, scopes ni estado canónico. El adapter no resuelve URLs ni destinos fuera de la política de egress del Tool Gateway.
+
+La suite de conformidad añade: token cross-audience; delegación vencida/revocada; principal/tenant spoofing; digest/schema alterado; output con prompt injection; intento SSRF y redirect; egress bloqueado; secreto canario; kill switch y revocación durante ejecución.
