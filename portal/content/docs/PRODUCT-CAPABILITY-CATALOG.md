@@ -92,13 +92,13 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Herramientas habilitadas por entorno; ninguna conexión concede acceso global.
 
 ## 10. Memory OS y conocimiento
-- Memoria working, project, agent, episodic y semantic con scopes separados.
+- Tipos de memoria working, episodic, semantic y procedural; scopes independientes organization, project, agent, execution y user.
 - Ingesta documental, extracción/OCR opcional, clasificación, hash, versionado y chunking.
 - Provenance, autor, fuente, confianza, sensibilidad, fecha y retención.
 - Búsqueda textual, semántica e híbrida; ACL antes de retrieval.
 - Re-ranking, deduplicación, frescura y evaluación de relevancia.
 - Consolidación de episodios como propuestas; aprobación si cambia conocimiento persistente.
-- Corrección, expiración, exportación y borrado coordinado en PostgreSQL, Qdrant y artefactos.
+- Corrección, expiración, exportación y borrado coordinado en PostgreSQL, Qdrant, Redis y artefactos; tombstone deny-first, legal hold, estados por store, purga online y backup expiry separados.
 - Defensa contra prompt injection y contaminación de memoria.
 
 ## 11. Data Governance y privacidad
@@ -214,7 +214,7 @@ La capacidad Identity & Authorization incluye principals humanos, de servicio, a
 
 ## 24. Memory OS — aislamiento, provenance y borrado
 
-La capacidad Memory OS debe aplicar tenant/scope/ACL antes de retrieval, revalidar permisos antes de prompt assembly, mantener lineage de fuente y derivados, heredar clasificación/retención a embeddings y caches, y ejecutar tombstone deny-first con purga idempotente y reconciliación. Los índices vectoriales son reconstruibles y no tienen autoridad de permisos. Backup/restore y reindex deben respetar ledger de borrados para impedir resurrección.
+La capacidad Memory OS debe separar `memory_type` de `scope_type`, aplicar tenant/scope/ACL antes de retrieval, revalidar permisos antes de prompt assembly, mantener lineage de fuente y derivados, heredar clasificación/retención a embeddings y caches, y ejecutar tombstone deny-first con purga idempotente y reconciliación. Outbox se confirma con el registro canónico; embeddings e indexación ocurren post-commit. Las versiones superseded/tombstoned no se sirven durante reindex. Los índices vectoriales son reconstruibles y no tienen autoridad de permisos. Legal hold, purga online y backup expiry tienen estados distintos; backup/restore y reindex respetan ledger de borrados para impedir resurrección.
 
 Gates: FR-MEM-005–008 son P0 para cualquier memoria multi-tenant/remota; FR-MEM-009–010 habilitan capacidades P1 solo después de los controles base. Aceptación exige pruebas cross-tenant en Qdrant/Redis y contexto final, revocación entre retrieval y uso, store outage durante borrado, export limitado, y restore desde backup anterior al tombstone. La memoria semántica sigue siendo planned y no se habilita por disponer de Qdrant en Compose.
 
