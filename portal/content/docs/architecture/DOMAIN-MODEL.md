@@ -55,10 +55,13 @@ Los objetos publicados no se editan in-place. Los cambios crean nueva versión c
 - Agent version: draft, validated, reviewed, published, deprecated, retired.
 - Mission: draft, planned, awaiting_approval, ready, running, completed, failed, cancelled.
 - Task: pending, blocked, ready, running, completed, failed, cancelled.
-- Execution attempt: created, queued, claimed, running, succeeded, failed, timed_out, cancelled, lost, reconciliation_required.
+- Execution (agregado durable): queued, active, validating, retry_wait, succeeded, failed, cancelled, rejected, expired, outcome_unknown.
+- ExecutionAttempt (historial append-only): pending, claimed, starting, running, cancelling, validating, succeeded, failed, cancelled, timed_out, rejected, lost, outcome_unknown.
+- RuntimeInstance (recurso efímero): provisioning, ready, running, stopping, terminated, failed, unknown.
+- Lease/fencing: propiedad temporal ortogonal a los estados; su expiración no demuestra que el runtime haya terminado.
 - Approval: pending, approved, rejected, expired, revoked, consumed.
 
-Los estados y transiciones deben materializarse en contratos/ADR antes de migraciones. Un retry crea o registra otro attempt; no borra historial. Approval no equivale a estado de ejecución.
+Task conserva los estados de negocio listados y sus transiciones son validadas exclusivamente por Kernel. Execution es el agregado durable; ExecutionAttempt conserva cada intento inmutable; RuntimeInstance representa el proceso efímero; Lease/fencing controla propiedad temporal y no sustituye ningún estado. Los nombres y mapeos detallados se especifican en [Execution Plane](../execution/EXECUTION-PLANE.md) y [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md). Un retry técnico crea otro Attempt dentro de la misma Execution; una replanificación crea una nueva Execution con snapshot nuevo. Un resultado `succeeded` del runtime requiere validación antes de aceptar Execution; `outcome_unknown` bloquea retry hasta reconciliación. Estos estados y transiciones deben materializarse en schemas/contratos versionados antes de migraciones. Approval no equivale a estado de ejecución.
 
 ## 6. Constraints e índices
 
