@@ -2,6 +2,12 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Ownership de agregados y cancelación de Execution
+
+- Corregida la tabla de agregados: MissionPlanVersion posee el DAG, Task posee su lifecycle y Execution su snapshot/lifecycle con Attempts append-only.
+- Alineada la máquina de estados de Execution con `CANCELLATION_REQUESTED`; el cierre exige terminación verificada y reconciliación, o conserva `OUTCOME_UNKNOWN`.
+- Baseline inspeccionado: solo Mission/Task/TaskDependency básicos; sin Execution, Attempt, snapshots ni cancelación coordinada. Cambio documental, requisitos siguen planned.
+
 ## 2026-12-25 — Cancelación coordinada entre agregados
 
 - Separados CancelTask (raíz Task) y CancelExecution (raíz Execution); eliminada la suposición de CAS/transacción compartida.
