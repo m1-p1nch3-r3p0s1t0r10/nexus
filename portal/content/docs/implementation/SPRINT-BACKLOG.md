@@ -36,9 +36,9 @@
 ## S06 — Native Runtime & Workers
 
 - Modelo canónico Task/Execution/Attempt con snapshots inmutables; contratos runtime versionados y fixtures; Native Runtime de referencia sin framework; worker, lease, heartbeat, cancelación y sandbox.
-- Aceptación: suite de conformidad, aislamiento de filesystem/red/privilegios, límites y fencing.
+- Aceptación: suite de conformidad, aislamiento de filesystem/red/privilegios, límites y fencing; snapshot consistente mediante referencias inmutables y aggregate-version fencing (sin transacción entre raíces); commit local de Execution; artifacts en staging tenant-scoped con digest/MIME/tamaño/ACL server-side, promoción inmutable y GC seguro de huérfanos; rechazo de outputs no válidos.
 
-- **Cancelación S06/S07:** CancelTask escribe solo Task (`cancellation_requested`); CancelExecution cambia solo Execution a `CANCELLATION_REQUESTED`; Attempt entra en `CANCELLING`. El coordinador durable emite comandos idempotentes por Execution activa. Execution solo cierra `CANCELLED` tras terminación verificada y reconciliación; conserva `OUTCOME_UNKNOWN` ante incertidumbre. Task cierra solo tras reconciliar todas las Executions. Probar caída entre agregados, redelivery Outbox, múltiples Executions, resultado incierto y carrera cancel/complete. No exigir transacción distribuida.
+- **Cancelación S06/S07:** CancelTask escribe solo Task (`cancellation_requested`); CancelExecution cambia solo Execution a `CANCELLATION_REQUESTED`; Attempt entra en `CANCELLING`. El coordinador durable emite comandos idempotentes por Execution activa. Execution solo cierra `CANCELLED` tras terminación verificada y resultado terminal verificable/compensación confirmada de cada efecto externo; clasificaciones administrativas no sustituyen reconciliación y conserva `OUTCOME_UNKNOWN` ante incertidumbre. Task cierra solo tras reconciliar todas las Executions. Probar caída entre agregados, redelivery Outbox, múltiples Executions, resultado incierto y carrera cancel/complete. No exigir transacción distribuida.
 
 ## S07 — Durable Orchestration
 
