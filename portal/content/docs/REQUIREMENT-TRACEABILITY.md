@@ -21,7 +21,7 @@
 | FR-GOV-002 | Policy | S01/S09 | `planned` | Deny-by-default y autorización server-side base son gate P0 de S01; enforcement centralizado para tools/MCP se integra en S09. El baseline no demuestra enforcement efectivo. |
 | FR-GOV-003 | Quotas & budgets | S01/S08/S09 | `planned` | Límites jerárquicos y reservas deben impedir sobreconsumo antes y durante ejecución; no existe ledger/conciliación completa. |
 | FR-GOV-004 | Approval | S09 | `planned` | No existe workflow de approvals implementado. |
-| FR-GOV-006 | Tenant isolation | S01/S05/S09/S12 | `planned` | P0: no hay organización/tenant enforcement ni pruebas negativas cross-tenant; debe preceder a la exposición de ejecución multi-tenant. |
+| FR-GOV-006 | Tenant isolation | S01/S05/S09/S12 | `planned` | P0: no hay organización/tenant enforcement ni pruebas negativas cross-tenant; debe preceder a la exposición multi-tenant. Cierre exige ownership server-side, integridad referencial tenant-scoped, filtros en todos los stores/jobs y suite negativa real en PostgreSQL/Redis/Qdrant/object storage. |
 | FR-QLT | Quality | S10 | `planned` | CI ejecuta pruebas de plataforma y build del portal; no hay datasets/rúbricas ni evaluación continua de agentes. |
 | FR-OBS / FR-OPS | Operations | S10/S12 | `partial` | Existe un health agregado de dependencias; trazas, SLI/SLO medidos, alertas, backups y restore drills no están verificados. |
 | FR-UX / FR-DEV | Experience | S11 | `partial` | Portal documental Next.js disponible; dashboard operativo, SDK y CLI no implementados. |
@@ -72,3 +72,14 @@ No elevar un requisito compuesto a verified si algún criterio esencial no se ha
 | NFR-SEC-011, NFR-REL-011, NFR-PERF-009, NFR-PORT-010, NFR-QUAL-006, NFR-OBS-008 | Quality attributes | S08/S10/S12 | `planned` | Pruebas de destinos, aislamiento, recuperación, paridad, benchmarks reproducibles, compatibilidad y telemetría sin secretos. |
 
 Estas filas no alteran el estado de implementación ni añaden un sprint al roadmap. La capacidad permanece `planned` hasta que exista implementación aprobada y evidencia verificable.
+
+
+## Criterios transversales ampliados — cancelación y policy temporal
+
+| Requisito relacionado | Sprint | Estado | Criterio adicional de aceptación |
+|---|---:|---|---|
+| FR-EXE-007/008 + FR-EXE-009/010 | S06/S07 | `planned` | Cancelación idempotente con CAS, deadline, fencing, revocación de grants, resultado tardío no autoritativo y reconciliación de efectos externos; carrera cancel/complete probada. |
+| FR-GOV-002 / FR-POL-001 | S01/S09 | `planned` | Snapshot de policy para provenance separado de reautorización vigente por cada efecto; revocación/cache invalidation y policy rollback inmutable probados. |
+| FR-GOV-006 | S01/S05/S09/S12 | `planned` | Tenant ownership y FK/consultas/cache/colas/stores aislados; suite negativa cross-tenant en servicios reales y restauración sin grants obsoletos. |
+
+Estos criterios amplían requisitos existentes; no crean capacidades implementadas ni cambian sprint/prioridad.
