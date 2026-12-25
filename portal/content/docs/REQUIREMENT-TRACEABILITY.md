@@ -42,7 +42,9 @@
 
 La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.
 
-**Interpretación de P0 para ejecución:** P0 significa requisito obligatorio antes de habilitar la capacidad correspondiente, no que deba entregarse íntegramente en S01. S06 puede entregar primero el modelo canónico y sus snapshots sin workers; S08 aporta provenance y budgets efectivos de inferencia. Los workers/sandbox siguen siendo P1 de S06 y no pueden activarse hasta que los gates P0 aplicables estén verificados.\n\n**Distinción de prioridad para tools:** FR-TOL-003 y FR-POL-001 establecen la autorización server-side por invocación como control P0 de S01; FR-TOL-007 entrega el enforcement integrado en Tool Gateway como capacidad P1 de S09. La autorización base no sustituye el gateway completo, y el gateway no puede habilitarse antes de que exista la base P0.
+**Interpretación de P0 para ejecución:** P0 significa requisito obligatorio antes de habilitar la capacidad correspondiente, no que deba entregarse íntegramente en S01. S06 puede entregar primero el modelo canónico y sus snapshots sin workers; S08 aporta provenance y budgets efectivos de inferencia. Los workers/sandbox siguen siendo P1 de S06 y no pueden activarse hasta que los gates P0 aplicables estén verificados.
+
+**Distinción de prioridad para tools:** FR-TOL-003 y FR-POL-001 establecen la autorización server-side por invocación como control P0 de S01; FR-TOL-007 entrega el enforcement integrado en Tool Gateway como capacidad P1 de S09. La autorización base no sustituye el gateway completo, y el gateway no puede habilitarse antes de que exista la base P0.
 ## Requisitos incorporados por la propuesta de plataforma agentic
 
 Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned hasta que exista implementación y evidencia verificable.
