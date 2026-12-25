@@ -107,3 +107,10 @@ No comenzar ejecución agentic autónoma antes de identidad/autorización, aisla
 - No se promete downgrade automático. Una migración no reversible requiere forward-fix o restore/PITR aprobado y reconciliación de writes posteriores.
 - El release bloquea promoción ante drift, revisión desconocida, backup no verificable, fallo de migración o código incompatible.
 - La elección de Alembic se mantiene como recomendación pendiente de aprobación; no forma parte del baseline instalado.
+
+
+### Gate de identidad y delegación S01 — detalle verificable
+
+Antes de exposición remota, S01 debe demostrar autenticación backend y autorización deny-by-default. La aceptación incluye: issuer+subject estable; audience separada por servicio; validación criptográfica y temporal; lifecycle de memberships; service principals no compartidos; contexto tenant/actor construido server-side; ownership por recurso; RBAC+ABAC; revocación y propagación segura a jobs. Los agentes reciben identidad subordinada y delegación limitada por la intersección de permisos, nunca credenciales humanas reutilizables.
+
+Pruebas bloqueantes: token inválido/expirado/audience incorrecta, revocación, tenant spoofing, IDOR/BOLA, escalamiento por delegación, revocación entre enqueue/consume, credencial de servicio expirada y cache stale. No aceptar solo mocks para aislamiento y enforcement: probar contra PostgreSQL y los stores/IdP seleccionados. La autenticación GitHub del portal documental no satisface este gate ni autentica el API FastAPI.
