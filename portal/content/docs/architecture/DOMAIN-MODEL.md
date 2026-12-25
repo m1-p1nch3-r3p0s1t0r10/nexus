@@ -79,3 +79,14 @@ Workflow de borrado: bloquear accesos y nuevas ejecuciones; enumerar artefactos,
 ## 8. Migraciones
 
 Migraciones pequeñas, revisadas y compatibles con despliegue progresivo. No eliminar columnas usadas por versiones activas sin fase expand/contract. Backup y restore test antes de cambios destructivos. Seeds idempotentes. Cada migración requiere test de upgrade y procedimiento de forward-fix; downgrade cuando sea seguro.
+
+
+## 9. Integridad tenant y propiedad de recursos
+
+Las relaciones tenant-scoped deben impedir asociaciones cruzadas en la propia base de datos, no solo en validación de API. Cuando dos entidades contienen `organization_id`, usar FK compuestas que incluyan tenant y clave del recurso; cuando el tenant se herede, la consulta y el join deben demostrar la misma pertenencia. Las restricciones únicas, claves idempotentes y referencias de artefactos incluyen tenant/scope. RLS, si se adopta, es defensa adicional y su contexto debe establecerse por transacción autenticada; no confiar en una variable de sesión persistente en pools.
+
+Redis, Qdrant, object storage, cache, Outbox, Inbox y auditoría aplican namespace/ACL tenant. Los jobs de sistema no tienen acceso global implícito. Las operaciones cross-tenant de soporte requieren rol explícito, motivo, ticket/correlation ID y auditoría.
+
+## 10. Consistencia temporal de PolicyVersion
+
+Una Execution conserva las referencias de policy y decisiones que explican su snapshot, pero no recibe una exención permanente de las políticas actuales. Antes de cada efecto se reevalúan identidad, membership, grants, policy publicada vigente, aprobación y presupuesto. Una revocación bloquea acciones futuras y activa cancelación/reconciliación según el riesgo; nunca reescribe decisiones históricas. PolicyVersion es inmutable; rollback publica otra versión. La clave de cache debe incluir digest y contexto de autorización. El detalle normativo está en [Security and Policies](../governance/SECURITY-AND-POLICIES.md).
