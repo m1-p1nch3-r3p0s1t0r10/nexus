@@ -30,6 +30,10 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Ciclo draft → validate → review → publish → activate → deprecate → retire.
 - Perfiles por entorno/proyecto y compatibilidad de runtime.
 - Evaluaciones, datasets, rúbricas y gates de publicación.
+- Holdout sellado y splits con owner separado; detección de contaminación, leakage y duplicados.
+- Evaluadores calibrados contra referencias humanas, evaluación ciega y análisis de sesgos.
+- Promoción con tamaño de muestra/intervalos/segmentos, métricas guardrail y rollback por digest.
+- Optimizadores aislados: no acceden al holdout ni pueden cambiar rúbricas, policy, permisos o autoaprobar.
 - Skills reutilizables que no conceden permisos.
 
 ## 5. Planning OS
@@ -71,6 +75,11 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Cuotas y presupuestos jerárquicos con alertas y parada.
 - Redacción y clasificación antes de enviar contexto externo.
 - Evaluaciones de calidad y comparación de modelos.
+- Recibos de inferencia con procedencia diferenciada: configuración Gateway, métricas medidas y usage/cost reportados/conciliados.
+- Identidad exacta de deployment/model revision; aliases mutables resueltos y auditados.
+- Conformance de capacidades por adapter/API/model/deployment/modalidad; desconocido no equivale a soportado.
+- Fallback gobernado por clasificación, residencia, consentimiento, capacidad y presupuesto; nunca elude denegaciones o límites.
+- Ledger append-only con usage estimado/reportado/conciliado, pricing snapshot, streaming y cargos tardíos.
 
 ## 9. Tooling, conectores y MCP
 - Tool Registry con schemas, versiones, propietario, riesgo, idempotencia y permisos.
