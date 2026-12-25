@@ -1,3 +1,12 @@
+## 2026-12-25 — Consistencia cross-store y carreras de indexación
+
+- Cerrada la especificación objetivo de Outbox transaccional, entrega at-least-once, Inbox/deduplicación, retries/DLQ y redrive auditado.
+- Añadidos source-version/index-generation fencing, precedencia deny-first del tombstone ante eventos atrasados y carreras update/delete/reindex/restore.
+- Definidos desired/applied generation, watermarks, cache invalidation/revalidation y cutover de backfill con snapshot/high-water mark/catch-up.
+- Ordenado restore: PostgreSQL canónico, ledger posterior de borrados/revocaciones, reconstrucción de Redis/Qdrant y pruebas negativas antes de reabrir tráfico.
+- Añadidos FR-MEM-011–013 y gates S05/S06/S07/S10/S12; todos permanecen planned. SLO numéricos pendientes de medición; sin implementación ni cambio de prioridad.
+- Revisión semántica continúa abierta; PR #11 Draft. Sin cambios en main, Production, OAuth o secretos.
+
 ## 2026-12-25 — Auditoría de Memory OS, aislamiento y borrado
 
 - Ampliados Memory Architecture y Data Governance con autorización pre-retrieval y revalidación pre-prompt, provenance de derivados, clasificación heredada, cache isolation, tombstones deny-first, purga distribuida y restore anti-resurrection.
