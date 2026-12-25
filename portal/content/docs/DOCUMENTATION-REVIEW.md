@@ -379,3 +379,12 @@ Se corrigió Domain Model para separar propiedad del DAG versionado (MissionPlan
 La revisión confirma alineación conceptual con los contratos existentes: runtime emite observaciones, Kernel acepta transiciones canónicas, DomainEvent registra hechos confirmados y Outbox entrega at-least-once; MCP/adapters no adquieren autoridad; efectos externos inciertos requieren reconciliación. No se declara consistencia distribuida ACID ni exactly-once.
 
 Pendientes de cierre semántico: contrastar esta propiedad con todos los contratos de ejecución, APIs de misión/tarea, snapshots, cancelación y recuperación; validar que los requisitos/estados y la matriz de trazabilidad cubren cada frontera; inspeccionar el baseline de código para no presentar el modelo como implementado. Las nuevas reglas son objetivo documental, no implementación. PR #11 permanece Draft; no se inicia desarrollo ni se fusiona.
+
+
+## 39. Cancelación coordinada sin atomicidad entre agregados — 2026-12-25
+
+La revisión de Execution Plane, Domain Model, Reliability and Recovery, Agent Runtime Contracts, Product Requirements y Requirement Traceability encontró una contradicción: el protocolo anterior describía una transición CAS sobre "Task/Execution", pero el modelo define ambas como raíces independientes y prohíbe transacciones ACID compartidas. La redacción podía inducir a implementar una cancelación que actualizara ambas entidades en una sola transacción o a cerrar Task antes de reconciliar todas sus Executions.
+
+Se fijó la separación: CancelTask registra cancellation_requested en Task y publica Outbox en su propia transacción; un coordinador durable emite CancelExecution idempotente por cada Execution activa; cada Execution cambia solo su propia raíz; el cierre de Task ocurre mediante CAS independiente cuando todas las Executions requeridas son terminales y no queda incertidumbre externa. La cancelación directa de Execution tampoco modifica Task en su misma transacción. Se añadieron semántica de fencing sin bloquear el canal de control, respuestas asíncronas 202, replay idempotente y pruebas de caída/redelivery entre agregados.
+
+Se incorporó cancellation_requested a los estados de Task y Execution y se alinearon Product Requirements, Traceability y Sprint Backlog. Los requisitos permanecen planned. No se afirma que exista coordinador, endpoint, worker, lease, runtime ni reconciliación implementados. La auditoría semántica sigue abierta; PR #11 permanece Draft y no se inicia implementación ni merge.
