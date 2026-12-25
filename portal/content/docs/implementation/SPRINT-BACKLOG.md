@@ -49,7 +49,7 @@
 ## S08 — Model Gateway
 
 - Contrato de proveedor, perfiles, routing, fallback gobernado, modelos locales/hosted y usage ledger.
-- Aceptación: cambio de proveedor por configuración/adaptador, clasificación, presupuesto, metering y timeout.
+- Aceptación: cambio de proveedor por configuración/adaptador, clasificación, presupuesto, metering y timeout. Recibo distingue configuración observada, métricas Gateway y usage/cost reportados/conciliados; deployment/model revision fijada; capabilities verificadas por combinación exacta; fallback sin downgrade de privacidad/consentimiento/coste; ledger append-only e idempotente con streaming, retries, timeout y cargos tardíos; no liberar reserva con outcome incierto.
 
 ## S09 — Tools & Governance
 
@@ -59,7 +59,7 @@
 ## S10 — Observability & Evaluation
 
 - Logs, métricas, trazas, datasets, rúbricas, evaluaciones de seguridad y alertas.
-- Aceptación: correlación end-to-end, regresión por versión y ausencia de secretos en telemetría.
+- Aceptación: correlación end-to-end, regresión por versión y ausencia de secretos en telemetría. Holdout sellado y splits gobernados; optimizador sin acceso a test; jueces calibrados y evaluación ciega; muestra suficiente y resultados por segmento con intervalos/dispersión; ataques de reward hacking; shadow/canary sin efectos externos; promoción y rollback ligados a digests.
 
 ## S11 — Experience & Developer Platform
 
