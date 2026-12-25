@@ -121,3 +121,8 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Corregida la contradicción de modelo en Reliability and Recovery: Execution es agregado durable; ExecutionAttempt es el intento técnico.
 - Ampliado Disaster Recovery con PITR/WAL, manifiesto de consistencia PostgreSQL/artefactos, reconstrucción de Redis/Qdrant, reconciliación Outbox/Execution, fencing epoch nuevo y protección contra resurrección de revocaciones, borrados y cancelaciones.
 - Reabierta revisión semántica de ambos documentos operativos; backups/restore drills y recovery runtime siguen sin evidencia de implementación.
+
+
+- Definido contrato objetivo para migraciones versionadas, runner single-writer, expand/contract, backfills reanudables, compatibilidad app/esquema, detección de drift y rollback/forward-fix.
+- Aclarado que el baseline aún usa SQLAlchemy create_all() en startup y no incluye Alembic ni servicio migrator; Alembic queda como candidato pendiente de aprobación.
+- Alineado el gate S01 y reabierta revisión semántica de Deployment, Technical Stack y Sprint Backlog. Sin implementación ni cambio de prioridad.
