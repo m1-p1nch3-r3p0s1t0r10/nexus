@@ -1,3 +1,11 @@
+## 2026-12-24 — Snapshots inmutables y reservas presupuestarias
+
+- Aclarada la identidad: una Execution durable puede contener múltiples Attempts append-only; no se crea una Execution por retry técnico.
+- Especificado el snapshot reproducible: referencias inmutables, digests, canonicalización versionada, captura consistente y persistencia atómica; secretos excluidos.
+- Detallado el protocolo de reservas presupuestarias concurrentes: idempotencia, ledger append-only, consumo, conciliación, liberación compensatoria y tratamiento de cargos tardíos/outcomes inciertos.
+- Añadidas pruebas requeridas para carreras, fallos parciales, replay, cambios de policy y efectos externos inciertos.
+- Requisitos permanecen planned; cambio documental sin implementación ni adopción de dependencias. PR #11 sigue Draft; requiere CI y Preview del nuevo HEAD.
+
 ## 2026-12-24 — Reconciliación de ejecución P0/P1
 
 - Desglosada la trazabilidad de FR-EXE-001–004: Execution/snapshots (S06), provenance de proveedor/modelo (S08), budgets aplicables (S01/S06/S08) y eventos de ciclo de vida/outbox (S06/S07).
