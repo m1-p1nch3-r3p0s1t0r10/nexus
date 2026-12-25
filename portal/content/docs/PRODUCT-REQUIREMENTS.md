@@ -39,7 +39,11 @@
 - FR-EXE-007 P1: leases, fencing, cancelación, reconciliación y recuperación.
 - FR-EXE-008 P1: aislamiento de filesystem, red, privilegios y recursos.
 
-### Interpretación de requisitos P0 de ejecución\n\nP0 no significa que toda capacidad de ejecución se entregue en S01. FR-EXE-001 define el registro canónico de Execution y sus snapshots en S06, sin ejecutar trabajo. FR-EXE-002 exige provenance efectiva de proveedor/modelo mediante Model Gateway en S08. FR-EXE-003 exige que cuotas base existan desde S01 y que los límites de runtime e inferencia se apliquen antes de habilitar workers o llamadas de modelo (S06/S08). FR-EXE-004 exige eventos de ciclo de vida en S06 y distingue esos eventos del outbox/dispatch durable de S07. Los workers, sandbox y ejecución real son P1: no se habilitan hasta que todos los controles P0 aplicables estén implementados y verificados.\n\n## 5. Herramientas e integraciones
+### Interpretación de requisitos P0 de ejecución
+
+P0 no significa que toda capacidad de ejecución se entregue en S01. FR-EXE-001 define el registro canónico de Execution y sus snapshots en S06, sin ejecutar trabajo. FR-EXE-002 exige provenance efectiva de proveedor/modelo mediante Model Gateway en S08. FR-EXE-003 exige que cuotas base existan desde S01 y que los límites de runtime e inferencia se apliquen antes de habilitar workers o llamadas de modelo (S06/S08). FR-EXE-004 exige eventos de ciclo de vida en S06 y distingue esos eventos del outbox/dispatch durable de S07. Los workers, sandbox y ejecución real son P1: no se habilitan hasta que todos los controles P0 aplicables estén implementados y verificados.
+
+## 5. Herramientas e integraciones
 - FR-TOL-001 P0: tools con schemas de entrada/salida.
 - FR-TOL-002 P0: riesgo y permisos por herramienta.
 - FR-TOL-003 P0: autorizar antes de ejecutar y en cada invocación.
