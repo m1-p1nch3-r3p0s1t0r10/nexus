@@ -9,7 +9,10 @@
 | FR-AGT | Agent | S03 | `partial` | Manifiestos declarativos y Agent Definitions básicas; no hay ciclo completo de versionado/publicación/evaluación. |
 | FR-TSK | Mission/Task | S04 | `partial` | API de misión/tarea, transiciones y dependencias básicas; no hay detección de ciclos, orden topológico, plan versionado ni lifecycle de misión. |
 | FR-MEM / FR-GOV-005 | Memory/Data | S05 | `partial` | Almacenamiento relacional y búsqueda textual; embeddings, ACL, provenance completo, retención y borrado coordinado pendientes. |
-| FR-EXE-001–004 | Execution baseline | S06/S08 | `planned` | No hay ejecución vinculada a snapshots de Task/agente, registro efectivo de proveedor/modelo, budgets runtime ni eventos completos de ciclo de vida. Los límites base de identidad/tenant/cuotas deben existir desde S01. |
+| FR-EXE-001 | Execution record & snapshots | S06 | `planned` | Crear Execution ligada a Task, versión de agente y snapshots inmutables; el registro canónico no habilita ni implica worker/runtime. Modelo y pruebas de identidad/consistencia pendientes. |
+| FR-EXE-002 | Provider/model provenance | S08 | `planned` | Registrar proveedor, modelo y parámetros efectivos por inferencia a través del Model Gateway; no aceptar metadatos declarados por el agente como evidencia. |
+| FR-EXE-003 | Execution budgets | S01/S06/S08 | `planned` | Cuotas base y autorización antes de exposición en S01; límites de ejecución antes de worker en S06 y budgets/metering de inferencia en S08. No habilitar ejecución si algún límite aplicable no puede imponerse. |
+| FR-EXE-004 | Execution lifecycle events | S06/S07 | `planned` | Eventos de dominio vinculados a Execution/Attempt; distinguir registro transaccional de outbox/dispatch durable y probar atomicidad, duplicados y recuperación antes de declarar entrega durable. |
 | FR-EXE-005/006 | Runtime | S06 | `planned` | No se encontró Native Runtime, SPI ejecutable ni adapters conformes. |
 | FR-EXE-007/008 + FR-TOL-006 + CAP-013 | Execution & reliability | S06–S09 | `planned` | No hay workers, leases, fencing, sandbox ni recuperación durable; idempotencia y reconciliación de efectos externos pendientes. El bloqueo de fila de Task no sustituye estos controles. |
 | FR-TOL-001/002 | Tool schema & risk | S09 | `planned` | No existe Tool Registry con schemas versionados, clasificación de riesgo ni catálogo gobernado. No habilitar tools por el solo hecho de declararlas. |
@@ -39,7 +42,7 @@
 
 La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.
 
-**Distinción de prioridad para tools:** FR-TOL-003 y FR-POL-001 establecen la autorización server-side por invocación como control P0 de S01; FR-TOL-007 entrega el enforcement integrado en Tool Gateway como capacidad P1 de S09. La autorización base no sustituye el gateway completo, y el gateway no puede habilitarse antes de que exista la base P0.
+**Interpretación de P0 para ejecución:** P0 significa requisito obligatorio antes de habilitar la capacidad correspondiente, no que deba entregarse íntegramente en S01. S06 puede entregar primero el modelo canónico y sus snapshots sin workers; S08 aporta provenance y budgets efectivos de inferencia. Los workers/sandbox siguen siendo P1 de S06 y no pueden activarse hasta que los gates P0 aplicables estén verificados.\n\n**Distinción de prioridad para tools:** FR-TOL-003 y FR-POL-001 establecen la autorización server-side por invocación como control P0 de S01; FR-TOL-007 entrega el enforcement integrado en Tool Gateway como capacidad P1 de S09. La autorización base no sustituye el gateway completo, y el gateway no puede habilitarse antes de que exista la base P0.
 ## Requisitos incorporados por la propuesta de plataforma agentic
 
 Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned hasta que exista implementación y evidencia verificable.
