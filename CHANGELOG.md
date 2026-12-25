@@ -1,3 +1,11 @@
+## 2026-12-25 — Auditoría de Memory OS, aislamiento y borrado
+
+- Ampliados Memory Architecture y Data Governance con autorización pre-retrieval y revalidación pre-prompt, provenance de derivados, clasificación heredada, cache isolation, tombstones deny-first, purga distribuida y restore anti-resurrection.
+- Ampliado Threat Model con vector ACL bypass, retrieval TOCTOU, cache leakage, embedding leakage, stale index, deletion incompleta y backup resurrection.
+- Añadidos FR-MEM-005–010, criterios S05 y trazabilidad; todos permanecen planned.
+- El baseline conserva memoria relacional y búsqueda textual; Qdrant/Redis en Compose no demuestran retrieval vectorial ni cache de memoria. Sin implementación ni habilitación de acceso multi-tenant remoto.
+- Revisión semántica reabierta; PR #11 permanece Draft. Sin cambios en main, Production, OAuth o secretos.
+
 ## 2026-12-25 — Auditoría de identidad, delegación y contexto multi-tenant
 
 - Diferenciados principals humanos, de servicio, agente y delegados; especificados issuer+subject, audiences por servicio, lifecycle de memberships/credentials y revocación.
