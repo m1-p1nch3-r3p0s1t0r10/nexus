@@ -90,3 +90,12 @@ Redis, Qdrant, object storage, cache, Outbox, Inbox y auditoría aplican namespa
 ## 10. Consistencia temporal de PolicyVersion
 
 Una Execution conserva las referencias de policy y decisiones que explican su snapshot, pero no recibe una exención permanente de las políticas actuales. Antes de cada efecto se reevalúan identidad, membership, grants, policy publicada vigente, aprobación y presupuesto. Una revocación bloquea acciones futuras y activa cancelación/reconciliación según el riesgo; nunca reescribe decisiones históricas. PolicyVersion es inmutable; rollback publica otra versión. La clave de cache debe incluir digest y contexto de autorización. El detalle normativo está en [Security and Policies](../governance/SECURITY-AND-POLICIES.md).
+
+
+## 9. Identidad y delegación — entidades objetivo
+
+El modelo IAM debe distinguir HumanPrincipal, ServicePrincipal, AgentPrincipal y DelegationGrant; ExternalIdentity se identifica por issuer + subject. Membership y Role/AttributeGrant son relaciones versionadas con estado, vigencia, emisor y motivo. Session/Credential registra audience, scopes, expiración, rotación y revocación sin persistir secretos en claro.
+
+DelegationGrant relaciona actor original, principal efectivo, agente/workload, tenant, recurso, acciones, audience, scopes, expiración, nonce y cadena de delegación. Sus permisos efectivos son la intersección de grants del actor, workload y policy vigente. La identidad técnica que consume un job no reemplaza al actor que autorizó la operación.
+
+Estas son entidades conceptuales; no implican tablas, modelos SQLAlchemy ni middleware IAM presentes en el baseline.
