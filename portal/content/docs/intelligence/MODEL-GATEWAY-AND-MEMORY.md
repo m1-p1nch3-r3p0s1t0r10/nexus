@@ -151,3 +151,15 @@ DSPy/GEPA son herramientas de optimización offline. Cada experimento fija promp
 
 ### 12.4 Estado
 Esta sección amplía la especificación de evaluación. No demuestra que existan adapters, proveedores conectados, retrieval semántico, optimización automática ni benchmarks ejecutados.
+
+## 13. Protocolo de reserva concurrente de presupuesto
+
+La frase "comprobar y reservar" requiere una operación atómica para evitar que dos solicitudes observen simultáneamente el mismo saldo disponible. La implementación deberá usar transacción serializable, bloqueo de fila con orden determinista o compare-and-swap respaldado por una restricción de unicidad; el mecanismo elegido se documentará en el diseño de persistencia.
+
+Cada reserva contiene al menos: `reservation_id`, tenant y scope, actor/servicio, recurso presupuestario, Execution/Attempt o correlation ID, policy version, unidad/cantidad, moneda cuando aplique, idempotency key, estado, expiración, timestamps y referencias al ledger. La clave idempotente se limita al scope autorizado y queda ligada al hash canónico de la solicitud.
+
+Estados mínimos de reserva: `RESERVED`, `PARTIALLY_CONSUMED`, `CONSUMED`, `RELEASED`, `EXPIRED` y `RECONCILIATION_REQUIRED`. Una reserva expirada no se libera solo por reloj si existe una operación externa posiblemente aceptada; primero se reconcilia. Los ajustes y liberaciones generan ledger entries compensatorias, nunca borran movimientos previos.
+
+El gateway debe fallar cerrado cuando no pueda confirmar una reserva requerida o cuando el ledger esté inconsistente. Los proveedores que reportan uso/cargos con retraso requieren una ventana de conciliación y un margen de seguridad definidos por policy. No se puede garantizar un límite monetario estricto si el proveedor no ofrece cotización, límite duro o mecanismo de corte fiable; esa limitación debe declararse por adapter y el perfil debe bloquearse o aceptar explícitamente un techo de riesgo.
+
+Criterios de aceptación: carrera de dos o más solicitudes por el saldo restante; replay de la misma clave; misma clave con payload distinto; caída entre reserva y envío; timeout tras envío; cargo tardío; expiración con outcome incierto; liberación duplicada; y cambio de policy con reservas activas. Esta sección es contrato pendiente, no evidencia de implementación.
