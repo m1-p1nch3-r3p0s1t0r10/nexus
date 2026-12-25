@@ -130,3 +130,36 @@ La reanudación requiere aprobación de incident commander y owners de datos/seg
 Pruebas obligatorias: PITR con WAL; backup incompleto/corrupto; mismatch DB/artefacto; Redis perdido; Qdrant reconstruido; caída durante reindexación; Attempt activo en el punto de corte; Outbox aceptado sin ack local; revocación posterior al backup; borrado/tombstone posterior; worker antiguo que reaparece; restore repetido idempotente. Todo drill registra commit, versiones, dataset sintético, evidencia, duración, RPO/RTO, desviaciones y aprobadores.
 
 Este contrato es objetivo. El baseline no demuestra backups automatizados, WAL/PITR, object versioning coordinado, reconstrucción operativa de Redis/Qdrant, reconciler, fencing recovery ni restore drills.
+
+
+## 10. Consistencia operativa entre stores y reconstrucción de índices
+
+### 10.1 Garantías y autoridad
+
+PostgreSQL conserva el estado canónico y la generación deseada. La transacción de dominio escribe el cambio y su Outbox en conjunto. La publicación Outbox es at-least-once; los consumidores deben ser idempotentes mediante Inbox/event ID y secuencia por agregado. No existe garantía exactly-once distribuida. Qdrant y Redis son proyecciones derivadas y reconstruibles; no deciden permisos, borrado ni versión vigente.
+
+### 10.2 Versionado, fencing y orden
+
+Cada evento lleva event_id, aggregate_id, aggregate_sequence, source_version, index_generation, tenant/scope y tipo de operación. El consumidor registra la última secuencia/generación aplicada y rechaza duplicados, eventos atrasados y generaciones que ya no son deseadas. Los writes a Qdrant usan identidad determinista y condición/fencing equivalente para impedir que un worker antiguo sobrescriba una versión nueva. La secuencia no sustituye la revalidación canónica.
+
+Una actualización marca la versión previa como superseded y establece la nueva generación deseada en PostgreSQL. Una eliminación o revocación crea tombstone/deny en la fuente canónica antes de publicar la purga. En cualquier carrera, el tombstone prevalece; index workers comprueban versión y estado justo antes del write y antes del ack. Si PostgreSQL o el servicio de autorización no están disponibles, no se publica ni se sirve el dato.
+
+### 10.3 Dispatcher, Inbox, poison messages y redrive
+
+El dispatcher reclama mensajes con lease y fencing, publica y registra ack; un ack ambiguo puede provocar redelivery, por lo que el consumidor deduplica. Errores transitorios tienen retry/backoff; poison messages pasan a DLQ/quarantine con evidencia y alerta. El redrive es una operación privilegiada y auditada, preserva event ID y payload original, y vuelve a ejecutar validaciones de tenant, versión, tombstone y policy. No se edita manualmente un mensaje para hacerlo pasar. Checkpoints hacen reanudable el procesamiento y evitan pérdida silenciosa.
+
+### 10.4 Freshness, cache e index cutover
+
+El estado canónico declara desired_generation; cada proyección reporta applied_generation y watermark. Retrieval solo puede usar una generación completa, autorizada y compatible con la source version vigente. Redis incluye en sus claves el tenant/scope/principal o ACL digest, policy/source version y generación; cada hit revalida autorización y tombstone. TTL no reemplaza invalidación ni revocación. Si no se puede demostrar frescura/permiso, se omite el resultado o se falla cerrado.
+
+Un backfill/reindex registra snapshot y high-water mark, procesa el snapshot, consume eventos posteriores hasta alcanzar el watermark y hace cutover bajo fencing. Se valida integridad, conteos, versiones, ACL, tombstones y consultas negativas antes de retirar la generación anterior. Los eventos concurrentes con el cutover se ordenan por secuencia y no pueden hacer rollback de generación.
+
+### 10.5 Restauración coordinada
+
+El orden obligatorio de recuperación es: restaurar PostgreSQL a punto consistente; aplicar ledger posterior de tombstones, revocaciones, restricciones y cambios de retención; mantener retrieval y workers bloqueados; reconstruir Outbox/Inbox desde evidencia durable; reconstruir Redis vacío y Qdrant desde canónicos reconciliados; ejecutar reconciliación de versiones y generaciones; verificar consultas negativas y permisos; habilitar consumidores; finalmente reabrir tráfico gradualmente. Ningún snapshot derivado se restaura como autoridad. La secuencia se integra con §9 y no permite resurrección por replay, backup o backfill.
+
+### 10.6 SLI, SLO y pruebas
+
+Instrumentar profundidad y edad del Outbox, tiempo de publicación, lag por consumidor/store, duplicados, eventos fuera de orden, retries, DLQ, generaciones stale, duración de backfill/cutover, propagación de tombstone/cache invalidation y tasa de retrieval degradado. Los SLO numéricos y presupuestos de error quedan pendientes de medición representativa y aprobación; no se declaran objetivos arbitrarios.
+
+Pruebas bloqueantes: crash después de commit y antes de publish; publish con ack perdido; duplicate/out-of-order delivery; worker viejo tras lease expiry; actualización concurrente con delete; tombstone durante reindex; poison message y redrive; DLQ persistente; Redis invalidation fallida; Qdrant outage; backfill con writes concurrentes; cutover interrumpido; restore desde backup anterior a borrado/revocación; y verificación de que ningún dato stale/no autorizado llega al prompt. El baseline no demuestra dispatcher, Inbox, DLQ, fencing de indexación, watermarks, cache de memoria ni recovery operativo.
