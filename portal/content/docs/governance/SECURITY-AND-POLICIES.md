@@ -59,3 +59,24 @@ Una aprobación sensible queda ligada a identidad del aprobador/solicitante, ten
 El agente puede detectar, diagnosticar, proponer y simular una corrección. No puede modificar sus políticas, ampliar credenciales, aprobar su acción ni desplegar cambios por sí mismo. La remediación con efecto externo requiere autorización y, según riesgo, aprobación humana independiente.
 
 Estos son requisitos objetivo. El baseline no demuestra Policy Engine efectivo, Approval Manager, Tool Gateway ni sandbox; consultar Implementation Status.
+
+
+## 13. Aislamiento tenant y ownership obligatorio
+
+El tenant se deriva exclusivamente de una identidad autenticada y membresía/credencial verificada por el servidor. Nunca se acepta `organization_id`, `tenant_id`, project ID, actor ID o scope privilegiado desde un prompt, parámetro libre o claim no validado. Cada lectura, escritura, búsqueda, exportación, evento, artefacto, reserva, lease, outbox claim, redrive y operación administrativa aplica tenant + autorización de recurso en server-side.
+
+Invariantes de persistencia:
+- Cada entidad tenant-scoped lleva `organization_id` explícito o una relación canónica cuya integridad se demuestra con FK compuesta; relaciones entre entidades verifican que ambas pertenecen al mismo tenant.
+- Índices únicos e idempotency keys incluyen tenant/scope. IDs globalmente únicos no sustituyen autorización.
+- Las consultas siempre filtran tenant antes de devolver filas; filtros de UI, UUID no adivinables y project_id opcional no son controles de seguridad.
+- RLS en PostgreSQL puede actuar como defensa adicional, pero no reemplaza autorización de aplicación. Si se usa, el tenant context se establece por transacción desde identidad verificada, con conexión/transaction pooling probado; evitar contexto de sesión filtrado entre requests.
+- Redis, Qdrant, object storage, logs, backups y caches aplican namespace/ACL tenant. El vector search filtra ACL antes de recuperar contenido y nunca confía en metadata aportada por el usuario.
+- Outbox/dispatcher y jobs internos usan credenciales de servicio con scope mínimo; claims, métricas, retries y dead-letter permanecen tenant-scoped. Las operaciones globales requieren permiso explícito, justificación y auditoría.
+
+Pruebas negativas obligatorias con dos o más tenants: ID directo ajeno; FK cruzada; cambio de tenant en payload; filtros omitidos; búsqueda vectorial y textual; cache key collision; idempotency key colisionada; eventos/outbox y redrive; artefactos y signed URLs; backup/restore; export/delete; acceso de operador y service account. Deben ejecutarse contra PostgreSQL real y servicios de datos usados, no solo mocks.
+
+## 14. Revocación y consistencia temporal de policy
+
+Las versiones publicadas de policy y sus decisiones son inmutables. Cada decisión referencia digest/version, actor, tenant, recurso, operación y contexto relevante. La policy del snapshot permite explicar la configuración de origen, pero no constituye autorización perpetua: antes de cada efecto externo se reevalúan membresía, grants, policy vigente, approval y budget. Una revocación de identidad, tenant, tool, adapter o credencial bloquea nuevas acciones y cancela/limita trabajo activo según política; no borra decisiones pasadas ni revierte efectos externos ya aceptados.
+
+La publicación requiere revisión independiente, pruebas de allow/deny, vigencia y rollback mediante nueva versión. Los caches incluyen digest de policy y contexto de autorización; invalidación y revocación deben tener SLA probado. Fallo, conflicto o policy ausente implica deny. Estos requisitos no están implementados en el baseline.
