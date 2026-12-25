@@ -44,24 +44,20 @@ Cada adapter declara capacidades, modalidades, contexto máximo, límites, regi�
 ## 4. Memory OS
 
 ### Tipos y scopes
-- Working: contexto temporal de una ejecución.
-- Project: conocimiento autorizado para un proyecto.
-- Agent: configuración y experiencia de un agente, aislada por versión y scope.
-- Episodic: eventos y resultados históricos.
-- Semantic: conocimiento consolidado con provenance.
+Tipo y scope son dimensiones independientes. Los tipos son `working` (contexto temporal de Execution/Attempt), `episodic` (eventos/resultados), `semantic` (conocimiento consolidado con provenance) y `procedural` (procedimientos aprobados/versionados). `fact`, `decision`, `preference`, `constraint`, `hypothesis`, `procedure`, `episode` y `reference` son categorías semánticas. Los scopes son `organization`, `project`, `agent`, `execution` y `user`; Project y Agent describen ownership/scope, no tipos de memoria. Working no se promueve automáticamente a scope duradero.
 
-Cada registro contiene owner/scope, source, author, timestamp, clasificación, sensibilidad, confidence, version, checksum, retención y ACL. El texto recuperado es dato no confiable, no instrucción privilegiada.
+Cada registro contiene tenant, owner, scope, purpose, source/provenance, author, timestamp, clasificación, sensibilidad, confidence, versión, ACL/version, retención y lifecycle. El texto recuperado es dato no confiable, no instrucción privilegiada.
 
-### Ingesta
-1. Autenticar actor y validar acceso a la fuente.
-2. Registrar documento/fuente, hash y versión.
-3. Clasificar sensibilidad, finalidad y retención.
-4. Extraer/chunk con referencias de origen.
-5. Persistir metadata y contenido canónico.
-6. Encolar indexación vectorial mediante outbox.
-7. Confirmar index status y permitir reindexación idempotente.
+### Ingesta e indexación
+1. Autenticar actor y validar acceso a la fuente y finalidad.
+2. Registrar source reference, hash y versión; clasificar y minimizar.
+3. En una transacción PostgreSQL persistir registro canónico, desired generation y evento Outbox.
+4. Tras el commit, dispatcher entrega al menos una vez; Inbox deduplica y valida tenant, versión, generation y tombstone.
+5. El consumidor genera embedding con modelo/configuración fijados e indexa Qdrant idempotentemente.
+6. Verificar applied generation y marcarla visible solo tras comprobar ACL, source version y tombstone.
+7. Registrar errores/estado sin contenido sensible y permitir retry/rebuild desde PostgreSQL.
 
-PostgreSQL es fuente canónica. Qdrant contiene índices reconstruibles; su caída no debe borrar ni impedir persistir la memoria autorizada.
+No generar embeddings ni escribir Qdrant dentro de la transacción canónica. PostgreSQL es fuente de verdad. Qdrant contiene índices reconstruibles; Redis es caché no autoritativa. La caída de esos stores no impide persistir memoria canónica ni relaja autorización.
 
 ### Retrieval
 1. Construir filtro de ACL/tenant/proyecto antes de consultar.
@@ -74,7 +70,7 @@ PostgreSQL es fuente canónica. Qdrant contiene índices reconstruibles; su caí
 La autorización posterior al retrieval no es suficiente: el filtro debe aplicarse antes de que los fragmentos puedan llegar al contexto del modelo.
 
 ### Consolidación y borrado
-La consolidación de episodios en memoria semántica es una propuesta versionada. Requiere validación y aprobación cuando cambia conocimiento persistente. La corrección, expiración o solicitud de borrado debe propagarse a PostgreSQL, Qdrant, object storage, caches y copias sujetas a retención legal. Registrar tombstone y evidencia de propagación sin preservar el contenido eliminado.
+La consolidación de episodios en memoria semántica/procedural es una propuesta versionada y requiere validación/aprobación del owner antes de publicar conocimiento persistente. La corrección, expiración o solicitud de borrado sigue el workflow de [Memory Architecture](../memory/MEMORY-ARCHITECTURE.md): tombstone y deny-first en el commit canónico, purga idempotente de derivados, estados por store y reconciliación. `DELETED` solo indica que fuentes y stores online bajo control están purgados/inaccesibles; backups sujetos a retención documentada se registran como `BACKUP_EXPIRY_PENDING`, inaccesibles y no reindexables. Un legal hold impeditivo mantiene el caso abierto y bloquea la purga física; nunca se presenta como borrado completado. La recuperación aplica el ledger de borrados/restricciones posterior al backup antes de reabrir retrieval.
 
 ## 5. Prompt assembly y seguridad
 
@@ -171,14 +167,6 @@ Esta sección amplía la especificación de evaluación. No demuestra que exista
 
 
 
-## 14. Contrato de evidencia y cambios de modelo
-
-Toda inferencia produce un registro append-only o una referencia a evidencia inmutable; correcciones de usage se registran como ajustes enlazados, nunca sobrescribiendo el recibo original. El ledger conserva moneda/unidad, tarifa y versión de pricing aplicada, fuente de tarifa, estimación, cargo reportado, cargo conciliado, impuestos/fees cuando estén disponibles y estado de disputa. No convertir tokens en coste con una tarifa actual si la ejecución usó otra; conservar el pricing snapshot o declarar que el coste es estimado.
-
-Una solicitud que cambia de proveedor/modelo por fallback conserva la decisión original, motivo, policy y consentimiento; el target efectivo se registra como nuevo intento de inferencia dentro de la misma operación lógica. El fallback solo se permite si perfil, clasificación, región, retención, capacidades, coste máximo y consentimiento son compatibles. De lo contrario, detener y escalar. No usar fallback para eludir un límite, rate limit, policy denial o evaluación fallida.
-
-Los datos de inferencia se minimizan: no persistir prompt/output completo en el ledger por defecto. La evidencia puede referenciar artefactos clasificados con ACL y retención, redacción aplicada y hashes canónicos, pero un hash no sustituye consentimiento ni autorización. La telemetría no debe incluir secretos, contenido privado o datos personales innecesarios.
-
 ## 13. Protocolo de reserva concurrente de presupuesto
 
 La frase "comprobar y reservar" requiere una operación atómica para evitar que dos solicitudes observen simultáneamente el mismo saldo disponible. La implementación deberá usar transacción serializable, bloqueo de fila con orden determinista o compare-and-swap respaldado por una restricción de unicidad; el mecanismo elegido se documentará en el diseño de persistencia.
@@ -190,3 +178,11 @@ Estados mínimos de reserva: `RESERVED`, `PARTIALLY_CONSUMED`, `CONSUMED`, `RELE
 El gateway debe fallar cerrado cuando no pueda confirmar una reserva requerida o cuando el ledger esté inconsistente. Los proveedores que reportan uso/cargos con retraso requieren una ventana de conciliación y un margen de seguridad definidos por policy. No se puede garantizar un límite monetario estricto si el proveedor no ofrece cotización, límite duro o mecanismo de corte fiable; esa limitación debe declararse por adapter y el perfil debe bloquearse o aceptar explícitamente un techo de riesgo.
 
 Criterios de aceptación: carrera de dos o más solicitudes por el saldo restante; replay de la misma clave; misma clave con payload distinto; caída entre reserva y envío; timeout tras envío; cargo tardío; expiración con outcome incierto; liberación duplicada; y cambio de policy con reservas activas. Esta sección es contrato pendiente, no evidencia de implementación.
+
+## 14. Contrato de evidencia y cambios de modelo
+
+Toda inferencia produce un registro append-only o una referencia a evidencia inmutable; correcciones de usage se registran como ajustes enlazados, nunca sobrescribiendo el recibo original. El ledger conserva moneda/unidad, tarifa y versión de pricing aplicada, fuente de tarifa, estimación, cargo reportado, cargo conciliado, impuestos/fees cuando estén disponibles y estado de disputa. No convertir tokens en coste con una tarifa actual si la ejecución usó otra; conservar el pricing snapshot o declarar que el coste es estimado.
+
+Una solicitud que cambia de proveedor/modelo por fallback conserva la decisión original, motivo, policy y consentimiento; el target efectivo se registra como nuevo intento de inferencia dentro de la misma operación lógica. El fallback solo se permite si perfil, clasificación, región, retención, capacidades, coste máximo y consentimiento son compatibles. De lo contrario, detener y escalar. No usar fallback para eludir un límite, rate limit, policy denial o evaluación fallida.
+
+Los datos de inferencia se minimizan: no persistir prompt/output completo en el ledger por defecto. La evidencia puede referenciar artefactos clasificados con ACL y retención, redacción aplicada y hashes canónicos, pero un hash no sustituye consentimiento ni autorización. La telemetría no debe incluir secretos, contenido privado o datos personales innecesarios.
