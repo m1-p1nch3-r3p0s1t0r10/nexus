@@ -341,3 +341,12 @@ Se alineó API-STANDARDS como resumen y fuente de navegación al contrato amplia
 **Corrección de precisión heredada:** la inspección directa de pyproject.toml y requirements.txt confirma que Alembic sí está declarado como dependencia (>=1.13,<2.0). La brecha real es ausencia de configuración, revisiones, runner y uso operativo; el startup sigue ejecutando create_all(). Se corrigieron las afirmaciones inexactas en Deployment y Technical Stack. La dependencia declarada no prueba migraciones configuradas ni habilita promoción del backend.
 
 PR #11 continúa Draft; cambio documental solamente, sin implementación, merge, cambios en main, Production, OAuth o secretos.
+
+
+## 35. Auditoría de identidad, delegación y contexto multi-tenant — 2026-12-25
+
+La revisión de AUTHENTICATION.md, SECURITY-AND-POLICIES.md, THREAT-MODEL.md, DOMAIN-MODEL.md, contratos API/Event, backlog y trazabilidad confirma una distinción crítica: GitHub OAuth autentica el portal documental mediante allowlist, pero no autentica ni autoriza el API FastAPI. El baseline no demuestra OIDC/API auth, RBAC/ABAC, memberships, service principals, tenant middleware, policy engine ni revocación efectiva.
+
+Se ampliaron los contratos para distinguir principal humano, service principal, agent principal y delegated principal; fijar issuer+subject, audience por servicio, lifecycle de memberships/credentials, contexto server-side, delegación por intersección de permisos, revalidación en consumidores asíncronos y revocación temporal. El threat model ahora cubre issuer collision, audience confusion, context spoofing, stale authorization, credential replay y break-glass abuse. El backlog detalla el gate P0 de S01 y la matriz de trazabilidad registra FR-IAM-001–006 como planned.
+
+Hallazgos pendientes de reconciliación: los nuevos IDs FR-IAM deben incorporarse al catálogo de requisitos/capacidades y validarse contra el modelo de dominio y contratos de identidad antes de aprobar la baseline. La revisión semántica permanece abierta; no se autoriza implementación ni exposición remota. La especificación añadida no constituye evidencia de controles implementados.
