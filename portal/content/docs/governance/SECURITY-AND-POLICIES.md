@@ -80,3 +80,36 @@ Pruebas negativas obligatorias con dos o más tenants: ID directo ajeno; FK cruz
 Las versiones publicadas de policy y sus decisiones son inmutables. Cada decisión referencia digest/version, actor, tenant, recurso, operación y contexto relevante. La policy del snapshot permite explicar la configuración de origen, pero no constituye autorización perpetua: antes de cada efecto externo se reevalúan membresía, grants, policy vigente, approval y budget. Una revocación de identidad, tenant, tool, adapter o credencial bloquea nuevas acciones y cancela/limita trabajo activo según política; no borra decisiones pasadas ni revierte efectos externos ya aceptados.
 
 La publicación requiere revisión independiente, pruebas de allow/deny, vigencia y rollback mediante nueva versión. Los caches incluyen digest de policy y contexto de autorización; invalidación y revocación deben tener SLA probado. Fallo, conflicto o policy ausente implica deny. Estos requisitos no están implementados en el baseline.
+
+
+## 15. Identidad, delegación y propagación de contexto
+
+### 15.1 Principales y ciclo de vida
+Distinguir explícitamente:
+- **Human principal:** usuario autenticado por un IdP; conservar issuer + subject como identificador externo estable, no email mutable.
+- **Service principal:** workload/servicio con identidad propia, credencial rotatoria y owner responsable; nunca reutilizar una sesión humana.
+- **Agent principal:** identidad de ejecución subordinada, ligada a agente/version, Execution/Attempt y tenant; no es una identidad autenticadora autónoma.
+- **Delegated principal:** contexto acotado que conserva actor humano/servicio original y añade el agente que actúa; no eleva privilegios ni sustituye al actor.
+
+La membresía y los grants tienen estado, vigencia, emisor, alcance y motivo. El alta, suspensión, expiración y baja deben ser auditables. Una cuenta deshabilitada, una membresía revocada o una credencial expirada implica deny para nuevas operaciones. No reutilizar subject de un IdP distinto ni fusionar identidades solo por coincidencia de email.
+
+### 15.2 Sesiones, credenciales y autenticación
+El API de plataforma valida issuer, audience, firma, expiración, not-before y algoritmo permitido; rechaza tokens con claims ausentes o ambiguos. La validación de audience debe separar portal, API, workers y servicios. Rotación de claves contempla solapamiento controlado y revocación; no aceptar tokens firmados por algoritmos o claves inesperados.
+
+Las API keys, si se introducen, son secretos de servicio con hash en reposo, scopes, owner, expiración, rotación y revocación; no equivalen a identidad de usuario. Preferir credenciales de workload de corta duración. No propagar cookies o bearer tokens originales a proveedores/modelos/tools salvo delegación explícita y segura.
+
+### 15.3 Contexto de autorización firmado por el servidor
+Después de autenticar, el backend construye un contexto tipado e inmutable por request: principal, actor original, principal efectivo, tenant, memberships/grants, proyecto, scopes, clasificación, audiencia, expiración, correlation_id y policy version/digest. Los IDs proporcionados por el cliente solo seleccionan recursos; el servidor verifica ownership y membership antes de incorporarlos al contexto.
+
+En colas, eventos, tareas diferidas y llamadas entre servicios, propagar una referencia/contexto firmado o reconstruible desde almacenamiento confiable. No confiar en headers X-Tenant-*, X-User-*, claims custom sin validar, metadata de MCP ni payloads de jobs como autoridad. Cada consumidor vuelve a validar firma, audiencia, expiración, tenant y autorización vigente; el contexto propagado no congela grants revocados.
+
+### 15.4 Delegación y límites de privilegio
+La delegación define actor, agente, tenant, recurso, acción, audience, scopes, expiración, nonce y cadena de delegación. Limitar profundidad y duración; impedir ciclos y confusión de identidad. El agente solo puede ejercer la intersección de permisos del actor, su identidad de workload y policy vigente. La delegación no puede incluir admin, wildcard ni scopes que el actor no posee. Cada salto conserva actor, subject, delegated_by y on_behalf_of auditables.
+
+### 15.5 Matriz de autorización
+Aplicar autorización jerárquica y por recurso: organización → proyecto → recurso → acción. RBAC asigna roles acotados; ABAC aplica tenant, ownership, clasificación, entorno, riesgo, estado y contexto. Denegar si hay conflicto, atributo faltante, policy no disponible o relación de ownership ambigua. Separar roles de soporte/operación de los roles de cliente; el acceso break-glass exige aprobación, tiempo limitado, motivo y auditoría reforzada.
+
+### 15.6 Pruebas de identidad y contexto
+Añadir pruebas de issuer/audience incorrectos, firma/algoritmo inválido, token expirado, rotación de clave, subject duplicado entre issuers, sesión revocada, membership suspendida, service principal expirado, API key revocada, delegación más privilegiada que el actor, cadena/ciclo de delegación, tenant header falsificado, contexto cross-tenant en cola, replay de contexto expirado y revocación entre enqueue y consume. Ejecutar contra el proveedor de identidad y stores reales seleccionados; mocks solo complementan.
+
+Estos contratos son objetivos. No implican que el API FastAPI actual tenga OIDC, sesiones, service identities, RBAC/ABAC, tenant context middleware o revocación efectiva.
