@@ -118,6 +118,8 @@ La tabla de agregados de §2 identifica invariantes, no una jerarquía de objeto
 | Model | proveedor, perfil/versiones y política de uso | petición externa en curso |
 | Memory | registro canónico, scope, ACL, provenance, retención y tombstone | chunks, embeddings y caches reconstruibles |
 | Artifact | metadata/versiones, checksum, clasificación y ownership | blobs físicos gestionados por Storage Adapter |
+
+Artifact se crea como metadata/version canónica solo después de validar el objeto staged. La carga a object storage y el commit de la referencia en PostgreSQL no son una transacción distribuida: usar staging content-addressed, verificación previa, commit local de metadata/referencia y GC de huérfanos con período de gracia. La promoción conserva digest, tenant, owner, clasificación, ACL y provenance; el runtime solo propone referencias.
 | Approval | solicitud, decisión, hash aprobado, scope y consumo | ejecución del efecto aprobado |
 | Policy | versiones publicadas y decisiones evaluadas | permisos persistentes implícitos en snapshots |
 | Audit | registro append-only de auditoría | estado mutable de dominio |
