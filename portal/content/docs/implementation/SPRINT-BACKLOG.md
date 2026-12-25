@@ -31,7 +31,7 @@
 
 - Memoria canónica, scope, provenance, clasificación, retención, borrado y búsqueda.
 - Adapter vectorial opcional, reconstruible desde fuentes canónicas.
-- Aceptación: tests cross-scope, Qdrant no disponible sin pérdida, borrado de derivados y redacción.
+- Aceptación: `memory_type` separado de `scope_type`; tenant/owner/ACL/purpose/provenance/retention server-side; escritura canónica + Outbox en un commit y generación de embeddings solo post-commit; Qdrant/Redis derivados; retrieval solo source version vigente y generación completa. Borrado: tombstone/deny inmediato, purga online idempotente con evidencia por store, legal hold impeditivo mantiene caso abierto y bloquea purga física, `DELETED` distinto de `BACKUP_EXPIRY_PENDING`; restore aplica ledger antes de workers/retrieval. Pruebas reales cross-scope, Qdrant outage, update/delete/reindex races, backups y redacción.
 
 ## S06 — Native Runtime & Workers
 
@@ -130,10 +130,10 @@ Pruebas bloqueantes: dos tenants y ACL distintas; retrieval y reranking cross-sc
 #### Consistencia cross-store y recuperación de S05/S06/S07/S12
 
 - S05: escritura canónica + Outbox en una transacción; consumidores idempotentes con Inbox/event ID; versionado de fuente/generación y fencing para rechazar eventos duplicados, atrasados o stale.
-- S05: tombstone deny-first prevalece ante update, retry, backfill y reindex concurrentes; comprobar estado canónico antes y después de cada write derivado.
+- S05: tombstone deny-first prevalece ante update, retry, backfill y reindex concurrentes; comprobar estado canónico antes y después de cada write derivado. Legal hold bloquea purga física sin declarar borrado; separar `DELETE_PENDING`, estados por store, `DELETED` online y `BACKUP_EXPIRY_PENDING`.
 - S05/S10: reportar desired/applied generation y watermark; retrieval solo usa generación completa y autorizada; cache hit revalida policy/tombstone y nunca depende solo de TTL.
 - S06/S07: dispatcher con leases/fencing, backoff, checkpoint, DLQ/quarantine, redrive auditado y reconciliación de ack ambiguo; no prometer exactly-once.
-- S12: backfill/reindex con snapshot + high-water mark + catch-up + cutover fenced; restore aplica primero ledger de tombstones/revocaciones y reconstruye stores derivados antes de reabrir tráfico.
+- S12: backfill/reindex con snapshot + high-water mark + catch-up + cutover fenced; nunca servir source versions superseded/stale; restore aplica primero ledger de tombstones/revocaciones/restricciones/legal holds/retención y reconstruye stores derivados antes de reabrir tráfico; backups retenidos no se reindexan.
 - Pruebas con servicios reales seleccionados: crash entre commit/publish, ack perdido, duplicados, orden invertido, worker viejo, poison/DLQ, delete/update race, tombstone durante reindex, cache invalidation fallida, restore y backup resurrection. Métricas de lag, backlog, DLQ y propagación; umbrales aprobados con evidencia.
 
 ### Gate ampliado S09 — Tool Gateway, MCP y egress
