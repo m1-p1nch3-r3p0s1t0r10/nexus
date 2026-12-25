@@ -34,15 +34,21 @@ No debe:
 | Artifact | Salida referenciada por metadata, checksum y ACL | Versionado/inmutable |
 | Checkpoint | Estado recuperable validado por runtime | Versionado y condicionado por capacidad |
 
-Una Task puede tener varias Executions por replanificación explícita. Una Execution puede tener varios Attempts por política de retry. No sobrescribir intentos previos.
+Una Task puede tener varias Executions por replanificación explícita. Una Execution puede tener varios Attempts por política de retry. No sobrescribir intentos previos. La creación de una nueva Execution representa una nueva decisión de negocio/plan; un retry técnico crea un nuevo Attempt dentro de la misma Execution.
 
-## 3. Máquina de estados propuesta
+## 3. Máquina de estados propuesta y propiedad del estado
 
-Execution: `QUEUED → CLAIMED → STARTING → RUNNING → VALIDATING → SUCCEEDED`.
+Las máquinas de estado de Task, Execution, ExecutionAttempt y RuntimeInstance son distintas. No reutilizar un único campo `status` para representar entidades diferentes.
 
-Ramas terminales: `FAILED`, `CANCELLED`, `TIMED_OUT`, `REJECTED`, `EXPIRED`.
+- **Task:** estado de negocio gobernado exclusivamente por el Kernel. El resultado de una Execution/Attempt es evidencia de entrada; nunca cambia Task directamente. La taxonomía y transiciones de Task pertenecen al contrato de Mission/Task y deben versionarse allí.
+- **Execution (agregado durable):** `QUEUED → ACTIVE → VALIDATING → SUCCEEDED`. `ACTIVE` cubre uno o más attempts y no expone estados internos del worker. Estados no exitosos: `RETRY_WAIT` (hay retry autorizado pendiente), `FAILED` (política agotada o fallo no reintentable), `CANCELLED`, `REJECTED`, `EXPIRED` (no comenzó antes de su elegibility deadline) y `OUTCOME_UNKNOWN` (hay efecto externo sin reconciliar). `RETRY_WAIT → ACTIVE` solo mediante decisión del orquestador/Kernel según policy; no crear un attempt por el mero redelivery de un mensaje.
+- **ExecutionAttempt (historial append-only):** `PENDING → CLAIMED → STARTING → RUNNING → CANCELLING → VALIDATING → SUCCEEDED`. Ramas terminales: `FAILED`, `CANCELLED`, `TIMED_OUT`, `REJECTED`, `LOST` y `OUTCOME_UNKNOWN`. `CANCELLING` es transitorio; la cancelación no se considera completada hasta verificar la terminación o registrar un resultado incierto. Un attempt terminal nunca se reabre ni se sobrescribe.
+- **RuntimeInstance (recurso efímero):** `PROVISIONING → READY → RUNNING → STOPPING → TERMINATED`; `FAILED` y `UNKNOWN` son resultados alternos. Su estado describe el proceso/contendor, no el estado canónico de Execution ni Task.
+- **Lease/fencing:** es un registro de propiedad temporal ortogonal, no un estado de ejecución. Un lease puede expirar mientras el runtime siga vivo. Solo el fencing token vigente puede confirmar escrituras.
 
-Un intento fallido no cambia automáticamente la Task a READY. El Kernel aplica una transición autorizada según política, límite de intentos y resultado de reconciliación. La cancelación es una intención durable que debe propagarse al runtime y verificarse.
+Mapeo obligatorio: `succeeded` del runtime pasa a `VALIDATING`, nunca directamente a `SUCCEEDED` de Execution; `failed`, `cancelled`, `timed_out` y `rejected` producen el outcome correspondiente del Attempt, y la policy decide retry/estado agregado; `unknown`/`unknown_outcome` produce `OUTCOME_UNKNOWN` y bloquea retry hasta reconciliar. `EXPIRED` es una decisión del Control Plane antes de iniciar, no un resultado que el runtime pueda declarar.
+
+Un attempt fallido no cambia automáticamente la Task a READY. El Kernel aplica una transición autorizada según policy, límite de intentos y resultado de reconciliación. La cancelación es una intención durable que debe propagarse al runtime y verificarse.
 
 ## 4. Protocolo de claim y lease
 
