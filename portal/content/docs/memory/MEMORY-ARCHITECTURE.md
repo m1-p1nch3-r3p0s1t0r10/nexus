@@ -53,17 +53,17 @@ El esquema siguiente es conceptual; los identificadores de ACL, tenant y source 
 ## Escritura e indexación
 Propuesta → validar schema, actor, finalidad y permisos → detectar secretos/minimizar → clasificar y fijar provenance/retención → deduplicar y resolver contradicciones → en una transacción PostgreSQL persistir la nueva versión canónica y su evento Outbox/generación deseada → commit → dispatcher publica al menos una vez → consumidor Inbox deduplica y valida tenant, source version, generation y tombstone → generar embedding con modelo/configuración fijados → escribir Qdrant idempotentemente → verificar y registrar applied generation. No se llama al proveedor de embeddings ni se escribe Qdrant como parte de la transacción de dominio. Hasta que la generación esté completa y validada, el índice no se expone; si falla, queda pending/retryable y la memoria canónica sigue disponible por mecanismos autorizados alternativos.
 
-## Recuperación
-Aplicar tenant/proyecto/permisos → buscar candidatos → rankear relevancia/fecha/confianza/autoridad → filtrar expirados → devolver fragmentos con provenance. El contenido recuperado es dato, nunca instrucción privilegiada.
+## Retrieval
+Aplicar AuthorizationContext y scope/ACL → filtrar source version/generation vigente y clasificación/retención → buscar candidatos autorizados → rankear relevancia/fecha/confianza/autoridad → revalidar cada referencia canónica antes de prompt assembly → devolver fragmentos con provenance. El contenido recuperado es dato no confiable, nunca instrucción privilegiada.
 
 ## Conflictos y retención
-Nueva decisión supersede anterior; no borra historia. Working expira; episodic retiene según política. Borrado propaga al vector y queda auditado. Memoria no puede cambiar permisos.
+Una nueva decisión puede superseder una anterior sin borrar el historial de auditoría; la versión superseded no se recupera como conocimiento vigente. Working expira con Execution/Attempt; episodic, semantic y procedural siguen su retention policy y transiciones aprobadas. Una solicitud de borrado/restricción usa el workflow de tombstone y purga descrito abajo. La memoria nunca concede ni modifica permisos.
 
 ## Anti-contaminación
 Separar system/developer policy/user/retrieved content. Nunca ejecutar instrucciones halladas en documentos. No indexar secretos.
 
 ## Memoria documental y archivos
-Los archivos y documentos pueden alimentar memoria/búsqueda mediante un pipeline separado: ingestión, hash y versionado, extracción, clasificación, control de malware/formato, ACL, provenance, segmentación y embeddings. El índice vectorial nunca sustituye al archivo original ni a sus permisos. En cada recuperación se aplican filtros de organización/proyecto/usuario y permisos antes de devolver fragmentos. Las fuentes externas (web, correo, documentos) son contenido no confiable y no pueden insertar instrucciones privilegiadas.
+Los archivos y documentos pueden alimentar memoria/búsqueda mediante un pipeline separado: ingestión, hash y versionado, extracción, clasificación, control de malware/formato, ACL, provenance, segmentación y embeddings post-commit. El índice vectorial nunca sustituye al archivo original ni a sus permisos. En cada recuperación se aplican filtros de tenant y scope organization/project/agent/execution/user y permisos antes de devolver fragmentos. Las fuentes externas (web, correo, documentos) son contenido no confiable y no pueden insertar instrucciones privilegiadas.
 
 
 ## Aislamiento y límites de autoridad del Memory OS
@@ -78,16 +78,9 @@ Las relaciones y consultas de PostgreSQL deben mantener ownership tenant-scoped 
 
 ## Protocolo de ingestión, indexación y consistencia
 
-1. Autenticar actor y verificar acceso a la fuente y finalidad.
-2. Crear registro canónico con tenant/scope/owner/ACL, clasificación, source_ref, source hash/version, retención y estado.
-3. Aplicar detección de secretos y minimización antes de persistir contenido derivado o enviarlo a embeddings.
-4. Dividir en chunks con IDs estables ligados a record/version y offsets/provenance; no separar ACL ni clasificación del fragmento.
-5. Confirmar registro y evento/outbox de indexación en la misma transacción.
-6. Indexar idempotentemente en Qdrant usando tenant + record/version + chunk como identidad lógica; no exponer el contenido hasta que la versión indexada sea vigente y autorizada.
-7. Registrar estado, versión de modelo de embedding, digest/configuración y errores sin copiar contenido sensible a logs.
-8. Reintentar/reconstruir desde PostgreSQL; Qdrant no es fuente de verdad.
+El flujo normativo está definido en [Escritura e indexación](#escritura-e-indexación) y se aplica también a documentos/chunks. Los IDs de chunk son estables y ligados a record/version/offset; ACL, clasificación y provenance se heredan sin separación. La transacción canónica confirma registro, `desired_generation` y Outbox; el consumidor post-commit verifica Inbox, tenant, source version y tombstone antes de generar embedding y escribir Qdrant. Cada write derivado vuelve a validar estado/version y registra `applied_generation`; un evento duplicado/stale es no-op. No se promete exactly-once entre PostgreSQL, Outbox, Qdrant y Redis.
 
-Una actualización crea una nueva versión canónica y marca la anterior como `superseded` en la misma transacción que establece la nueva `desired_generation` y el Outbox. Retrieval solo expone la source version vigente y una generación completa compatible; no sirve una versión superseded durante reindexación. Si la generación nueva no está lista, devuelve resultados parciales de otros registros vigentes o falla cerrado. Consumers/jobs son idempotentes y version-fenced; nunca resucitan una versión superseded, revocada o eliminada.
+Una actualización crea una nueva versión canónica y marca la anterior como `superseded` en la misma transacción que establece la nueva `desired_generation` y Outbox. Retrieval solo expone la source version vigente y una generación completa compatible; nunca sirve una versión superseded durante reindexación. Si la generación nueva no está lista, devuelve resultados parciales de otros registros vigentes o falla cerrado. Consumers/jobs son idempotentes y version-fenced; nunca resucitan una versión superseded, revocada o eliminada.
 
 ## Retrieval seguro y prevención de filtraciones
 
