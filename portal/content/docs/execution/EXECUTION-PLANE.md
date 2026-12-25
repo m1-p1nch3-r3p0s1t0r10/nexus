@@ -183,3 +183,38 @@ El dispatcher reclama lotes mediante operación atómica y lease con fencing; re
 La política debe fijar retención, backoff, límites de reintentos, alertas, redrive, backup/restore, aislamiento tenant y procedimiento para reconciliar outcomes inciertos. Los eventos no contienen secretos ni payload completo por defecto. Tests de fallo deben demostrar atomicidad, entrega repetida segura, fencing, orden/gaps, deduplicación, DLQ, redrive y recuperación.
 
 El estado implementado del baseline se describe en Implementation Status: DomainEvent relacional en comandos seleccionados, sin Outbox, dispatcher, cola ni consumidor demostrados. Este apartado define el objetivo; no eleva FR-GOV-001 ni API/event contracts de partial.
+
+
+## 16. Cancelación concurrente y resultado tardío
+
+La cancelación es un comando del Control Plane, no una señal que el runtime pueda declarar por sí mismo. El Kernel valida actor, tenant, ownership, versión esperada y estado; registra la intención con una transición compare-and-swap sobre el agregado Task/Execution y emite el evento canónico en la misma transacción. La aceptación del comando significa "cancelación solicitada", no que el proceso o los efectos externos ya hayan cesado.
+
+Protocolo:
+1. Persistir `cancel_requested_at`, actor, motivo tipado, deadline, versión del agregado y correlation ID. La operación es idempotente por command/idempotency key; repetición idéntica devuelve el mismo resultado.
+2. Invalidar nuevas claims/starts y nuevas operaciones facturables o externas para el scope cancelado. El fencing vigente se incrementa o revoca en el punto de autoridad antes de permitir que otro worker actúe.
+3. Enviar cancelación cooperativa al RuntimeInstance con deadline. Si no confirma, aplicar terminación forzada según policy y capacidad del adapter. El proceso se considera detenido solo con evidencia de terminación; timeout/desconexión deja estado incierto.
+4. Revocar grants y credenciales efímeras vinculadas a Attempt; impedir nuevas invocaciones y limpiar recursos temporales según política.
+5. Reconciliar cada operación externa en vuelo. No asumir que cancelar el proceso revierte una escritura, pago, mensaje o llamada ya aceptada por el proveedor.
+6. Un resultado tardío con fencing obsoleto no puede mutar Task/Execution ni producir efectos adicionales. Se conserva como observación auditada; si contradice el estado conocido o implica un efecto posiblemente realizado, se abre reconciliación.
+7. La transición final a `cancelled` exige confirmar terminación o clasificar explícitamente los recursos/efectos pendientes y aplicar la política de cierre. Si el outcome externo sigue incierto, mantener `OUTCOME_UNKNOWN`/reconciliation-required en el Attempt y no declarar éxito de cancelación integral.
+
+La carrera entre cancel y complete se resuelve por una única transición canónica con versión esperada: gana el primer commit válido; el perdedor vuelve a leer estado y no sobrescribe el resultado. Si completion se confirmó antes de cancel, la cancelación responde como demasiado tarde/no aplicable; si cancel se confirmó primero, completion tardía no se acepta sin reconciliación y decisión explícita del Kernel. No existe "cancel wins" retroactivo después de un commit terminal.
+
+Tests obligatorios: cancel/cancel duplicado; cancel vs complete simultáneos; lease expirado y worker antiguo; cancel durante start y durante tool/provider call; runtime que ignora cancel; stream desconectado; resultado tardío con fencing viejo; credencial revocada; proveedor acepta antes de timeout; cancelación tras efecto irreversible; recuperación tras reinicio. Contrato objetivo; no implica que el baseline disponga de cancel endpoint, worker, lease, runtime o revocación.
+
+## 17. Versionado y consistencia de decisiones de policy
+
+Toda decisión de policy es inmutable y referencia una versión publicada exacta, su digest, motor/versión de evaluación, contexto normalizado, identidad del actor/servicio, tenant/project/resource, operación, scopes, clasificación, riesgo, budget y resultado (allow/approval_required/deny). El contexto debe ser mínimo y redactado; la decisión no almacena secretos ni payload sensible completo.
+
+La policy efectiva se resuelve por jerarquía y precedencia explícita (organización → proyecto → misión/agente → recurso/operación). Una policy descendiente puede restringir, nunca ampliar un permiso o límite impuesto por un ancestro. Conflictos o ausencia de una policy obligatoria fallan cerrados. No se permite que una etiqueta mutable sustituya el ID/digest de versión.
+
+Semántica temporal:
+- La creación de Execution fija las policy versions y decisiones relevantes para reproducibilidad; esto no congela autorizaciones futuras.
+- Cada efecto sensible vuelve a autorizarse en el punto de enforcement con policy vigente, identidad/grants vigentes y contexto actual (TOCTOU). Se conservan tanto la policy fijada al snapshot como la policy evaluada al ejecutar.
+- Revocación, cambio de membresía, cambio de clasificación o incidente de seguridad puede invalidar grants/aprobaciones pendientes y bloquear una Execution activa. Un cambio de policy no reescribe decisiones históricas.
+- Una aprobación solo sirve para el hash, destino, scopes y policy version ligados. Si cambia cualquier dimensión material o la policy exige revalidación, debe obtenerse una nueva aprobación.
+- Para acciones ya aceptadas por un proveedor, un cambio posterior de policy no revierte el efecto; abre el flujo de compensación/reconciliación aplicable.
+
+Publicación de policy requiere autor, revisor independiente, motivo, diff, pruebas positivas/negativas, compatibilidad, fecha de vigencia y mecanismo de rollback. El rollback publica una nueva versión que referencia la anterior; nunca altera ni borra versiones históricas. Cachear decisiones solo con clave que incluya policy digest, identidad, tenant, recurso, operación y atributos relevantes; revocaciones invalidan cache/grants de forma acotada y verificable.
+
+Criterios: policy ancestor restrictiva; conflicto deny/allow; ausencia de policy; cambio durante Execution; revocación de membership/grant; aprobación ligada a versión antigua; cache stale; rollback; re-evaluación concurrente; auditoría y replay. Contrato objetivo, no Policy Engine implementado.
