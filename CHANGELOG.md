@@ -1,3 +1,11 @@
+## 2026-12-24 — Contratos de Outbox y recuperación de eventos
+
+- Especificado el commit atómico de agregado + DomainEvent + OutboxMessage; separado de la publicación asíncrona y de los efectos del consumidor.
+- Añadidos estados de Outbox, claim/lease/fencing, ack ambiguo, entrega at-least-once, orden por agregado, Inbox/deduplicación y tratamiento de poison messages.
+- Definidos redrive autorizado, retención, backup/restore, aislamiento tenant, métricas y pruebas de fallo/concurrencia.
+- Separados los eventos observacionales del Runtime stream de DomainEvents confirmados y mensajes Outbox; secuencia monotónica por Attempt.
+- Reabierta revisión semántica de API/Event Contracts. Baseline sigue sin Outbox/dispatcher/consumidores demostrados; requisitos permanecen partial/planned según trazabilidad. Cambio documental; PR #11 Draft.
+
 ## 2026-12-24 — Snapshots inmutables y reservas presupuestarias
 
 - Aclarada la identidad: una Execution durable puede contener múltiples Attempts append-only; no se crea una Execution por retry técnico.
