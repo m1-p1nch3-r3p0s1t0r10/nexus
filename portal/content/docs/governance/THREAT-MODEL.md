@@ -90,3 +90,19 @@ El baseline aún no demuestra OIDC, RBAC/ABAC efectivo, tenant isolation, sandbo
 
 ### 8.1 Reglas de respuesta
 Un incidente debe poder detener nuevas claims, cancelar runtimes activos, revocar credenciales efímeras, suspender un adapter/conector, preservar historial y artefactos autorizados y reconciliar efectos externos inciertos. La recuperación no debe borrar evidencia ni marcar como fallida una operación cuyo efecto externo todavía se desconoce.
+
+
+## 9. Amenazas de cancelación, aislamiento y policy temporal
+
+| Escenario | Impacto | Controles requeridos | Evidencia |
+|---|---|---|---|
+| Cancel y complete compiten | Estado terminal contradictorio o efecto duplicado | CAS/versionado de agregado, fencing, resultado tardío no autoritativo | Tests concurrentes cancel/complete |
+| Runtime ignora cancel o pierde stream | Proceso/credencial sigue activo | Deadline, terminate, revocación de grants, inspección y reconciliación | Tests de runtime colgado/desconectado |
+| Worker obsoleto publica después de cancel | Corrupción de estado y efectos | Fencing comprobado en cada commit y gateway; no solo lease local | Test de fencing tardío |
+| Tenant ID manipulado o FK cruzada | Exposición/modificación cross-tenant | Identidad server-side, FK compuesta, filtros obligatorios y RLS defensivo | Suite negativa multi-tenant en PostgreSQL |
+| Cache/vector/outbox omite tenant | Fuga indirecta o redrive indebido | Namespace/ACL, claves tenant-scoped, filtros previos y service scopes | Tests cross-tenant en cada store |
+| Policy cambia durante ejecución | Acción con permiso obsoleto | Snapshot para provenance y reautorización vigente por efecto | Test de revocación/cambio concurrente |
+| Cache de policy queda obsoleta | Acción permitida tras revocación | Cache key por digest/contexto e invalidación verificable | Test de revocación y SLA |
+| Aprobación antigua se reutiliza | Acción fuera de consentimiento | Hash/destino/scope/policy version y expiración | Replay con policy version antigua |
+
+La respuesta a incidentes debe poder detener nuevas claims, invalidar fencing, revocar credenciales, cancelar runtimes y bloquear gateways sin borrar el historial. Si el estado de un efecto externo no puede conocerse, preservar `OUTCOME_UNKNOWN` y reconciliar antes de retry o cierre. La recuperación de datos no debe restaurar grants o credenciales revocados ni reactivar leases/caches de policy obsoletos.
