@@ -82,7 +82,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`product/PRODUCT-OPERATING-MODEL.md`](../product/PRODUCT-OPERATING-MODEL.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`quality/AGENT-EVALUATION-AND-QUALITY.md`](../quality/AGENT-EVALUATION-AND-QUALITY.md) | Quality & Requirements | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md`](../reference/HERMES-INSPIRED-ASSISTANT-CAPABILITIES.md) | Architecture & Research | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`requirements/NONFUNCTIONAL-REQUIREMENTS.md`](../requirements/NONFUNCTIONAL-REQUIREMENTS.md) | Quality & Requirements | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`templates/ADR.template.md`](../templates/ADR.template.md) | Document Owner of the target artifact | Template | Revisión focalizada cerrada | 2026-12-22 |
@@ -147,3 +147,8 @@ Se alinearon `RELIABILITY-AND-RECOVERY.md`, `REQUIREMENT-TRACEABILITY.md` y `SPR
 ## Actualización de revisión — 2026-12-25 (snapshot y artefactos)
 
 Se alinearon `EXECUTION-PLANE.md`, `AGENT-RUNTIME-CONTRACTS.md`, `DOMAIN-MODEL.md`, `REQUIREMENT-TRACEABILITY.md` y `SPRINT-BACKLOG.md`: captura optimista de referencias inmutables/aggregate versions sin transacción distribuida; staging y promoción server-side de artefactos; GC seguro de blobs huérfanos; rechazo de referencias de runtime no verificadas. Los criterios afectados permanecen en revisión semántica en curso. No se afirma implementación de snapshots, Storage Adapter ni GC.
+
+
+## Actualización de revisión — 2026-12-25 (Model Gateway y evaluación)
+
+Se reabrió la revisión semántica de `quality/AGENT-EVALUATION-AND-QUALITY.md` y se actualizaron `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md` y `implementation/SPRINT-BACKLOG.md`. Alcance: provenance diferenciada, identidad exacta de modelo/deployment, conformance de capabilities, conciliación de usage/cost, holdout sellado, integridad de jueces, validez estadística y rollback. No equivale a cierre integral ni a implementación.
