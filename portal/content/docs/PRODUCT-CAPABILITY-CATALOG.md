@@ -194,3 +194,10 @@ No invertir primero en editor visual, marketplace público, multiagente universa
 - Transferencia de estado y decodificación especulativa solo tras conformidad y paridad por combinación.
 - Fallback explícito, auditoría y ruta directa alternativa; el compositor debe poder retirarse sin migrar el dominio.
 - NeuralSplice es candidato de evaluación, no tecnología adoptada ni capacidad implementada.
+
+
+## 23. Contratos de identidad y delegación
+
+La capacidad Identity & Authorization incluye principals humanos, de servicio, agente y delegados; issuer+subject; audience por servicio; lifecycle de memberships y credenciales; contexto server-side; RBAC + ABAC; ownership por recurso; delegación con privilegio limitado; revocación y revalidación en procesos asíncronos.
+
+**Criterio de aceptación:** pruebas negativas de token, audience, issuer, tenant spoofing, IDOR/BOLA, service credential revocada, escalamiento por delegación, contexto expirado y revocación entre enqueue/consume. La autenticación OAuth del portal documental es un dominio separado y no satisface la identidad del API de plataforma.
