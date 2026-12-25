@@ -37,7 +37,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`agents/AGENT-SYSTEM.md`](../agents/AGENT-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`agents/SKILLS-SYSTEM.md`](../agents/SKILLS-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`api/API-STANDARDS.md`](../api/API-STANDARDS.md) | API & Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`architecture/ADRS.md`](../architecture/ADRS.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`architecture/ARCHITECTURE-INVARIANTS.md`](../architecture/ARCHITECTURE-INVARIANTS.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
