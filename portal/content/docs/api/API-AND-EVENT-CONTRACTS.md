@@ -86,3 +86,95 @@ La recuperación incluye reclaim de leases vencidos, fencing de publishers obsol
 Medir backlog/edad máxima, throughput, retries, dead-letter, lease expirations, publish latency, gaps por agregado y lag por consumidor. Correlacionar message/event/aggregate/tenant IDs sin exponer payload sensible.
 
 Tests mínimos: rollback entre mutación/event/outbox; commit seguido de caída antes de publicar; destino acepta pero ACK se pierde; dispatcher duplicado y lease expirado; worker antiguo intenta confirmar; N+1 antes de N; consumidor recibe duplicados/reordenados/gaps; mismo event_id con payload distinto; poison message y redrive autorizado; restore/replay; aislamiento cross-tenant. Estos criterios son objetivos contractuales, no evidencia de Outbox, dispatcher, broker, Inbox ni entrega implementados.
+
+
+## 11. Versionado, compatibilidad y ciclo de vida de contratos HTTP
+
+### 11.1 Versiones y reglas de cambio
+
+- La versión mayor pública se expresa en el path (/api/v1). La versión del documento/OpenAPI y la versión del producto no sustituyen la versión del contrato HTTP.
+- Un cambio es incompatible si elimina o renombra campos/rutas, cambia tipos o unidades, estrecha validaciones, altera códigos/semántica de errores, cambia ordenación/paginación o modifica efectos/estados observables. Requiere nueva versión mayor o endpoint nuevo.
+- Cambios aditivos son compatibles solo si los clientes toleran campos desconocidos y no dependen del orden de propiedades. No convertir un campo opcional en obligatorio ni cambiar silenciosamente defaults.
+- Las respuestas conservan semántica dentro de una versión mayor. Los campos deprecados permanecen funcionales durante la ventana publicada.
+- No reutilizar identificadores, enums ni significados retirados. Los enums extensibles requieren que clientes manejen valores desconocidos de forma segura; si no pueden, el contrato fija el conjunto cerrado y versiona cambios.
+- Cada release publica OpenAPI versionado, changelog, fecha de disponibilidad, ventana de soporte, fecha de sunset y guía de migración. La política de soporte (versiones simultáneas y duración) debe aprobarse y publicarse; este estándar no inventa una duración global.
+
+### 11.2 Deprecación y retirada
+
+La deprecación requiere owner, motivo, consumidores conocidos, alternativa, fecha de anuncio, fecha mínima de retirada, métricas de uso y plan de migración. Cuando aplique, enviar los headers Deprecation y Sunset y enlazar documentación de migración. Retirar solo tras cumplir la ventana aprobada, comunicar a consumidores afectados y comprobar telemetría de uso. Una vulnerabilidad crítica puede exigir retirada acelerada mediante proceso de incidente, con justificación y comunicación auditables.
+
+### 11.3 OpenAPI y control de cambios
+
+OpenAPI es artefacto generado desde la versión concreta de la aplicación, no una especificación manual divergente. CI debe:
+1. generar y validar OpenAPI desde build reproducible;
+2. detectar cambios incompatibles frente al artefacto de la versión base;
+3. exigir aprobación de API owner para excepciones/version bump;
+4. validar schemas y ejemplos válidos/ inválidos;
+5. ejecutar pruebas provider y consumer contract;
+6. publicar el artefacto junto al commit/release y checksum.
+
+La documentación objetivo no reemplaza el OpenAPI observado. Ningún endpoint futuro se anuncia como disponible hasta existir en el artefacto del release.
+
+## 12. Paginación, filtros y orden determinista
+
+- Las colecciones grandes usan cursor opaco, no offsets crecientes como mecanismo primario.
+- El orden debe ser explícito, estable y total: incluir un desempate único e inmutable (por ejemplo, ID) para evitar duplicados u omisiones entre páginas.
+- El cursor queda ligado a tenant/actor autorizado, filtros normalizados, orden, versión de consulta y, cuando se requiera consistencia, snapshot/watermark. No puede reutilizarse con otro ámbito o query.
+- El cursor no revela SQL, claves internas ni datos sensibles; debe ser firmado o protegido contra manipulación, validado y tener expiración definida por policy.
+- limit tiene default y máximo publicados por endpoint; valores fuera de rango se rechazan o normalizan según contrato, nunca de forma silenciosa e inconsistente.
+- La respuesta de colección define items, next_cursor y has_more (o un envelope equivalente único); no prometer total count si su cálculo es costoso o inconsistente.
+- Filtros y sort fields usan allowlists por endpoint. Fechas usan UTC e intervalos explícitos; no concatenar filtros del cliente en SQL.
+- Pruebas cubren inserciones concurrentes, borrados, empates de sort, cursor expirado/manipulado y aislamiento tenant.
+
+## 13. Semántica de comandos, concurrencia y reintentos
+
+- GET, HEAD y OPTIONS no producen efectos de dominio. Los comandos usan método/ruta documentados y no se ocultan mutaciones en lecturas.
+- PUT representa reemplazo completo idempotente del recurso según contrato; PATCH representa modificación parcial. Debe distinguirse campo omitido, null explícito y valor vacío. La semántica de arrays (reemplazo, merge o append) se define por campo.
+- Transiciones de estado son comandos explícitos del Kernel; no se permiten escrituras directas de estado mediante PATCH genérico.
+- Para recursos versionados, ETag/If-Match o expected_version implementa concurrencia optimista. Versión obsoleta produce 412 Precondition Failed si se usa HTTP conditional request, o 409 Conflict si el contrato usa conflicto de dominio; no mezclar ambas semánticas.
+- Reintentar automáticamente solo métodos/operaciones idempotentes o comandos con clave idempotente válida. Para timeout tras envío, el cliente trata el resultado como incierto y consulta/reconcilia antes de crear otro comando.
+- El servidor documenta límites de request, timeout, tamaño de payload, frecuencia y concurrencia por endpoint/plan. Los valores son configuración versionada y visible, no constantes supuestas por clientes.
+
+## 14. Idempotency-Key: alcance y persistencia
+
+La clave se exige en comandos no naturalmente idempotentes y se acepta opcionalmente en otros comandos cuando el contrato lo permita. Su registro persistente contiene principal/tenant, operación, recurso objetivo, key hash, hash canónico del request, estado, resultado/status replayable, timestamps y vencimiento.
+
+- El scope incluye actor autenticado, tenant, método/operación y recurso; una clave no se comparte entre tenants ni endpoints.
+- La reserva es atómica antes del efecto. Dos requests concurrentes con la misma clave y mismo hash producen un solo efecto; el segundo espera o recibe conflicto/en-progreso con instrucción de reintento documentada.
+- La misma clave con distinto hash produce 409 y alerta de uso incorrecto.
+- Los replays devuelven el resultado original de forma segura, respetando autorización vigente para consultar el resultado. No filtrar cuerpos sensibles a otro actor.
+- Retención supera la ventana máxima de reintentos y reconciliación definida para la operación; no se purga una clave mientras exista un efecto externo incierto.
+- Los estados terminales, errores retryable y expiración tienen reglas explícitas. La expiración no autoriza repetir un efecto externo cuyo resultado no se haya reconciliado.
+- Idempotencia de API no implica exactly-once en proveedores externos; cada adapter define su clave/reconciliación o bloquea retry ante OUTCOME_UNKNOWN.
+
+## 15. Errores, rate limits y operación del cliente
+
+El envelope de error usa nombres estables y campos tipados. code es una taxonomía legible por máquina, no texto libre; message es saneado y no debe ser parseado por clientes. details solo contiene campos permitidos por schema y nunca stack traces, SQL, tokens o datos de otros tenants.
+
+- 400: sintaxis/encoding/request envelope inválido.
+- 401: autenticación ausente o inválida; incluir WWW-Authenticate cuando aplique.
+- 403: autenticado pero no autorizado.
+- 404: inexistente o no visible, según política anti-enumeración.
+- 409: conflicto de dominio, idempotency-key reutilizada con otro hash o transición incompatible.
+- 412: precondición HTTP (If-Match) no satisfecha.
+- 413: payload demasiado grande.
+- 415: media type no soportado.
+- 422: contenido válido sintácticamente pero inválido contra schema/regla de dominio.
+- 429: cuota/rate limit; incluir Retry-After cuando exista una ventana de reintento segura.
+- 5xx: fallo no atribuible al request; respuesta con correlation_id y retryable veraz.
+
+Los límites se aplican por actor/tenant, credencial, endpoint y coste/riesgo cuando corresponda; no confiar en IP como única identidad. Documentar headers de cuota cuando estén habilitados. El cliente respeta Retry-After, usa backoff con jitter y no reintenta comandos no idempotentes sin clave/reconciliación.
+
+## 16. Correlación, trazabilidad y privacidad
+
+X-Correlation-ID se valida por longitud/charset y se genera si falta; nunca se usa como identidad o autorización. Se propaga a logs, spans, eventos y llamadas downstream. traceparent se acepta según W3C Trace Context y se sanea; no debe transportar secretos ni PII.
+
+Logs y errores registran actor/tenant/resource IDs seudónimos cuando sea posible, ruta template, versión de contrato, status, latency y correlation/trace IDs. No registrar Authorization, cookies, API keys, Idempotency-Key en claro, prompts privados, payloads completos ni documentos sensibles. La retención y acceso a telemetría siguen las políticas de privacidad y auditoría.
+
+## 17. Seguridad del contrato y pruebas de conformidad
+
+Cada endpoint declara autenticación requerida, scopes/acciones, ownership y reglas tenant, clasificación de datos, límites, idempotencia, concurrencia, códigos de error, efectos secundarios y política de retry. Las rutas administrativas y de soporte tienen autorización separada y auditoría.
+
+Suite mínima: schema fuzzing y límites; mass assignment; IDOR/BOLA y cross-tenant; replay; concurrencia; idempotency collision; ETag stale; cursor tampering/expiry; rate limit; error redaction; deprecation headers; compatibilidad N/N-1; contract tests con consumidor; OpenAPI diff. Las pruebas deben ejecutarse contra la implementación y stores reales pertinentes, no solo mocks.
+
+Estos apartados son contratos objetivo. El inventario API Contracts — baseline, el OpenAPI de la aplicación ejecutada y IMPLEMENTATION-STATUS.md siguen siendo la fuente para determinar qué está disponible hoy.
