@@ -265,3 +265,12 @@ La revisión cruzada de `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.m
 Se separaron las filas de approvals y Tool Gateway, y se documentó explícitamente la secuencia: autorización base P0 primero; enforcement integrado de tools/MCP en S09 después; ninguna herramienta con efectos externos antes de ambos controles. Los requisitos permanecen `planned`; no se ha demostrado implementación ni cierre de sprint. La revisión semántica de arquitectura, contratos y criterios de aceptación continúa abierta.
 
 El HEAD `090a76899a3966dda5a2c336a7ac204a6dbb656a` completó NEXUS CI (auditoría documental, portal Next.js y pruebas FastAPI) y sincronización Preview con `success`; el deployment `dpl_DAiNvFgqPn4CJup39Ce5FBgaEXJb` llegó a `READY`. El alias Preview estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` se reasignó y verificó contra ese deployment. Esto solo valida el HEAD anterior; los commits documentales de esta sección deberán pasar sus propios checks. No se modificó Production, no se cambió OAuth ni secretos, y PR #11 permanece Draft.
+
+
+## 27. Reconciliación de prioridades P0 y secuencia de ejecución — 2026-12-24
+
+La revisión cruzada de `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `ROADMAP.md`, `SPRINT-BACKLOG.md` y `REFERENCE-ARCHITECTURE.md` detectó que FR-EXE-001–004 se agrupaban como una sola entrega S06/S08 pese a cubrir snapshots de Execution, provenance de inferencia, budgets y eventos. La clasificación P0 podía interpretarse erróneamente como ejecución activa desde S01 o, en sentido contrario, como permiso para aplazar controles hasta después de habilitar workers.
+
+Se desglosó la trazabilidad por requisito y se aclaró que P0 es un gate obligatorio previo a habilitar la capacidad, no una promesa de entrega íntegra en S01. S06 entrega primero el modelo canónico y snapshots sin workers; S08 aporta provenance y enforcement de budgets de inferencia; S06/S07 distinguen eventos de ciclo de vida de la entrega durable outbox/dispatcher. Los workers y sandbox permanecen P1 y bloqueados por los controles P0 aplicables. Los requisitos continúan `planned`; no se acredita implementación ni aprobación de arquitectura.
+
+Esta corrección es documental. No cambia prioridades aprobadas, no inicia ejecución, no altera Production, OAuth ni secretos. Los cambios deben superar CI y Preview en su propio HEAD; PR #11 permanece Draft.
