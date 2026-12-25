@@ -97,3 +97,17 @@ Estos criterios amplían requisitos existentes; no crean capacidades implementad
 | FR-IAM-006 | Revocation / S01/S09/S12 | planned | Revocación de sesión, membership, service credential y delegación bloquea nuevas acciones; cache invalidation y ventanas medidas. |
 
 Estos identificadores formalizan criterios de aceptación documentales; no afirman que existan entidades IAM, middleware, OIDC del API o enforcement implementado. Deben reconciliarse con Product Requirements y Capability Catalog antes de aprobar baseline de requisitos.
+
+
+## Trazabilidad adicional — Memory OS, privacidad y datos derivados
+
+| Requisito | Dominio / sprint | Estado observado | Criterio de aceptación |
+|---|---|---|---|
+| FR-MEM-005 | Memory authorization / S01-S05 | planned | ACL/tenant/scope aplicada antes de retrieval y revalidada por fragmento antes de prompt assembly; tests reales cross-tenant y revocación TOCTOU. |
+| FR-MEM-006 | Memory provenance / S05 | planned | Lineage source→chunk→embedding/cache/export con source version/hash, owner, classification, purpose y retention; cada derivado localizable. |
+| FR-MEM-007 | Erasure / S05-S12 | planned | Tombstone deny-first, purga idempotente en stores/derivados, estado pending ante fallos y evidencia por store; no declarar completado con purga parcial. |
+| FR-MEM-008 | Recovery / S05/S12 | planned | Restore/reindex aplica ledger de borrados posterior al backup antes de reabrir consultas; pruebas anti-resurrection. |
+| FR-MEM-009 | Cache isolation / S05/S10 | planned | Cache key incluye tenant/scope/ACL/policy/source version; cada hit revalida; cero reuse cross-scope. |
+| FR-MEM-010 | Classification / S05/S08/S10 | planned | Embeddings/evaluation heredan clasificación; secret scanning, minimización y provider policy; no envío externo no autorizado. |
+
+La matriz existente FR-MEM/FR-GOV-005 se desglosa para distinguir persistencia textual parcial, autorización de retrieval, provenance, borrado distribuido, restauración y cache. El baseline no demuestra los requisitos nuevos ni habilita retrieval vectorial.
