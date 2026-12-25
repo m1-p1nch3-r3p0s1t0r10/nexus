@@ -152,3 +152,8 @@ Se alinearon `EXECUTION-PLANE.md`, `AGENT-RUNTIME-CONTRACTS.md`, `DOMAIN-MODEL.m
 ## Actualización de revisión — 2026-12-25 (Model Gateway y evaluación)
 
 Se reabrió la revisión semántica de `quality/AGENT-EVALUATION-AND-QUALITY.md` y se actualizaron `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md` y `implementation/SPRINT-BACKLOG.md`. Alcance: provenance diferenciada, identidad exacta de modelo/deployment, conformance de capabilities, conciliación de usage/cost, holdout sellado, integridad de jueces, validez estadística y rollback. No equivale a cierre integral ni a implementación.
+
+
+## Actualización de revisión — 2026-12-25 (Memory OS cross-store y borrado)
+
+Se alinearon `memory/MEMORY-ARCHITECTURE.md`, `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `product/DATA-GOVERNANCE-AND-PRIVACY.md`, `operations/RELIABILITY-AND-RECOVERY.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `implementation/SPRINT-BACKLOG.md` e `IMPLEMENTATION-STATUS.md`. La revisión semántica de los documentos afectados permanece en curso. Los cambios no demuestran Outbox, ACL, embeddings, Qdrant retrieval, cache, tombstones, purge workers ni recovery implementados.
