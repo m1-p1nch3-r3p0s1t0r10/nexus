@@ -2,6 +2,13 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Snapshot reproducible y artefactos confiables
+
+- Definida captura optimista de snapshots entre agregados independientes, con aggregate-version fencing y commit local de Execution.
+- Definido staging tenant-scoped y promoción server-side de artifact_refs; GC seguro de blobs huérfanos.
+- Endurecido el cierre de cancelación: incertidumbre externa mantiene OUTCOME_UNKNOWN; clasificación administrativa no equivale a reconciliación.
+- Especificación objetivo; no implica snapshots, Storage Adapter, runtime ni GC implementados.
+
 ## 2026-12-25 — Alineación de cancelación y recuperación
 
 - Alineados Execution Plane, Reliability, Traceability y Sprint Backlog: Task `cancellation_requested`, Execution `CANCELLATION_REQUESTED`, Attempt `CANCELLING`.
