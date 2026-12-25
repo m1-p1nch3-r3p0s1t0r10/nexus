@@ -159,3 +159,13 @@ Los requisitos son gates previos a exposición remota. Su prioridad exacta y rep
 - FR-MEM-013 P1: watermarks desired/applied, freshness observable y cutover de reindex seguro mediante snapshot/high-water mark/catch-up; SLO numéricos pendientes de medición y aprobación.
 
 Los gates P0 de autorización y aislamiento deben estar verificados antes de habilitar memoria multi-tenant o acceso remoto. La recuperación semántica P1 no puede habilitarse antes de los filtros ACL y las pruebas negativas de FR-MEM-005/006. Todos los requisitos permanecen planned hasta evidencia ejecutable.
+
+### Tool, MCP y egress security
+- **FR-TOL-008 P0:** cada Tool/MCP invocation conserva actor original, workload principal, principal efectivo y cadena de delegación autenticada; scopes efectivos son la intersección de grants y se revalidan antes del efecto.
+- **FR-TOL-009 P0:** registrar servidores MCP y tools con identidad de servidor, endpoint/transport aprobado, owner, versiones inmutables, digest de manifests/schemas, capacidades declaradas, estado de revisión y revocación; el descubrimiento no concede autorización.
+- **FR-TOL-010 P0:** toda salida de red de runtime/tools/adapters atraviesa egress deny-by-default; bloquear SSRF, rangos privados/link-local/metadata, DNS rebinding, redirects y puertos/protocolos no autorizados mediante validación por conexión.
+- **FR-TOL-011 P1:** clasificar/proteger datos y provenance en inputs/outputs/artefactos; tratar outputs como no confiables; impedir prompt injection, secret leakage y transferencia a destinos/proveedores no autorizados.
+- **FR-TOL-012 P1:** verificar integridad/provenance de artefactos, manifests, schemas, imágenes y dependencias; fijar versiones por ejecución y disponer de suspensión/kill switch y revocación.
+- **FR-SEC-013 P0/P1:** sandbox de tools con aislamiento de proceso/filesystem/red y límites duros de CPU, memoria, disco y tiempo; sin host mounts, Docker socket ni credenciales globales. P0 para cualquier capacidad remota/externa de riesgo; despliegue funcional según S06/S09/S12.
+
+Los requisitos no afirman soporte de un mecanismo concreto de firma o sandbox. Cuando una firma verificable no esté disponible, registrar la limitación y restringir el trust level y entorno.
