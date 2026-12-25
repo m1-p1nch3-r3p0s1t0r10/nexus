@@ -1,3 +1,9 @@
+## 2026-12-24 — Reconciliación de ejecución P0/P1
+
+- Desglosada la trazabilidad de FR-EXE-001–004: Execution/snapshots (S06), provenance de proveedor/modelo (S08), budgets aplicables (S01/S06/S08) y eventos de ciclo de vida/outbox (S06/S07).
+- Aclarado que P0 es un gate previo a habilitar la capacidad, no ejecución autónoma en S01. El modelo canónico se entrega antes de workers; workers/sandbox siguen P1 y bloqueados por controles P0.
+- Requisitos siguen `planned`. Cambio solo documental; requiere CI/Preview propios. Sin cambios en Production, OAuth o secretos; PR #11 sigue Draft.
+
 ## 2026-12-24 — Trazabilidad de autorización y Preview
 
 - Separada la autorización server-side P0 de S01 (`FR-TOL-003`, `FR-POL-001`, `CAP-009`) del enforcement integrado en Tool Gateway P1 de S09 (`FR-TOL-007`); approvals quedan como fila independiente. Todos siguen `planned`.
