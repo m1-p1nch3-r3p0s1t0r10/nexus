@@ -142,3 +142,8 @@ La evidencia del código sigue limitada a Mission/Task/TaskDependency y transici
 ## Actualización de revisión — 2026-12-25 (cancelación y recuperación)
 
 Se alinearon `RELIABILITY-AND-RECOVERY.md`, `REQUIREMENT-TRACEABILITY.md` y `SPRINT-BACKLOG.md` con la máquina de estados de `EXECUTION-PLANE.md`: Task `cancellation_requested`, Execution `CANCELLATION_REQUESTED`, Attempt `CANCELLING`; `CANCELLED` requiere terminación verificada y reconciliación, y la incertidumbre conserva `OUTCOME_UNKNOWN`. Las filas afectadas permanecen en revisión semántica en curso. No se marca ningún requisito como implementado; PR #11 sigue Draft y los cambios esperan CI/Preview del nuevo HEAD.
+
+
+## Actualización de revisión — 2026-12-25 (snapshot y artefactos)
+
+Se alinearon `EXECUTION-PLANE.md`, `AGENT-RUNTIME-CONTRACTS.md`, `DOMAIN-MODEL.md`, `REQUIREMENT-TRACEABILITY.md` y `SPRINT-BACKLOG.md`: captura optimista de referencias inmutables/aggregate versions sin transacción distribuida; staging y promoción server-side de artefactos; GC seguro de blobs huérfanos; rechazo de referencias de runtime no verificadas. Los criterios afectados permanecen en revisión semántica en curso. No se afirma implementación de snapshots, Storage Adapter ni GC.
