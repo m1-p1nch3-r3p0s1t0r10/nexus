@@ -78,7 +78,7 @@ Estas filas no alteran el estado de implementación ni añaden un sprint al road
 
 | Requisito relacionado | Sprint | Estado | Criterio adicional de aceptación |
 |---|---:|---|---|
-| FR-EXE-007/008 + FR-EXE-009/010 | S06/S07 | `planned` | CancelTask CAS sobre Task y CancelExecution CAS por Execution; coordinador durable idempotente vía Outbox/Inbox, estado Task cancellation_requested, cierre solo tras reconciliar todas las Executions, fencing, revocación de grants y efectos externos; pruebas de caída entre agregados, duplicados y carrera cancel/complete. |
+| FR-EXE-007/008 + FR-EXE-009/010 | S06/S07 | `planned` | CancelTask CAS sobre Task (`cancellation_requested`) y CancelExecution CAS sobre Execution (`CANCELLATION_REQUESTED`); Attempt usa `CANCELLING`. Coordinador durable idempotente vía Outbox/Inbox; `CANCELLED` solo tras terminación verificada y reconciliación; conservar `OUTCOME_UNKNOWN` ante incertidumbre. Cierre de Task solo tras reconciliar todas las Executions; fencing, revocación de grants y efectos externos; probar caída entre agregados, duplicados y carrera cancel/complete. |
 | FR-GOV-002 / FR-POL-001 | S01/S09 | `planned` | Snapshot de policy para provenance separado de reautorización vigente por cada efecto; revocación/cache invalidation y policy rollback inmutable probados. |
 | FR-GOV-006 | S01/S05/S09/S12 | `planned` | Tenant ownership y FK/consultas/cache/colas/stores aislados; suite negativa cross-tenant en servicios reales y restauración sin grants obsoletos. |
 
