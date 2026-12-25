@@ -92,10 +92,50 @@ Redis, Qdrant, object storage, cache, Outbox, Inbox y auditoría aplican namespa
 Una Execution conserva las referencias de policy y decisiones que explican su snapshot, pero no recibe una exención permanente de las políticas actuales. Antes de cada efecto se reevalúan identidad, membership, grants, policy publicada vigente, aprobación y presupuesto. Una revocación bloquea acciones futuras y activa cancelación/reconciliación según el riesgo; nunca reescribe decisiones históricas. PolicyVersion es inmutable; rollback publica otra versión. La clave de cache debe incluir digest y contexto de autorización. El detalle normativo está en [Security and Policies](../governance/SECURITY-AND-POLICIES.md).
 
 
-## 9. Identidad y delegación — entidades objetivo
+## 11. Identidad y delegación — entidades objetivo
 
 El modelo IAM debe distinguir HumanPrincipal, ServicePrincipal, AgentPrincipal y DelegationGrant; ExternalIdentity se identifica por issuer + subject. Membership y Role/AttributeGrant son relaciones versionadas con estado, vigencia, emisor y motivo. Session/Credential registra audience, scopes, expiración, rotación y revocación sin persistir secretos en claro.
 
 DelegationGrant relaciona actor original, principal efectivo, agente/workload, tenant, recurso, acciones, audience, scopes, expiración, nonce y cadena de delegación. Sus permisos efectivos son la intersección de grants del actor, workload y policy vigente. La identidad técnica que consume un job no reemplaza al actor que autorizó la operación.
 
 Estas son entidades conceptuales; no implican tablas, modelos SQLAlchemy ni middleware IAM presentes en el baseline.
+
+
+## 12. Propiedad de agregados y límites transaccionales
+
+La tabla de agregados de §2 identifica invariantes, no una jerarquía de objetos que deban persistirse o actualizarse todos en una sola transacción. Cada agregado tiene una única raíz de escritura y un límite transaccional canónico:
+
+| Raíz de agregado | Estado que gobierna | Fuera de su límite |
+|---|---|---|
+| Organization | organización, membresías y pertenencia tenant | proyectos y ejecuciones |
+| Project | metadatos y versiones de proyecto, requisitos y decisiones | estado operativo de misiones/tareas |
+| Agent | manifiesto, versiones y publicación del agente | procesos runtime y ejecuciones |
+| Mission | plan y versión del DAG; dependencias pertenecen a la versión inmutable del plan | lifecycle mutable de cada Task y sus Execution |
+| Task | estado de negocio de la tarea y asignación vigente | grafo publicado del plan y estado interno de Execution |
+| Execution | snapshot de ejecución, estado durable y referencias a intentos | proceso externo RuntimeInstance |
+| Tool | definición/versiones de herramienta y conexión gobernada | efecto concreto de cada invocación |
+| Model | proveedor, perfil/versiones y política de uso | petición externa en curso |
+| Memory | registro canónico, scope, ACL, provenance, retención y tombstone | chunks, embeddings y caches reconstruibles |
+| Artifact | metadata/versiones, checksum, clasificación y ownership | blobs físicos gestionados por Storage Adapter |
+| Approval | solicitud, decisión, hash aprobado, scope y consumo | ejecución del efecto aprobado |
+| Policy | versiones publicadas y decisiones evaluadas | permisos persistentes implícitos en snapshots |
+| Audit | registro append-only de auditoría | estado mutable de dominio |
+
+La relación Mission → Task no concede propiedad doble: MissionPlanVersion contiene la composición y las dependencias versionadas del DAG; Task es la raíz del lifecycle mutable de cada tarea. Execution es una raíz separada creada/referenciada por el proceso de orquestación; Task no escribe directamente los intentos ni el runtime. Lease y RuntimeInstance son recursos subordinados al ciclo de vida de Execution, no agregados de negocio independientes salvo que una implementación futura justifique otro límite mediante ADR.
+
+### 12.1 Reglas de escritura
+
+1. Una transacción local modifica una raíz de agregado y sus entidades subordinadas, valida sus invariantes y aumenta su aggregate_version de forma monotónica.
+2. El DomainEvent describe el hecho confirmado de esa raíz. Si requiere publicación durable, el OutboxMessage se persiste en la misma transacción. No se publica a red, broker, modelo o adapter antes del commit.
+3. No se intenta una transacción ACID distribuida entre PostgreSQL, Redis, Qdrant, object storage, proveedores o runtimes. Los cambios entre límites se coordinan mediante Outbox/Inbox, procesos durables, idempotencia, compensación y reconciliación explícita.
+4. Si un caso de uso necesita cambiar más de un agregado, el orquestador define orden, estados intermedios, timeout, cancelación, resultado incierto y compensación. No se presupone atomicidad entre agregados; la consistencia eventual debe ser visible y segura.
+5. Un read model/proyección puede combinar agregados, pero no puede convertirse en autoridad para mutaciones ni saltarse autorización tenant/ACL. La escritura vuelve a la raíz canónica y valida su versión.
+6. Una llamada externa nunca mantiene abierta la transacción de dominio. Se registra intención durable, se ejecuta fuera de la transacción y se reconcilia su resultado.
+
+### 12.2 Versiones y correlación de eventos
+
+aggregate_version es monotónica por raíz y ordena cambios confirmados de ese agregado; schema_version versiona la forma del evento y evoluciona independientemente. event_id identifica una instancia lógica del evento; causation_id identifica el comando/evento causante y correlation_id agrupa el flujo distribuido. Ninguno sustituye identidad, autorización ni idempotency key.
+
+Los consumidores aplican Inbox/deduplicación en la misma transacción que su efecto local, verifican tenant y versión, y tratan gaps/reordenamiento según el contrato del evento. Un evento de runtime es una observación no autoritativa; solo una transición aceptada por Kernel puede generar DomainEvent y Outbox. Los detalles de envelope, orden, retención y redrive se rigen por [API and Event Contracts](../api/API-AND-EVENT-CONTRACTS.md).
+
+Estas fronteras son objetivo de diseño. No afirman que los agregados, Outbox, Inbox, procesos durables ni sus transacciones estén implementados en el baseline.
