@@ -57,7 +57,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/SECURITY-AND-POLICIES.md`](../governance/SECURITY-AND-POLICIES.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`governance/THREAT-MODEL.md`](../governance/THREAT-MODEL.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
-| [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-25 |
+| [`governance/TOOLS-AND-MCP.md`](../governance/TOOLS-AND-MCP.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`implementation/AGENT-CONTRACT.md`](../implementation/AGENT-CONTRACT.md) | Engineering Delivery | Historical/reference | Histórico/referencia; precedencia revisada | 2026-12-22 |
 | [`implementation/API-CONTRACTS.md`](../implementation/API-CONTRACTS.md) | Engineering Delivery | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
 | [`implementation/IMPLEMENTATION-GOVERNANCE.md`](../implementation/IMPLEMENTATION-GOVERNANCE.md) | Engineering Delivery | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
