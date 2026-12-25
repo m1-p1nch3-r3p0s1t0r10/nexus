@@ -9,6 +9,7 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Prohibido servir versiones superseded/tombstoned durante reindexación.
 - Separados deny lógico, purga online, legal hold y expiración de backups; restore aplica ledger antes de reabrir retrieval.
 - Baseline de memoria documentado con evidencia del código; capacidades avanzadas siguen planned/no implementadas.
+- Marcada la especificación heredada de memoria como histórica/no normativa, con precedencia explícita del documento canónico.
 
 ## 2026-12-25 — Model Gateway y evaluación robusta
 
