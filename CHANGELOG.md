@@ -110,3 +110,9 @@ All notable repository changes are recorded here. This file tracks repository ch
 - Separadas las máquinas de estado de Task, Execution, ExecutionAttempt y RuntimeInstance; normalizado el mapeo de resultados del runtime, el tratamiento de `OUTCOME_UNKNOWN` y la distinción entre retry técnico y nueva Execution. Cambio documental; no acredita implementación ni cierre de gates.
 
 - Reconciliado `architecture/DOMAIN-MODEL.md` con los contratos de Execution Plane y Agent Runtime: estados separados para Execution, ExecutionAttempt y RuntimeInstance; Lease/fencing ortogonal; retry técnico separado de replanificación. El registro de control refleja revisión semántica en curso para los documentos afectados.
+
+
+- Ampliados contratos de cancelación concurrente, resultados tardíos y fencing; separado "cancel solicitado" de terminación confirmada y reconciliación de efectos externos.
+- Formalizado aislamiento tenant en relaciones/consultas, stores secundarios, caches, outbox, jobs y operaciones de soporte; añadido requisito de pruebas negativas en servicios reales.
+- Definida consistencia temporal de PolicyVersion: snapshot para provenance, reautorización vigente por efecto, revocación, invalidación de cache y rollback mediante versión nueva.
+- Actualizados Domain Model, Security and Policies, Threat Model, Requirement Traceability y Documentation Review. Requisitos siguen planned; cambio documental, sin implementación ni cambio de sprint.
