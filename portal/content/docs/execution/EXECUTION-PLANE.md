@@ -147,12 +147,12 @@ La creación de una Execution debe fijar un conjunto coherente de referencias in
 Reglas del snapshot:
 - Cada referencia apunta a una versión inmutable o a un objeto direccionado por contenido; no se admite una etiqueta mutable como `latest` como identidad reproducible.
 - Registrar digest criptográfico, algoritmo, versión de canonicalización y origen de cada objeto relevante. El hash del input se calcula sobre una representación canónica versionada, no sobre serialización incidental.
-- Capturar referencias y versión esperada de los agregados bajo una operación consistente; si una versión cambia durante la captura, abortar y reintentar la creación, no mezclar generaciones.
-- Persistir el snapshot y el registro inicial de Execution de forma atómica. Si parte del contenido reside en object storage, primero verificar disponibilidad, checksum y ACL del objeto; después confirmar las referencias canónicas.
-- Una Execution ya creada no cambia su snapshot. Una corrección material, replanificación o cambio de política que altere la semántica requiere una nueva Execution y una nueva decisión del Kernel.
+- Capturar cada referencia desde una versión publicada e inmutable y registrar el `aggregate_version` observado de cada raíz mutable relevante. No asumir una transacción ACID entre raíces distintas: usar lectura optimista/version fencing, volver a comprobar las versiones antes del commit de Execution y abortar/reintentar si alguna cambió. La coherencia semántica del conjunto debe definirse por las referencias exactas del plan y sus dependencias, no por una lectura parcial de estados mutables.
+- Persistir el snapshot y el registro inicial de Execution en una única transacción del agregado Execution. Para contenido en object storage, subir primero a staging con clave tenant-scoped y content-addressed, verificar disponibilidad, checksum, tamaño, clasificación y ACL; después confirmar referencias canónicas. No describir la escritura del blob y el commit PostgreSQL como una transacción atómica distribuida. Los objetos staged sin referencia canónica se consideran huérfanos y se purgan mediante GC con período de gracia, comprobación de referencias y auditoría.
+- Una Execution ya creada no cambia su snapshot. Una corrección material o replanificación requiere una nueva Execution. Una nueva versión de policy no reescribe el snapshot: la autorización vigente se reevalúa en cada efecto; si cambia la semántica del trabajo o el conjunto de acciones permitido, el Kernel debe decidir si bloquea, solicita nueva aprobación o crea una nueva Execution.
 - Los secretos nunca forman parte del snapshot. Se registran referencias de credenciales efímeras y scopes, con resolución y autorización en tiempo de operación.
 
-La suite debe probar mutación posterior de proyecto/agente/policy, referencias inexistentes, digest incorrecto, carrera de publicación durante snapshot y recuperación tras fallo entre escritura de objeto y commit canónico.
+La suite debe probar mutación posterior de proyecto/agente/policy, referencias inexistentes, digest incorrecto, carrera de publicación durante snapshot, cambio de `aggregate_version` entre lectura y commit, fallo entre staging de objeto y commit canónico, GC que nunca elimine blobs referenciados y recuperación de snapshots con referencias incompletas.
 
 ## 14. Presupuestos de ejecución y reservas
 
@@ -205,7 +205,7 @@ La cancelación es un comando del Control Plane, no una señal que el runtime pu
 4. Revocar grants y credenciales efímeras del Attempt; bloquear nuevas invocaciones y limpiar recursos temporales según política.
 5. Reconciliar cada operación externa en vuelo. Cancelar el proceso no revierte una escritura, pago, mensaje o llamada ya aceptada por el proveedor.
 6. Un resultado tardío con fencing obsoleto no puede mutar Task/Execution ni producir efectos adicionales. Se conserva como observación auditada y abre reconciliación cuando contradiga el estado conocido o implique un efecto posiblemente realizado.
-7. Execution solo pasa a CANCELLED cuando la terminación del runtime está confirmada y los efectos externos están reconciliados o clasificados conforme a una política explícita que no oculte incertidumbre. Si queda un efecto incierto, Execution/Attempt permanece OUTCOME_UNKNOWN o en estado de reconciliación; no declarar cancelación integral completada.
+7. Execution solo pasa a `CANCELLED` cuando la terminación del runtime está confirmada y cada operación externa en vuelo tiene un resultado terminal verificable o una compensación confirmada. Una clasificación administrativa como `accepted`, `notified` o `waived` no equivale a reconciliación del efecto. Si el proveedor no permite determinar si el efecto ocurrió, Execution/Attempt permanece `OUTCOME_UNKNOWN`/en reconciliación y la cancelación no puede presentarse como completada.
 
 ### 16.3 Cierre de cancelación de Task
 
