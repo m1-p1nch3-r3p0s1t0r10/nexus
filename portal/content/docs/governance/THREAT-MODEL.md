@@ -121,3 +121,21 @@ La respuesta a incidentes debe poder detener nuevas claims, invalidar fencing, r
 | Break-glass abuse | Operador mantiene acceso elevado | Elevación temporal, motivo, aprobación y audit trail | Test de expiración y revisión |
 
 Los eventos asíncronos deben conservar la atribución del actor original, principal efectivo, agente, servicio emisor y cadena de delegación. La identidad técnica que publica un mensaje no sustituye a la identidad que autorizó la operación. En una restauración o replay se reevalúan grants actuales; no restaurar credenciales, memberships o delegaciones revocadas. Ningún contexto propagado constituye un permiso permanente.
+
+
+## 11. Amenazas de memoria, embeddings y datos derivados
+
+| Amenaza | Escenario | Control requerido | Evidencia |
+|---|---|---|---|
+| Vector ACL bypass | Qdrant consulta candidatos sin filtro de tenant/ACL | Filtro server-side pre-retrieval más validación canónica por fragmento; deny si el filtro no se aplica | Tests multi-tenant sobre store real |
+| Retrieval TOCTOU | Permiso se revoca después de buscar y antes de enviar al modelo | Revalidar ACL, policy y tombstone en prompt assembly justo antes de exponer contenido | Test revoke-between-search-and-use |
+| Cache cross-scope | Cache key omite tenant, principal o policy version | Cache key tenant/scope/ACL/policy/source-version; revalidar cada hit | Collision tests entre tenants y roles |
+| Embedding leakage | Embedding o reranker procesa secretos/datos restringidos | Minimización, clasificación heredada, secret scanning y provider policy | Canaries/secret tests en pipelines |
+| Stale index | Qdrant conserva chunk superseded o borrado | Versiones vigentes, tombstones, deny-first y reconciliación | Out-of-order index/delete tests |
+| Deletion incompleta | Purga vectorial/cache falla pero API declara éxito | Estado pending, retries/checkpoints, tombstone y evidencia por store | Store outage + delete test |
+| Backup resurrection | Restore reintroduce memorias borradas tras el backup | Replay de ledger de borrados antes de reabrir servicios | Restore test con tombstone posterior |
+| Provenance break | Resumen/chunk no puede vincularse a fuente | Grafo source→transform→derived y lineage obligatorio | Completeness/lineage tests |
+| Prompt-context leakage | Fragmentos autorizados en query inicial se mezclan tras rerank/expand | Mantener filtros y authorization context en cada etapa; validar antes de prompt assembly | End-to-end retrieval tests |
+| Export overreach | Export incluye fragmentos fuera de scope o copias derivadas | Autorización por recurso, manifest de export y expiración | Cross-tenant export tests |
+
+Los embeddings y scores de similitud no son datos anónimos por defecto ni autoridad de autorización. Las memorias, resúmenes, chunks, índices, cachés y conjuntos de evaluación heredan clasificación y controles de la fuente. Ante fallo de policy, ACL, tombstone o store de autorización, no se devuelve contenido.
