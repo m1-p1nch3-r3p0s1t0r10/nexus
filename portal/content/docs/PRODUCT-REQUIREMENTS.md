@@ -52,9 +52,9 @@ P0 no significa que toda capacidad de ejecución se entregue en S01. FR-EXE-001 
 - FR-TOL-006 P1: idempotencia y reconciliación de efectos externos.
 
 ## 6. Memoria y gobierno
-- FR-MEM-001 P0: memoria de proyecto y ejecución.
-- FR-MEM-002 P0: fuente, tipo, confianza, alcance y fecha.
-- FR-MEM-003 P0: distinguir hechos, decisiones, hipótesis y datos temporales.
+- FR-MEM-001 P0: memoria de proyecto y ejecución con tipos `working`, `episodic`, `semantic` y `procedural`, independientes del scope/ownership.
+- FR-MEM-002 P0: fuente, tipo, confianza, alcance y fecha; `scope_type` explícito (`organization`, `project`, `agent`, `execution`, `user`) y separado de `memory_type`.
+- FR-MEM-003 P0: distinguir hechos, decisiones, hipótesis y datos temporales mediante categorías semánticas, sin confundirlas con scopes o stores.
 - FR-MEM-004 P1: recuperación semántica Qdrant como índice derivado.
 - FR-GOV-001 P0: auditoría de acciones relevantes.
 - FR-GOV-002 P0: denegar por defecto.
@@ -157,13 +157,15 @@ Los requisitos son gates previos a exposición remota. Su prioridad exacta y rep
 ### Requisitos ampliados — Memory OS y datos derivados
 - FR-MEM-005 P0: aislamiento tenant/scope y autorización por fragmento antes de retrieval; revalidación canónica y de ACL antes de prompt assembly.
 - FR-MEM-006 P0: provenance navegable source→chunk→embedding/cache/export; clasificación y retención heredadas por cada derivado.
-- FR-MEM-007 P0: tombstone deny-first y borrado/restricción idempotente propagado a fuentes, índices, caches y derivados; estados pendientes y evidencia por store.
-- FR-MEM-008 P0: restore/reindex no puede resucitar memorias borradas, revocadas o superseded; aplicar ledger de borrados posterior al backup antes de habilitar retrieval.
+- FR-MEM-007 P0: tombstone deny-first y borrado/restricción idempotente propagado a fuentes, índices, caches y derivados; estados por store y evidencia. Legal hold impeditivo bloquea purga física y mantiene solicitud abierta, sin declararla completada.
+- FR-MEM-008 P0: restore/reindex no puede resucitar memorias borradas, revocadas o superseded; aplicar ledger posterior de tombstones/restricciones/legal holds/retención antes de habilitar retrieval. Backups retenidos quedan inaccesibles y no reindexables hasta expiración documentada.
 - FR-MEM-009 P1: cache y retrieval context aislados por tenant/scope/ACL digest/policy/source version; revalidación en cada hit y prohibición de reutilizar contenido privado entre scopes.
 - FR-MEM-010 P1: clasificación heredada para embeddings y datos de evaluación; redacción de secretos y control de transferencias a proveedores externos.
-- FR-MEM-011 P1: indexación derivada confiable mediante Outbox transaccional, entrega at-least-once, Inbox/deduplicación, retries y DLQ/redrive auditado; no asumir exactly-once.
-- FR-MEM-012 P0: fencing por source version/generación y precedencia de tombstone ante eventos atrasados, reintentos, backfill, reindex y restore; ningún derivado stale o borrado puede hacerse visible.
+- FR-MEM-011 P1: indexación derivada confiable: commit canónico + desired generation + Outbox atómicos; embeddings/Qdrant solo post-commit, entrega at-least-once, Inbox/deduplicación, retries y DLQ/redrive auditado; no asumir exactly-once.
+- FR-MEM-012 P0: fencing por source version/generación y precedencia de tombstone ante eventos atrasados, reintentos, backfill, reindex y restore; ninguna versión superseded, DELETE_PENDING o borrada puede hacerse visible.
 - FR-MEM-013 P1: watermarks desired/applied, freshness observable y cutover de reindex seguro mediante snapshot/high-water mark/catch-up; SLO numéricos pendientes de medición y aprobación.
+
+`memory_type` y `scope_type` son ejes ortogonales; la promoción de Working/Episodic a Semantic/Procedural es una transición versionada y aprobada, nunca un cambio implícito de scope.
 
 Los gates P0 de autorización y aislamiento deben estar verificados antes de habilitar memoria multi-tenant o acceso remoto. La recuperación semántica P1 no puede habilitarse antes de los filtros ACL y las pruebas negativas de FR-MEM-005/006. Todos los requisitos permanecen planned hasta evidencia ejecutable.
 
