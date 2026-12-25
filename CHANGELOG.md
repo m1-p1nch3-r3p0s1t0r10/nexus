@@ -2,6 +2,12 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Alineación de cancelación y recuperación
+
+- Alineados Execution Plane, Reliability, Traceability y Sprint Backlog: Task `cancellation_requested`, Execution `CANCELLATION_REQUESTED`, Attempt `CANCELLING`.
+- `CANCELLED` exige terminación verificada y reconciliación; la incertidumbre conserva `OUTCOME_UNKNOWN`; Task cierra tras reconciliar sus Executions.
+- Especificación objetivo; no implica modelo Execution/Attempt ni cancelación implementados.
+
 ## 2026-12-25 — Ownership de agregados y cancelación de Execution
 
 - Corregida la tabla de agregados: MissionPlanVersion posee el DAG, Task posee su lifecycle y Execution su snapshot/lifecycle con Attempts append-only.
