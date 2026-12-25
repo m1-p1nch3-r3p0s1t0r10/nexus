@@ -208,3 +208,11 @@ La capacidad Identity & Authorization incluye principals humanos, de servicio, a
 La capacidad Memory OS debe aplicar tenant/scope/ACL antes de retrieval, revalidar permisos antes de prompt assembly, mantener lineage de fuente y derivados, heredar clasificación/retención a embeddings y caches, y ejecutar tombstone deny-first con purga idempotente y reconciliación. Los índices vectoriales son reconstruibles y no tienen autoridad de permisos. Backup/restore y reindex deben respetar ledger de borrados para impedir resurrección.
 
 Gates: FR-MEM-005–008 son P0 para cualquier memoria multi-tenant/remota; FR-MEM-009–010 habilitan capacidades P1 solo después de los controles base. Aceptación exige pruebas cross-tenant en Qdrant/Redis y contexto final, revocación entre retrieval y uso, store outage durante borrado, export limitado, y restore desde backup anterior al tombstone. La memoria semántica sigue siendo planned y no se habilita por disponer de Qdrant en Compose.
+
+## 25. Tool & MCP Trust Boundary
+
+La capacidad Tool Gateway + MCP incorpora identidad separada de cliente, servidor MCP, actor humano, workload y principal efectivo; manifiestos versionados con digest; schemas fijados; permisos por invocación; credenciales efímeras; egress control; clasificación/provenance; sandbox; auditoría y kill switch.
+
+**Criterio de aceptación:** no ejecutar servidores/tools en estado unverified; no aceptar cambios de manifest/schema sin nueva revisión; no permitir SSRF/DNS rebinding/redirect a destinos privados; no reenviar credenciales humanas; no permitir que outputs alteren policy o provoquen escalamiento; bloquear egress no aprobado; revocar servidor/adapter y credenciales sin perder auditoría. Pruebas deben ejecutarse con componentes reales seleccionados, no solo mocks.
+
+FR-TOL-008–012 y FR-SEC-013 son planned. MCP no es un mecanismo de autorización y el baseline no incluye Tool Gateway, egress proxy, sandbox ni verificación de firmas.
