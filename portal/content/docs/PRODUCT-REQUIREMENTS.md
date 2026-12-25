@@ -36,7 +36,7 @@
 - FR-EXE-004 P0: publicar eventos de ciclo de vida.
 - FR-EXE-005 P1: ejecutar Native Runtime de referencia bajo contrato versionado.
 - FR-EXE-006 P1: soportar adaptadores externos solo tras conformidad y security review.
-- FR-EXE-007 P1: leases, fencing, cancelación, reconciliación y recuperación.
+- FR-EXE-007 P1: leases, fencing, cancelación coordinada por agregado (Task/Execution), reconciliación de efectos externos y recuperación; la cancelación de Task orquesta comandos idempotentes por Execution y no presupone atomicidad distribuida.
 - FR-EXE-008 P1: aislamiento de filesystem, red, privilegios y recursos.
 
 ### Interpretación de requisitos P0 de ejecución
