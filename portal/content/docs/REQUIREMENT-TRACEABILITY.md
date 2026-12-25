@@ -23,7 +23,7 @@
 | FR-GOV-004 | Approval | S09 | `planned` | No existe workflow de approvals implementado. |
 | FR-GOV-006 | Tenant isolation | S01/S05/S09/S12 | `planned` | P0: no hay organización/tenant enforcement ni pruebas negativas cross-tenant; debe preceder a la exposición multi-tenant. Cierre exige ownership server-side, integridad referencial tenant-scoped, filtros en todos los stores/jobs y suite negativa real en PostgreSQL/Redis/Qdrant/object storage. |
 | FR-QLT | Quality | S10 | `planned` | CI ejecuta pruebas de plataforma y build del portal; no hay datasets/rúbricas ni evaluación continua de agentes. |
-| FR-OBS / FR-OPS | Operations | S10/S12 | `partial` | Existe un health agregado de dependencias; trazas, SLI/SLO medidos, alertas, backups y restore drills no están verificados. |
+| FR-OBS / FR-OPS | Operations | S10/S12 | `partial` | Existe un health agregado de dependencias; trazas, SLI/SLO medidos, alertas, backups y restore drills no están verificados. Cierre de recuperación exige PITR/WAL probado, manifiesto DB+artefactos, rebuild Redis/Qdrant, reconciliación Outbox/Execution y prueba de no resurrección de revocaciones/cancelaciones. |
 | FR-UX / FR-DEV | Experience | S11 | `partial` | Portal documental Next.js disponible; dashboard operativo, SDK y CLI no implementados. |
 | NFR | Cross-cutting | S01–S12 | `partial` | La suite CI actual y la configuración local cubren una parte; seguridad, fiabilidad, aislamiento, rendimiento y recuperación requieren evidencia adicional por NFR. |
 | Data governance | Privacy | S05/S12 | `planned` | Existe especificación de clasificación, provenance, retención y borrado; no hay enforcement completo ni revisión jurídica por mercado. |
