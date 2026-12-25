@@ -73,11 +73,11 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md`](../intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md) | Architecture & Research | Research/proposal | Revisión semántica en curso | 2026-12-24 |
 | [`memory/MEMORY-ARCHITECTURE.md`](../memory/MEMORY-ARCHITECTURE.md) | Documentation Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/DEPLOYMENT.md`](../operations/DEPLOYMENT.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`](../operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md`](../operations/DISASTER-RECOVERY-AND-BUSINESS-CONTINUITY.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`operations/ENVIRONMENT-MATRIX.md`](../operations/ENVIRONMENT-MATRIX.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/OBSERVABILITY.md`](../operations/OBSERVABILITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/PREVIEW-OAUTH-SETUP.md`](../operations/PREVIEW-OAUTH-SETUP.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
-| [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`operations/SRE-OPERATIONS-AND-CAPACITY.md`](../operations/SRE-OPERATIONS-AND-CAPACITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
