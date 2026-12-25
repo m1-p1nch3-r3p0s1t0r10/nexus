@@ -26,6 +26,17 @@ Registrar proveedor/modelo, versión, input/output tokens cuando estén disponib
 ### Resiliencia
 Definir timeout por operación, retry solo para fallos transitorios, circuit breaker y límites de concurrencia. No repetir automáticamente una generación con efectos externos asociados. Redactar datos sensibles antes de enviar contexto a proveedores y mantener la decisión de redacción auditable sin conservar contenido innecesario.
 
+### Provenance y evidencia de inferencia
+La respuesta del proveedor no es la fuente de verdad de su propia identidad ni de su consumo. El Gateway registra un recibo de inferencia ligado a request_id, Execution/Attempt, correlation_id, adapter identity/version/digest, endpoint lógico aprobado, proveedor y deployment identificados por configuración del servidor, modelo solicitado y modelo efectivo, versión/digest de pesos cuando sea observable, perfil y parámetros efectivos, modalidad, región/residencia, timestamps, outcome, retries, latencia y referencias al ledger. Distinguir tres clases: (1) configuración y decisión observadas por NEXUS; (2) métricas medidas localmente por el adapter/Gateway; (3) usage/cost declarados por el proveedor y conciliados posteriormente. Cada campo lleva source, observed_at y confidence/status; nunca presentar datos declarados como verificados. Si el proveedor oculta el deployment exacto, registrar esa limitación y no afirmar reproducibilidad bit a bit.
+
+Los identificadores de modelo deben resolverse a un deployment/model revision fijado por allowlist al crear la solicitud. Un alias mutable se registra como alias solicitado más target efectivo y momento de resolución; no se usa como identidad inmutable del snapshot. Un cambio de target crea una nueva versión de perfil/configuración y pasa por evaluación/gate. El Gateway no acepta model IDs, endpoints, región, headers de proveedor ni parámetros de seguridad arbitrarios procedentes del prompt/agente.
+
+### Uso, streaming y conciliación
+El recibo separa tokens/unidades estimados, reportados por proveedor y conciliados; input/output/cache/reasoning tokens solo cuando el proveedor define su semántica. Registrar finish reason, truncamiento, cancelación, respuesta parcial y usage final ausente. En streaming, el cierre de conexión no equivale a cero consumo ni a generación completada: mantener estado de conciliación y reserva abierta hasta resultado o ventana de incertidumbre definida por adapter. Reintentos usan un nuevo provider request ID y registran relación causal; nunca sumar dos veces el mismo recibo ni asumir idempotencia del proveedor sin evidencia contractual. La reserva presupuestaria cubre retries y cargos tardíos; un timeout después de enviar la solicitud requiere consultar/reconciliar antes de liberar saldo o repetir si el riesgo de doble cargo/resultado no es aceptable.
+
+### Verificación de capacidades
+Las capacidades del adapter/proveedor son declaraciones sujetas a conformance por combinación exacta de adapter, provider API/version, model deployment, modalidad y parámetros. Una capacidad no probada se marca unknown/unsupported, no true. La suite cubre context limits reales, structured output, tool calling, streaming, cancelación, usage semantics, retención, residencia, rate limits, idempotencia, errores y comportamiento ante timeout. El Gateway falla cerrado para requisitos obligatorios no verificados; los cambios de proveedor/modelo no pueden degradar en silencio la clase de seguridad o el tratamiento de datos.
+
 ## 3. Contrato de proveedor
 
 Cada adapter declara capacidades, modalidades, contexto máximo, límites, región, política de retención conocida, soporte de streaming, tool calling, embeddings, idempotencia si aplica, errores tipados y metadatos de coste. El proveedor no puede devolver instrucciones que alteren system policy, ACL ni presupuesto.
@@ -151,6 +162,16 @@ DSPy/GEPA son herramientas de optimización offline. Cada experimento fija promp
 
 ### 12.4 Estado
 Esta sección amplía la especificación de evaluación. No demuestra que existan adapters, proveedores conectados, retrieval semántico, optimización automática ni benchmarks ejecutados.
+
+
+
+## 14. Contrato de evidencia y cambios de modelo
+
+Toda inferencia produce un registro append-only o una referencia a evidencia inmutable; correcciones de usage se registran como ajustes enlazados, nunca sobrescribiendo el recibo original. El ledger conserva moneda/unidad, tarifa y versión de pricing aplicada, fuente de tarifa, estimación, cargo reportado, cargo conciliado, impuestos/fees cuando estén disponibles y estado de disputa. No convertir tokens en coste con una tarifa actual si la ejecución usó otra; conservar el pricing snapshot o declarar que el coste es estimado.
+
+Una solicitud que cambia de proveedor/modelo por fallback conserva la decisión original, motivo, policy y consentimiento; el target efectivo se registra como nuevo intento de inferencia dentro de la misma operación lógica. El fallback solo se permite si perfil, clasificación, región, retención, capacidades, coste máximo y consentimiento son compatibles. De lo contrario, detener y escalar. No usar fallback para eludir un límite, rate limit, policy denial o evaluación fallida.
+
+Los datos de inferencia se minimizan: no persistir prompt/output completo en el ledger por defecto. La evidencia puede referenciar artefactos clasificados con ACL y retención, redacción aplicada y hashes canónicos, pero un hash no sustituye consentimiento ni autorización. La telemetría no debe incluir secretos, contenido privado o datos personales innecesarios.
 
 ## 13. Protocolo de reserva concurrente de presupuesto
 
