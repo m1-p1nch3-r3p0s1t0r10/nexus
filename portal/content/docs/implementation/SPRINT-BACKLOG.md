@@ -86,9 +86,9 @@ La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 n
 - **S03:** manifiestos y capacidades declarativas validados; registro no ejecuta contenido.
 - **S04:** DAG acíclico, orden topológico determinista, plan versionado y replanificación controlada.
 - **S05:** ACL/provenance/retención; retrieval no amplía scope.
-- **S06:** modelo canónico Task/Execution/Attempt (P0); después worker lease/fencing, cancelación, resultados estructurados validados y sandbox real (P1).
+- **S06:** primero modelo canónico Task/Execution/Attempt y snapshots inmutables (P0, sin ejecutar trabajo); después Native Runtime, worker lease/fencing, cancelación, validación de resultados y sandbox real (P1). Gate: ningún worker se habilita si faltan identidad/autorización, budgets aplicables, idempotencia y contratos versionados.
 - **S07:** benchmark y ADR de motor durable; adapter neutral, outbox/dispatcher, recuperación y reconciliación.
-- **S08:** Model Gateway, perfiles permitidos, presupuesto jerárquico, metering y conciliación.
+- **S08:** Model Gateway, perfiles permitidos, provenance efectiva de proveedor/modelo/parámetros, presupuesto jerárquico, enforcement de límites, metering y conciliación. Gate: no se permite inferencia si no puede aplicarse la policy y el budget efectivo.
 - **S09:** Tool Gateway, MCP opcional, autorización por llamada y approvals ligadas a payload.
 - **S10:** trazas end-to-end, audit, datasets y regresión.
 - **S11:** consolas operativas, SDK y CLI solo sobre APIs estables y gobernadas; portal documental separado.
