@@ -83,3 +83,17 @@ Estas filas no alteran el estado de implementación ni añaden un sprint al road
 | FR-GOV-006 | S01/S05/S09/S12 | `planned` | Tenant ownership y FK/consultas/cache/colas/stores aislados; suite negativa cross-tenant en servicios reales y restauración sin grants obsoletos. |
 
 Estos criterios amplían requisitos existentes; no crean capacidades implementadas ni cambian sprint/prioridad.
+
+
+## Trazabilidad adicional — identidad y delegación
+
+| Requisito | Área / sprint | Estado | Criterio de aceptación |
+|---|---|---|---|
+| FR-IAM-001 | Identity / S01 | planned | Principal humano identificado por issuer+subject; validación de issuer, audience, firma, expiración y rotación; tests negativos reales. |
+| FR-IAM-002 | Identity / S01 | planned | Service principals separados de usuarios y agentes; credenciales con owner, scope, expiración, rotación y revocación. |
+| FR-IAM-003 | Authorization / S01 | planned | Contexto de tenant y actor construido server-side; IDs/headers/payloads del cliente no son autoridad; ownership validado por recurso. |
+| FR-IAM-004 | Delegation / S01/S09 | planned | Delegación conserva actor original y principal efectivo; scopes limitados por intersección; no privilege escalation ni ciclos. |
+| FR-IAM-005 | Distributed execution / S06/S07/S09 | planned | Contexto propagado a jobs/eventos con integridad, audience y expiración; consumidores revalidan grants y policy antes del efecto. |
+| FR-IAM-006 | Revocation / S01/S09/S12 | planned | Revocación de sesión, membership, service credential y delegación bloquea nuevas acciones; cache invalidation y ventanas medidas. |
+
+Estos identificadores formalizan criterios de aceptación documentales; no afirman que existan entidades IAM, middleware, OIDC del API o enforcement implementado. Deben reconciliarse con Product Requirements y Capability Catalog antes de aprobar baseline de requisitos.
