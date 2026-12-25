@@ -185,22 +185,43 @@ La política debe fijar retención, backoff, límites de reintentos, alertas, re
 El estado implementado del baseline se describe en Implementation Status: DomainEvent relacional en comandos seleccionados, sin Outbox, dispatcher, cola ni consumidor demostrados. Este apartado define el objetivo; no eleva FR-GOV-001 ni API/event contracts de partial.
 
 
-## 16. Cancelación concurrente y resultado tardío
+## 16. Cancelación coordinada, concurrencia y resultado tardío
 
-La cancelación es un comando del Control Plane, no una señal que el runtime pueda declarar por sí mismo. El Kernel valida actor, tenant, ownership, versión esperada y estado; registra la intención con una transición compare-and-swap sobre el agregado Task/Execution y emite el evento canónico en la misma transacción. La aceptación del comando significa "cancelación solicitada", no que el proceso o los efectos externos ya hayan cesado.
+La cancelación es un comando del Control Plane, no una señal que el runtime pueda declarar. Debe distinguirse la cancelación de una Task (intención de negocio que puede abarcar varias Executions) de la cancelación de una Execution concreta. Task y Execution son agregados distintos: **nunca se actualizan con una supuesta transacción atómica compartida**.
 
-Protocolo:
-1. Persistir `cancel_requested_at`, actor, motivo tipado, deadline, versión del agregado y correlation ID. La operación es idempotente por command/idempotency key; repetición idéntica devuelve el mismo resultado.
-2. Invalidar nuevas claims/starts y nuevas operaciones facturables o externas para el scope cancelado. El fencing vigente se incrementa o revoca en el punto de autoridad antes de permitir que otro worker actúe.
-3. Enviar cancelación cooperativa al RuntimeInstance con deadline. Si no confirma, aplicar terminación forzada según policy y capacidad del adapter. El proceso se considera detenido solo con evidencia de terminación; timeout/desconexión deja estado incierto.
-4. Revocar grants y credenciales efímeras vinculadas a Attempt; impedir nuevas invocaciones y limpiar recursos temporales según política.
-5. Reconciliar cada operación externa en vuelo. No asumir que cancelar el proceso revierte una escritura, pago, mensaje o llamada ya aceptada por el proveedor.
-6. Un resultado tardío con fencing obsoleto no puede mutar Task/Execution ni producir efectos adicionales. Se conserva como observación auditada; si contradice el estado conocido o implica un efecto posiblemente realizado, se abre reconciliación.
-7. La transición final a `cancelled` exige confirmar terminación o clasificar explícitamente los recursos/efectos pendientes y aplicar la política de cierre. Si el outcome externo sigue incierto, mantener `OUTCOME_UNKNOWN`/reconciliation-required en el Attempt y no declarar éxito de cancelación integral.
+### 16.1 Autoridad y límites de escritura
 
-La carrera entre cancel y complete se resuelve por una única transición canónica con versión esperada: gana el primer commit válido; el perdedor vuelve a leer estado y no sobrescribe el resultado. Si completion se confirmó antes de cancel, la cancelación responde como demasiado tarde/no aplicable; si cancel se confirmó primero, completion tardía no se acepta sin reconciliación y decisión explícita del Kernel. No existe "cancel wins" retroactivo después de un commit terminal.
+- CancelTask modifica únicamente la raíz Task mediante CAS sobre aggregate_version. Registra cancellation_requested, actor, motivo tipado, deadline y correlation ID; escribe su DomainEvent y Outbox en la misma transacción. cancellation_requested es un estado no terminal de Task. La aceptación significa que comenzó la coordinación, no que todos los procesos o efectos hayan cesado.
+- El coordinador durable descubre las Executions activas asociadas y emite un CancelExecution idempotente por cada una. Cada comando modifica únicamente la raíz Execution mediante CAS y persiste su propio DomainEvent/Outbox. El progreso entre Task y Executions se coordina por eventos/proceso durable, con deduplicación, reintentos y reconciliación.
+- CancelExecution directo modifica únicamente Execution. El Kernel recalcula después el estado de Task mediante una transición independiente; no escribe Task desde la transacción de Execution ni viceversa.
+- Cada comando valida actor, tenant, ownership, estado, versión esperada y autorización vigente. La clave idempotente se limita por tenant, actor/principal, tipo de comando y recurso objetivo. Misma clave y mismo hash devuelve el resultado registrado; mismo scope con payload distinto produce conflicto.
+- Un OutboxMessage se confirma con la mutación de su propio agregado. No se llama al runtime ni a proveedores dentro de esa transacción.
 
-Tests obligatorios: cancel/cancel duplicado; cancel vs complete simultáneos; lease expirado y worker antiguo; cancel durante start y durante tool/provider call; runtime que ignora cancel; stream desconectado; resultado tardío con fencing viejo; credencial revocada; proveedor acepta antes de timeout; cancelación tras efecto irreversible; recuperación tras reinicio. Contrato objetivo; no implica que el baseline disponga de cancel endpoint, worker, lease, runtime o revocación.
+### 16.2 Protocolo de cancelación de Execution
+
+1. Persistir cancellation_requested_at, actor, motivo, deadline, versión y correlation ID en Execution. La transición CAS invalida nuevas claims/starts y operaciones externas nuevas para esa Execution.
+2. Revocar o incrementar el fencing token en el punto de autoridad para impedir escrituras del worker antiguo. El canal de control para solicitar cancelación permanece disponible; el fencing no debe impedir al Control Plane detener/reconciliar el runtime.
+3. Enviar cancelación cooperativa al RuntimeInstance con deadline. Si no confirma, aplicar terminación forzada según policy y capacidad del adapter. Desconexión o timeout no demuestra terminación.
+4. Revocar grants y credenciales efímeras del Attempt; bloquear nuevas invocaciones y limpiar recursos temporales según política.
+5. Reconciliar cada operación externa en vuelo. Cancelar el proceso no revierte una escritura, pago, mensaje o llamada ya aceptada por el proveedor.
+6. Un resultado tardío con fencing obsoleto no puede mutar Task/Execution ni producir efectos adicionales. Se conserva como observación auditada y abre reconciliación cuando contradiga el estado conocido o implique un efecto posiblemente realizado.
+7. Execution solo pasa a CANCELLED cuando la terminación del runtime está confirmada y los efectos externos están reconciliados o clasificados conforme a una política explícita que no oculte incertidumbre. Si queda un efecto incierto, Execution/Attempt permanece OUTCOME_UNKNOWN o en estado de reconciliación; no declarar cancelación integral completada.
+
+### 16.3 Cierre de cancelación de Task
+
+Task permanece cancellation_requested mientras el coordinador procesa sus Executions. Solo pasa a cancelled mediante una transición CAS propia cuando todas las Executions que debían detenerse alcanzaron un estado terminal compatible y no existe efecto externo sin resolver que requiera mantener el caso abierto. Si alguna Execution queda OUTCOME_UNKNOWN, Task permanece cancellation_requested, se escala/reconcilia y no se presenta como cancelada. Una Task sin Execution activa puede pasar a cancelled tras validar que no existe trabajo pendiente de iniciar.
+
+La carrera cancel/complete se resuelve por el agregado que recibe el comando: para Execution, gana la primera transición terminal/CAS válida; para Task, la intención de cancelación se registra en Task y el cierre espera la coordinación. Si una Execution completó antes de aceptar su cancelación, el coordinador la registra como ya completada y no intenta reescribirla. Si cancelación fue aceptada primero, un completion tardío no se acepta con fencing obsoleto; se reconcilia cualquier efecto que el proveedor pudiera haber realizado. No existe "cancel wins" retroactivo después de un commit terminal.
+
+### 16.4 API y observabilidad
+
+Los comandos de cancelación responden de forma asíncrona: 202 Accepted con command_id, estado observado, recurso, correlation_id y referencia consultable del estado/progreso. Un replay idéntico devuelve el resultado idempotente original; versión esperada obsoleta produce 412 (If-Match) o 409 (expected_version de dominio), según el contrato elegido. Un recurso no visible puede responder 404 según política anti-enumeración. El 202 confirma aceptación del comando, nunca la terminación.
+
+Registrar por separado cancel_requested, dispatch a cada Execution, runtime acknowledgement, terminación verificada, revocación de grants, operaciones externas reconciliadas, resultados tardíos y cierre final. Correlacionar Task, Execution, Attempt y command ID sin registrar secretos ni payloads sensibles.
+
+Tests obligatorios: cancel Task con cero/una/múltiples Executions; cancel Execution directo; duplicados y misma clave con payload distinto; caída del coordinador entre Task y Execution; Outbox redelivery; cancel/cancel y cancel/complete concurrentes; lease expirado y worker antiguo; cancel durante start/tool/provider call; runtime que ignora cancel; proveedor acepta antes del timeout; resultado tardío con fencing viejo; efecto irreversible; recuperación tras reinicio; Task no se cierra mientras haya outcome incierto.
+
+Este contrato es objetivo. No implica que el baseline disponga de endpoints de cancelación, coordinador durable, worker, lease, runtime, revocación o reconciliación implementados.
 
 ## 17. Versionado y consistencia de decisiones de policy
 
