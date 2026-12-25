@@ -122,3 +122,16 @@ La matriz existente FR-MEM/FR-GOV-005 se desglosa para distinguir persistencia t
 | FR-MEM-013 | Freshness/reindex / S05/S10/S12 | planned | Desired/applied generation y watermarks; retrieval solo de generación completa/autorizada; backfill con snapshot, high-water mark, catch-up y cutover verificado; métricas y SLO aprobados. |
 
 Estos requisitos amplían FR-MEM-005–010. La entrega at-least-once no es exactly-once; la idempotencia y fencing son obligatorios. El retraso de una proyección puede reducir disponibilidad/resultados, nunca relajar autorización ni permitir datos stale.
+
+## Trazabilidad — Tool/MCP trust boundary y egress
+
+| Requisito | Sprint objetivo | Estado | Evidencia de aceptación |
+|---|---:|---|---|
+| FR-TOL-008 | S01/S09 | planned | Actor original/workload/principal efectivo y cadena de delegación autenticados; scopes por intersección; revocación y reautorización antes del efecto. |
+| FR-TOL-009 | S03/S09 | planned | Registro MCP con identidad/endpoints aprobados, owner, manifest/schema digest, versionado, review state y revocación; tool nueva o drift bloqueados. |
+| FR-TOL-010 | S06/S09/S12 | planned | Egress deny-by-default; SSRF, DNS rebinding, redirect, rangos privados/link-local/metadata y puertos no permitidos bloqueados desde sandbox real. |
+| FR-TOL-011 | S05/S08/S09/S10 | planned | Provenance/clasificación conservadas; outputs no confiables; prompt injection, secret canaries y transferencia externa no autorizada bloqueados. |
+| FR-TOL-012 | S03/S06/S09/S12 | planned | Digest/provenance de manifests, schemas, imágenes y dependencias; pinning por ejecución, suspensión y kill switch auditados. |
+| FR-SEC-013 | S06/S09/S12 | planned | Aislamiento real de proceso/filesystem/red y cuotas duras; sin host mounts/socket Docker/credenciales globales; escape y resource-exhaustion tests. |
+
+Estos requisitos refinan FR-TOL-001/002/007, FR-IAM-001–006 y FR-APR-001; no crean una fase adicional ni cambian las prioridades de los gates. Ninguno está demostrado en el baseline.
