@@ -37,7 +37,7 @@
 - `verified`: criterios probados con evidencia reproducible.
 - `blocked`: impedimento y condición de desbloqueo documentados.
 
-La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.
+La existencia de una fila, un documento o una prueba no cambia automáticamente el estado. Actualizar esta matriz cuando se aprueben requisitos, se cierre un sprint o cambie la arquitectura. Un requisito compuesto puede necesitar desglosarse en filas más pequeñas si sus partes tienen estados diferentes.\n\n**Distinción de prioridad para tools:** FR-TOL-003 y FR-POL-001 establecen la autorización server-side por invocación como control P0 de S01; FR-TOL-007 entrega el enforcement integrado en Tool Gateway como capacidad P1 de S09. La autorización base no sustituye el gateway completo, y el gateway no puede habilitarse antes de que exista la base P0.
 ## Requisitos incorporados por la propuesta de plataforma agentic
 
 Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned hasta que exista implementación y evidencia verificable.
@@ -48,7 +48,7 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
 | FR-TSK-007 + FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada, historial de intentos, resultados/errores/artefactos y validación estructurada por Kernel |
 | FR-POL-001 + CAP-009 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto en cada invocación; pruebas negativas server-side |
-| FR-APR-001 + FR-TOL-007 + CAP-014 | Tool governance | S09 | planned | Approval hash-bound, Tool Gateway y autorización por invocación |
+| FR-APR-001 + CAP-014 | Approval governance | S09 | planned | Approval ligado a hash canónico, destino, scopes, expiración y versión de policy; pruebas de replay, cambio de payload y separación de funciones |\n| FR-TOL-007 | Tool Gateway enforcement | S09 | planned | Enforcement centralizado de schemas, policy y autorización en cada tool/MCP invocation; la autorización base P0 de FR-TOL-003/FR-POL-001 debe existir desde S01; no habilitar tools con efectos externos antes de S09 |
 | FR-AUTO-001 | Safe remediation | S10/S12 | planned | Detección/propuesta/simulación, aprobación independiente y enforcement; sin autoaprobación ni cambios autónomos de policy |
 | FR-COST-001 | Cost governance | S08 | planned | Budget reservations, usage ledger, conciliación y concurrencia |
 | FR-EXP-001–005 | Operator experience | S11 | planned | APIs estables, authz, auditoría, contratos y pruebas UI/SDK |
