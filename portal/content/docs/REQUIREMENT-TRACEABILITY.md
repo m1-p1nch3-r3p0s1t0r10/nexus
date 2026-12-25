@@ -111,3 +111,14 @@ Estos identificadores formalizan criterios de aceptación documentales; no afirm
 | FR-MEM-010 | Classification / S05/S08/S10 | planned | Embeddings/evaluation heredan clasificación; secret scanning, minimización y provider policy; no envío externo no autorizado. |
 
 La matriz existente FR-MEM/FR-GOV-005 se desglosa para distinguir persistencia textual parcial, autorización de retrieval, provenance, borrado distribuido, restauración y cache. El baseline no demuestra los requisitos nuevos ni habilita retrieval vectorial.
+
+
+## Trazabilidad adicional — consistencia de indexación y stores derivados
+
+| Requisito | Dominio / sprint | Estado observado | Criterio de aceptación |
+|---|---|---|---|
+| FR-MEM-011 | Outbox/index delivery / S05-S07 | planned | Escritura canónica + Outbox atómica; at-least-once, Inbox/deduplicación, retries, DLQ, checkpoints y redrive auditado; pruebas de crash y ack ambiguo. |
+| FR-MEM-012 | Version fencing / S05-S12 | planned | Source version/generación monotónica; eventos stale/duplicados no-op; tombstone prevalece ante carreras update/delete/reindex/restore; pruebas con workers concurrentes. |
+| FR-MEM-013 | Freshness/reindex / S05/S10/S12 | planned | Desired/applied generation y watermarks; retrieval solo de generación completa/autorizada; backfill con snapshot, high-water mark, catch-up y cutover verificado; métricas y SLO aprobados. |
+
+Estos requisitos amplían FR-MEM-005–010. La entrega at-least-once no es exactly-once; la idempotencia y fencing son obligatorios. El retraso de una proyección puede reducir disponibilidad/resultados, nunca relajar autorización ni permitir datos stale.
