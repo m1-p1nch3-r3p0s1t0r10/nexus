@@ -256,3 +256,12 @@ La autenticación GitHub OAuth y la navegación protegida después de esta últi
 ## 25. Reconciliación de release de Langfuse — 2026-12-24
 
 La revisión semántica de `intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md` detectó que la fila de Langfuse identificaba `v4.104.0` como release observado, pero describía cambios publicados en `v4.105.0` el 24 de diciembre. Se corrigió la fila para identificar `v4.105.0` como la referencia observada al corte de esta revisión y se conservó la advertencia de que un release incremental no demuestra una ventaja para NEXUS. La ficha sigue siendo investigación preliminar: no es pin aprobado, adopción ni validación de compatibilidad. Los gates de Etapa A/B permanecen abiertos.
+
+
+## 26. Reconciliación de trazabilidad de autorización y Tool Gateway — 2026-12-24
+
+La revisión cruzada de `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `ROADMAP.md` y `SPRINT-BACKLOG.md` confirmó que la autorización server-side por invocación es un control P0 de S01 (`FR-TOL-003`, `FR-POL-001`, `CAP-009`), mientras que la integración del enforcement centralizado en Tool Gateway es una entrega P1 de S09 (`FR-TOL-007`). La matriz de trazabilidad agrupaba FR-TOL-007 con approvals, lo que ocultaba esta separación de dependencias y podía interpretarse como si el gateway completo fuera un control P0 o como si S09 pudiera posponerse sin condición.
+
+Se separaron las filas de approvals y Tool Gateway, y se documentó explícitamente la secuencia: autorización base P0 primero; enforcement integrado de tools/MCP en S09 después; ninguna herramienta con efectos externos antes de ambos controles. Los requisitos permanecen `planned`; no se ha demostrado implementación ni cierre de sprint. La revisión semántica de arquitectura, contratos y criterios de aceptación continúa abierta.
+
+El HEAD `090a76899a3966dda5a2c336a7ac204a6dbb656a` completó NEXUS CI (auditoría documental, portal Next.js y pruebas FastAPI) y sincronización Preview con `success`; el deployment `dpl_DAiNvFgqPn4CJup39Ce5FBgaEXJb` llegó a `READY`. El alias Preview estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` se reasignó y verificó contra ese deployment. Esto solo valida el HEAD anterior; los commits documentales de esta sección deberán pasar sus propios checks. No se modificó Production, no se cambió OAuth ni secretos, y PR #11 permanece Draft.
