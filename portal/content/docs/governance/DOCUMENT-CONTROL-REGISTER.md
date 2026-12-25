@@ -137,3 +137,8 @@ Alcance: identidad del servidor, contexto delegado, manifests/schemas con digest
 La inspección cruzada de `architecture/DOMAIN-MODEL.md`, `execution/EXECUTION-PLANE.md`, `agents/AGENT-RUNTIME-CONTRACTS.md`, `implementation/IMPLEMENTATION-STATUS.md` y el baseline FastAPI detectó y corrigió la tabla heredada de ownership de agregados y la omisión del estado `CANCELLATION_REQUESTED` en la máquina de Execution. Los documentos afectados ya figuran como revisión semántica en curso; esta actualización no cierra la revisión integral ni cambia estados de implementación.
 
 La evidencia del código sigue limitada a Mission/Task/TaskDependency y transiciones básicas de Task; no se encontraron Execution/Attempt, snapshots, cancelación coordinada, Outbox/Inbox ni runtime. PR #11 continúa Draft. Los cambios son documentales y permanecen sujetos a CI y validación del Preview.
+
+
+## Actualización de revisión — 2026-12-25 (cancelación y recuperación)
+
+Se alinearon `RELIABILITY-AND-RECOVERY.md`, `REQUIREMENT-TRACEABILITY.md` y `SPRINT-BACKLOG.md` con la máquina de estados de `EXECUTION-PLANE.md`: Task `cancellation_requested`, Execution `CANCELLATION_REQUESTED`, Attempt `CANCELLING`; `CANCELLED` requiere terminación verificada y reconciliación, y la incertidumbre conserva `OUTCOME_UNKNOWN`. Las filas afectadas permanecen en revisión semántica en curso. No se marca ningún requisito como implementado; PR #11 sigue Draft y los cambios esperan CI/Preview del nuevo HEAD.
