@@ -51,7 +51,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`delivery/ROADMAP.md`](../delivery/ROADMAP.md) | Engineering Delivery | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`domain/DOMAIN-MODEL.md`](../domain/DOMAIN-MODEL.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`domain/LIFECYCLE.md`](../domain/LIFECYCLE.md) | Architecture & Kernel | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`execution/EXECUTION-PLANE.md`](../execution/EXECUTION-PLANE.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`governance/AUTHENTICATION.md`](../governance/AUTHENTICATION.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`governance/DEPLOYMENT-AUTOMATION.md`](../governance/DEPLOYMENT-AUTOMATION.md) | Security & Governance | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
 | [`governance/DOCUMENTATION-STANDARDS.md`](../governance/DOCUMENTATION-STANDARDS.md) | Security & Governance | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
