@@ -77,7 +77,7 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`operations/ENVIRONMENT-MATRIX.md`](../operations/ENVIRONMENT-MATRIX.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/OBSERVABILITY.md`](../operations/OBSERVABILITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`operations/PREVIEW-OAUTH-SETUP.md`](../operations/PREVIEW-OAUTH-SETUP.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
-| [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-24 |
+| [`operations/RELIABILITY-AND-RECOVERY.md`](../operations/RELIABILITY-AND-RECOVERY.md) | SRE & Operations | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`operations/SRE-OPERATIONS-AND-CAPACITY.md`](../operations/SRE-OPERATIONS-AND-CAPACITY.md) | SRE & Operations | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`platform/INTEGRATION-AND-EXTENSIBILITY.md`](../platform/INTEGRATION-AND-EXTENSIBILITY.md) | Documentation Governance | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
 | [`product/DATA-GOVERNANCE-AND-PRIVACY.md`](../product/DATA-GOVERNANCE-AND-PRIVACY.md) | Product | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
