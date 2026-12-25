@@ -2,6 +2,13 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Model Gateway y evaluación robusta
+
+- Separada la provenance de configuración NEXUS, mediciones Gateway y usage/cost declarados y conciliados por proveedor.
+- Definidos deployment/model revision, conformance de capabilities, fallback gobernado y ledger append-only para streaming, retries y cargos tardíos.
+- Añadidos holdout sellado, control de contaminación, suficiencia estadística, calibración de jueces y defensas frente a reward hacking.
+- FR-EXE-002, FR-MDL-001–004 y FR-QLT-003–005 permanecen planned; cambios documentales sin implementación ni benchmarks.
+
 ## 2026-12-25 — Snapshot reproducible y artefactos confiables
 
 - Definida captura optimista de snapshots entre agregados independientes, con aggregate-version fencing y commit local de Execution.
