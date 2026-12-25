@@ -1,3 +1,9 @@
+## 2026-12-24 — Trazabilidad de autorización y Preview
+
+- Separada la autorización server-side P0 de S01 (`FR-TOL-003`, `FR-POL-001`, `CAP-009`) del enforcement integrado en Tool Gateway P1 de S09 (`FR-TOL-007`); approvals quedan como fila independiente. Todos siguen `planned`.
+- NEXUS CI y sincronización Preview del HEAD `090a76899a3966dda5a2c336a7ac204a6dbb656a` terminaron `success`; deployment `dpl_DAiNvFgqPn4CJup39Ce5FBgaEXJb` quedó `READY` y el alias Preview estable fue reasignado/verificado contra ese deployment.
+- Los cambios documentales de esta reconciliación requieren CI y deployment propios. No se modificó Production, OAuth ni secretos; PR #11 sigue Draft y no se inició implementación.
+
 # Changelog
 
 ## Unreleased — investigación de tecnologías externas
