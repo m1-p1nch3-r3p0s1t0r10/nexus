@@ -170,3 +170,16 @@ Protocolo mínimo:
 La concurrencia debe probarse con múltiples workers y solicitudes simultáneas contra un presupuesto pequeño: el total comprometido nunca puede superar el límite efectivo. Los tests también deben cubrir retries idempotentes, caída entre reserva/consumo/conciliación, cargos tardíos del proveedor y cambio de policy mientras una reserva está activa. La política de migración de reservas activas debe ser explícita; una policy nueva no reescribe silenciosamente la reserva ya comprometida.
 
 Estos contratos son especificación objetivo; no afirman que existan snapshots transaccionales, ledger, reservas concurrentes ni enforcement en el baseline.
+
+
+## 15. Consistencia de dominio, Outbox y recuperación
+
+El flujo normativo separa tres momentos: (a) commit atómico del cambio canónico y sus eventos/outbox; (b) entrega asíncrona al menos una vez; (c) efecto/ack del consumidor con deduplicación o reconciliación. Un registro DomainEvent persistido dentro de SQLAlchemy no demuestra por sí solo outbox, dispatcher ni entrega externa.
+
+Para cada comando que cambie Task/Execution/Attempt, el Kernel valida estado esperado y versión del agregado, aplica transición y escribe evento y OutboxMessage en la misma transacción. La restricción única sobre versión/evento evita que dos comandos concurrentes publiquen dos hechos incompatibles para la misma versión. La transacción no abarca llamadas a broker, runtime, tools o proveedores.
+
+El dispatcher reclama lotes mediante operación atómica y lease con fencing; renueva la propiedad mientras publica; confirma únicamente si conserva fencing vigente y el destino respondió según su contrato. Si el proceso cae después de que el destino aceptó pero antes del ack local, el mensaje se vuelve elegible y puede duplicarse: el consumidor deduplica por event_id. Orden estricto se aplica por aggregate_id cuando se declare requerido; un gap bloquea ese agregado, no necesariamente toda la cola. Mensajes poison se aíslan en dead-letter y requieren redrive autorizado y auditable.
+
+La política debe fijar retención, backoff, límites de reintentos, alertas, redrive, backup/restore, aislamiento tenant y procedimiento para reconciliar outcomes inciertos. Los eventos no contienen secretos ni payload completo por defecto. Tests de fallo deben demostrar atomicidad, entrega repetida segura, fencing, orden/gaps, deduplicación, DLQ, redrive y recuperación.
+
+El estado implementado del baseline se describe en Implementation Status: DomainEvent relacional en comandos seleccionados, sin Outbox, dispatcher, cola ni consumidor demostrados. Este apartado define el objetivo; no eleva FR-GOV-001 ni API/event contracts de partial.
