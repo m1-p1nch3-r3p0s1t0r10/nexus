@@ -133,3 +133,15 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 - FR-EXP-003 P2: Agent Studio gestiona manifiestos, perfiles, evaluación y promoción.
 - FR-EXP-004 P2: Approval Inbox y Cost Console operan sobre APIs gobernadas.
 - FR-EXP-005 P2: SDK/CLI y webhooks usan autenticación, scopes, idempotencia y versionado.
+
+
+## 12. Identidad, autorización y delegación
+
+- **FR-IAM-001 P0:** autenticar principales humanos mediante issuer+subject estable; validar issuer, audience, firma, expiración, not-before y rotación de claves. Separar audiences de portal, API, workers y servicios.
+- **FR-IAM-002 P0:** gestionar service principals distintos de usuarios/agentes, con owner, scope mínimo, credenciales de corta duración, expiración, rotación y revocación.
+- **FR-IAM-003 P0:** construir contexto de actor, tenant y autorización exclusivamente server-side; validar membership y ownership por recurso. Headers, prompts, IDs y payloads no conceden autoridad.
+- **FR-IAM-004 P0/P1:** delegación agentic preserva actor original y principal efectivo; permisos limitados por intersección entre actor, workload y policy. No elevar privilegios ni reutilizar credenciales humanas.
+- **FR-IAM-005 P0/P1:** propagar contexto autenticado a jobs/eventos con integridad, audience y expiración; revalidar grants y policy al consumir y antes de efectos externos.
+- **FR-IAM-006 P0:** revocar sesiones, memberships, service credentials y delegaciones; invalidar caches y bloquear nuevas acciones dentro de una ventana verificable.
+
+Los requisitos son gates previos a exposición remota. Su prioridad exacta y reparto S01/S06/S07/S09/S12 deben conservar la dependencia: identidad y autorización base P0 en S01; propagación para ejecución cuando existan jobs; enforcement integrado de tools en S09. Ningún ID nuevo implica implementación.
