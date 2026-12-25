@@ -115,6 +115,8 @@ tool.requested es una solicitud, no una autorización. NEXUS valida identidad, g
 
 Incluye execution_id, attempt_id, fencing_token, contract_version, status, timestamps, summary saneado, output validable, artifact_refs con checksum/MIME/tamaño/ACL, evidence_refs, usage, warnings, error normalizado y extensions.
 
+`artifact_refs` son propuestas del runtime: sus campos de owner, tenant, clasificación, ACL, checksum declarado o URL no se consideran autoridad. NEXUS obtiene el objeto por un canal de staging autorizado y calcula/valida digest, tamaño y MIME; aplica clasificación, escaneo requerido y ACL server-side antes de promover una versión inmutable. El runtime nunca puede publicar directamente en el namespace canónico ni convertir un resultado en visible para otros principals.
+
 Estados propuestos del resultado de runtime: `succeeded`, `failed`, `cancelled`, `timed_out`, `rejected` y `unknown` (`unknown_outcome` en errores). Son observaciones del proceso, no estados de Task ni de Execution. `succeeded` conduce a validación; solo el Kernel puede aceptar el resultado y cerrar la Execution. `failed`, `cancelled`, `timed_out` y `rejected` se registran en el Attempt y la policy determina si la Execution termina o pasa a `RETRY_WAIT`. `unknown`/`unknown_outcome` debe quedar como `OUTCOME_UNKNOWN`, con efectos externos bloqueados para retry hasta completar reconciliación. `EXPIRED` es un estado del Control Plane previo al inicio y nunca lo declara el runtime. El runtime no declara una Task completada ni cambia estado de negocio. Kernel acepta, rechaza o solicita corrección según criterios y policy.
 
 ## 7. Errores y retry
