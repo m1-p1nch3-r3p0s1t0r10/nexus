@@ -396,3 +396,12 @@ Se amplió la especificación de herramientas y MCP para cubrir autenticación d
 Se añadieron FR-TOL-008–012 y FR-SEC-013, criterios de aceptación en S09/S12 y trazabilidad explícita. Las pruebas requeridas incluyen endpoint spoofing, cross-audience/delegation, manifest drift, SSRF/DNS rebinding, prompt injection, secret canaries, egress, sandbox escape, kill switch y revocación.
 
 **Estado:** especificación documental ampliada; todos los requisitos permanecen planned. No se afirma implementación de Tool Gateway, MCP adapters, egress proxy, sandbox endurecido ni verificación de firmas. La revisión semántica del corpus continúa abierta; PR #11 permanece Draft.
+
+
+## 41. Identidad de eventos y aceptación asíncrona de comandos — 2026-12-25
+
+La revisión cruzada de API/Event Contracts, Domain Model, Agent Runtime Contracts, Execution Plane y los requisitos IAM detectó que el envelope de DomainEvent identificaba al actor con `actor_ref`, pero no expresaba de forma normativa cómo conservar actor original, principal efectivo, workload y cadena de delegación. También faltaba hacer explícito que las observaciones del runtime usan un contrato/secuencia propios y no son DomainEvents, y que una respuesta `202 Accepted` confirma aceptación del comando, no terminación del trabajo.
+
+Se amplió API/Event Contracts para definir referencias opacas de procedencia (`actor_ref`, `effective_principal_ref`, `workload_ref`, `delegation_chain_ref`, `authorization_context_ref`), separar evidencia de autorización vigente y exigir revalidación de tenant, grants, policy y revocación antes de efectos protegidos. Se precisó la diferencia entre `contract_version` del runtime y `schema_version` de DomainEvent, con Kernel como única autoridad para convertir una observación validada en transición canónica. Se añadió el envelope objetivo de aceptación asíncrona con `command_id`, recurso, estado inicial y correlación.
+
+La reconciliación es consistente con FR-IAM-003/004/005, la propiedad de agregados y la cancelación coordinada. No se añaden capacidades implementadas ni nuevos endpoints disponibles: los schemas concretos y endpoints deben publicarse antes de habilitar comandos. El baseline sigue sin demostrar IAM, Outbox/Inbox, dispatcher ni API de cancelación. Revisión semántica de API/Event Contracts continúa abierta; PR #11 Draft.
