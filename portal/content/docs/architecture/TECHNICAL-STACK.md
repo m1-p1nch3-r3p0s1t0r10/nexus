@@ -35,6 +35,6 @@ Kubernetes y el acoplamiento obligatorio a un framework de agentes específico.
 
 PostgreSQL es la fuente canónica, pero la evolución del esquema debe estar separada del arranque de la API. El servicio de migración es un proceso/job de release de instancia única, no una tarea ejecutada por cada réplica.
 
-**Baseline observado:** SQLAlchemy `create_all()` en startup; sin Alembic, revisiones versionadas ni migrator en Compose. No se debe describir `create_all()` como control de cambios de esquema.
+**Baseline observado:** `pyproject.toml` y `requirements.txt` declaran Alembic, pero no hay configuración Alembic, revisiones versionadas ni migrator en Compose; el startup usa SQLAlchemy `create_all()`. La dependencia declarada no equivale a migraciones operativas. No se debe describir `create_all()` como control de cambios de esquema.
 
-**Objetivo:** migraciones versionadas con historial en DB, estrategia expand/contract, backfills reanudables, compatibilidad explícita aplicación/esquema y validación de drift. Alembic es candidato por la integración SQLAlchemy, pendiente de aprobación y configuración. El detalle operativo y los gates están en [Deployment](../operations/DEPLOYMENT.md).
+**Objetivo:** migraciones versionadas con historial en DB, estrategia expand/contract, backfills reanudables, compatibilidad explícita aplicación/esquema y validación de drift. Alembic está declarado en dependencias y es el candidato natural por la integración SQLAlchemy; falta aprobar su uso como mecanismo oficial y crear/configurar revisiones y runner. El detalle operativo y los gates están en [Deployment](../operations/DEPLOYMENT.md).
