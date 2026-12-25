@@ -103,3 +103,29 @@ La corrección y exportación siguen el mismo grafo de provenance: identificar t
 - Pruebas de carga/concurrencia de revocación y borrado con métricas de latencia de propagación.
 
 Estos contratos son objetivos. El baseline no demuestra embeddings, retrieval vectorial, cache de memoria, ACL, borrado distribuido ni restore anti-resurrection implementados.
+
+
+## Consistencia entre PostgreSQL, Outbox, Qdrant y Redis
+
+La consistencia se define por autoridad y versión, no por disponibilidad aparente de cada store:
+
+- **PostgreSQL:** autoridad de contenido, ACL, clasificación, estado, source version, tombstone y generación deseada.
+- **Outbox:** la mutación canónica y la intención de indexación/invalidation se confirman en una misma transacción. La publicación es asíncrona y al menos una vez; no se promete exactly-once entre sistemas.
+- **Qdrant:** índice eventual y reconstruible. Cada evento incluye event_id, tenant, record ID, source version, index generation y aggregate sequence. El consumidor deduplica y aplica fencing: eventos duplicados son no-op; eventos fuera de orden o de generación antigua no pueden reemplazar una versión vigente.
+- **Redis:** acelerador no autoritativo. Las claves incorporan tenant/scope/principal o ACL digest, policy version, source version e index generation. Un hit revalida autorización y tombstone contra estado vigente.
+
+### Actualización, borrado y carreras
+
+Cada cambio incrementa una versión/generación canónica. Un worker solo puede publicar si la versión sigue siendo la deseada y no existe tombstone. El borrado gana frente a cualquier evento de indexación concurrente: tombstone y deny se confirman primero en PostgreSQL; los workers comprueban ese estado antes de escribir y antes de marcar una generación lista. Un evento tardío nunca elimina ni sobreescribe el tombstone. Si la comprobación canónica no está disponible, el worker no publica.
+
+La visibilidad de retrieval requiere que la generación consultada esté completa, corresponda a la source version vigente y haya pasado la revalidación canónica. Durante actualización/reindexación se puede servir la versión anterior solo si sigue autorizada y la política permite expresamente su uso; de lo contrario se devuelve resultado parcial o se falla cerrado. Nunca se mezcla silenciosamente contenido de generaciones.
+
+### Reintentos, DLQ y reconstrucción
+
+El dispatcher usa leases/claims con fencing y backoff acotado. Los consumidores usan Inbox/deduplicación por event_id y secuencia por agregado. Errores transitorios se reintentan; mensajes poison se ponen en cuarentena/DLQ con causa, intentos y referencia, sin saltarse controles. Redrive requiere autorización, conserva identidad/versiones originales y vuelve a pasar todos los guards. Checkpoints permiten reanudar sin duplicar efectos. Los mensajes no son fuente de verdad: se pueden reconstruir desde PostgreSQL y Outbox.
+
+Un backfill/reindex captura un high-water mark de eventos, procesa un snapshot consistente, consume el delta posterior hasta alcanzar el watermark y realiza cutover con fencing. No se elimina el índice anterior hasta verificar conteos, versiones, ACL, tombstones y pruebas negativas. Un reindex concurrente no puede reintroducir versiones superseded o borradas.
+
+### Semántica y observabilidad
+
+La persistencia canónica y las decisiones de autorización son fuertes respecto a PostgreSQL. La indexación y cache son eventualmente consistentes, pero la seguridad no: un retraso puede reducir resultados o disponibilidad, nunca ampliar acceso. Medir backlog/edad de Outbox, lag por store, retries, DLQ, eventos descartados por stale generation, tiempo de propagación de tombstone, cache invalidations y duración de rebuild. Los SLO/umbrales se aprueban con carga real; no se inventan cifras. Alertas de lag o DLQ no autorizan a desactivar filtros ni a servir datos stale.
