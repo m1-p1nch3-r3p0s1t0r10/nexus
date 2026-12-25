@@ -328,3 +328,16 @@ La auditoría de `DEPLOYMENT.md`, `TECHNICAL-STACK.md`, `SPRINT-BACKLOG.md`, `IM
 Se incorporó un contrato objetivo de migraciones: runner separado single-writer, historial de revisión, lock, expand/contract, backfill por lotes reanudable, compatibilidad explícita entre versiones de aplicación y esquema, bloqueo ante drift, pruebas desde DB vacía y upgrade desde versión previa, y rollback de aplicación condicionado a compatibilidad. Se aclaró que downgrade no es universalmente seguro y que los cambios destructivos requieren forward-fix o restore/PITR coordinado. Alembic se documenta como candidato natural por SQLAlchemy, no como dependencia ya instalada ni decisión aprobada.
 
 Se alineó S01 y su gate de aceptación sin crear sprint ni cambiar prioridad. El baseline permanece sin migraciones versionadas, runner, estrategia de rollback ni pruebas de compatibilidad; no se elevó el estado de implementación. La revisión semántica se reabre para Deployment, Technical Stack y Sprint Backlog. PR #11 sigue Draft; no hubo cambios de código, main, Production, OAuth o secretos.
+
+
+## 34. Contratos HTTP: versionado, compatibilidad y semántica operativa — 2026-12-25
+
+La auditoría cruzada de API-AND-EVENT-CONTRACTS.md, API-STANDARDS.md, el inventario observado implementation/API-CONTRACTS.md, invariantes y código identificó que la guía existente fijaba principios generales, pero no cerraba decisiones necesarias para construir clientes interoperables: clasificación de cambios incompatibles, política de deprecación, semántica de cursor, concurrencia HTTP, diferencia entre omitido/null, alcance/retención de Idempotency-Key, errores 412/413/415, rate-limit/retry, correlación y privacidad de telemetría.
+
+Se amplió el contrato normativo con esas reglas, gate por endpoint, OpenAPI diff en CI, pruebas provider/consumer, cursor ligado a ámbito y filtros, comandos y concurrencia optimista, reserva atómica y replay de idempotencia, códigos de error y headers, backoff seguro, trazabilidad y pruebas de seguridad. Los valores de límites y ventanas de soporte deben aprobarse y publicarse por endpoint/plan; no se inventaron umbrales globales.
+
+Se alineó API-STANDARDS como resumen y fuente de navegación al contrato ampliado, y se reabrió su revisión semántica. El inventario del baseline permanece separado y se reabre para reconciliar sus rutas con OpenAPI/código vigente antes de cerrar. Ningún requisito se marca implementado por haber añadido la especificación.
+
+**Corrección de precisión heredada:** la inspección directa de pyproject.toml y requirements.txt confirma que Alembic sí está declarado como dependencia (>=1.13,<2.0). La brecha real es ausencia de configuración, revisiones, runner y uso operativo; el startup sigue ejecutando create_all(). Se corrigieron las afirmaciones inexactas en Deployment y Technical Stack. La dependencia declarada no prueba migraciones configuradas ni habilita promoción del backend.
+
+PR #11 continúa Draft; cambio documental solamente, sin implementación, merge, cambios en main, Production, OAuth o secretos.
