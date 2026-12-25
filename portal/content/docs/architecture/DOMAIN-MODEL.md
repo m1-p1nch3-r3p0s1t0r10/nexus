@@ -54,8 +54,8 @@ Los objetos publicados no se editan in-place. Los cambios crean nueva versión c
 - Project: draft, active, on_hold, completed, archived.
 - Agent version: draft, validated, reviewed, published, deprecated, retired.
 - Mission: draft, planned, awaiting_approval, ready, running, completed, failed, cancelled.
-- Task: pending, blocked, ready, running, completed, failed, cancelled.
-- Execution (agregado durable): queued, active, validating, retry_wait, succeeded, failed, cancelled, rejected, expired, outcome_unknown.
+- Task: pending, blocked, ready, running, cancellation_requested, completed, failed, cancelled.
+- Execution (agregado durable): queued, active, cancellation_requested, validating, retry_wait, succeeded, failed, cancelled, rejected, expired, outcome_unknown.
 - ExecutionAttempt (historial append-only): pending, claimed, starting, running, cancelling, validating, succeeded, failed, cancelled, timed_out, rejected, lost, outcome_unknown.
 - RuntimeInstance (recurso efímero): provisioning, ready, running, stopping, terminated, failed, unknown.
 - Lease/fencing: propiedad temporal ortogonal a los estados; su expiración no demuestra que el runtime haya terminado.
@@ -122,6 +122,8 @@ La tabla de agregados de §2 identifica invariantes, no una jerarquía de objeto
 | Audit | registro append-only de auditoría | estado mutable de dominio |
 
 La relación Mission → Task no concede propiedad doble: MissionPlanVersion contiene la composición y las dependencias versionadas del DAG; Task es la raíz del lifecycle mutable de cada tarea. Execution es una raíz separada creada/referenciada por el proceso de orquestación; Task no escribe directamente los intentos ni el runtime. Lease y RuntimeInstance son recursos subordinados al ciclo de vida de Execution, no agregados de negocio independientes salvo que una implementación futura justifique otro límite mediante ADR.
+
+La cancelación respeta estos límites: una solicitud de Task escribe primero su propia intención/estado cancellation_requested; un coordinador durable emite comandos idempotentes para cada Execution activa, y cada uno modifica su propia raíz. El cierre de Task se confirma con otra transición CAS solo después de reconciliar las Executions requeridas. Una Execution cancelada directamente tampoco cambia Task dentro de su transacción. Si existe un efecto externo incierto, Task no se declara cancelled; permanece cancellation_requested hasta reconciliación. Véase [Execution Plane](../execution/EXECUTION-PLANE.md).
 
 ### 12.1 Reglas de escritura
 
