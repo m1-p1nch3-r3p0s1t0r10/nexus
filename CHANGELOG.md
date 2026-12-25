@@ -1,3 +1,11 @@
+## 2026-12-25 — Auditoría de identidad, delegación y contexto multi-tenant
+
+- Diferenciados principals humanos, de servicio, agente y delegados; especificados issuer+subject, audiences por servicio, lifecycle de memberships/credentials y revocación.
+- Añadido contexto de autorización server-side y propagación segura a jobs/eventos; revalidación al consumir y antes de efectos externos.
+- Ampliados Security & Policies, Threat Model, Domain Model, Product Requirements, Capability Catalog, Sprint Backlog y Requirement Traceability con FR-IAM-001–006.
+- La autenticación GitHub OAuth del portal sigue separada de la identidad/autorización del API FastAPI. Todos los requisitos nuevos permanecen planned; no se implementó IAM ni se habilitó exposición remota.
+- Revisión semántica abierta. PR #11 permanece Draft; sin merge, sin cambios en main/Production y sin implementación.
+
 ## 2026-12-24 — Contratos de Outbox y recuperación de eventos
 
 - Especificado el commit atómico de agregado + DomainEvent + OutboxMessage; separado de la publicación asíncrona y de los efectos del consumidor.
