@@ -185,7 +185,7 @@ Antes de iniciar una fase funcional nueva, mantener la documentación alineada y
 
 La arquitectura objetivo, un manifiesto, una dependencia declarada, un servicio en Compose o un documento no demuestran por sí solos que una capacidad funcione.
 
-## 12. Agent Registry, identidad y asignación — inspección del baseline
+## 14. Agent Registry, identidad y asignación — inspección del baseline
 
 Inspección estática de los archivos de API/modelos/schemas/servicios y pruebas del baseline `34130347f910a08b0860b5012a3b7d779b1c56d2`, contrastados con la rama documental actual:
 
