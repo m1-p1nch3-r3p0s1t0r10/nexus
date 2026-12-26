@@ -44,6 +44,8 @@ Para entidades tenant-scoped: id, organization_id, project_id cuando aplique, cr
 
 No duplicar project_id si una relación canónica ya lo determina; los filtros de seguridad deben seguir siendo explícitos y comprobables.
 
+Constraints objetivo de planning: `UNIQUE(mission_id, plan_version_number)`, `UNIQUE(plan_version_id, node_key)` para definiciones, `UNIQUE(plan_version_id, from_node_key, to_node_key)` para aristas y `UNIQUE(plan_version_id, node_key, instance_key)` para Task instances. Las FK compuestas deben garantizar mismo tenant, misión y plan version. Los fan-outs se acotan por policy y no se aceptan claves arbitrarias o ilimitadas generadas por un agente.
+
 ## 4. Versiones inmutables
 
 Una ejecución fija referencias exactas a project_version, mission_plan_version, agent_version, skill_versions, tool_versions, model_profile_version, runtime_profile y policy_version cuando aplique.
@@ -66,9 +68,9 @@ Task conserva los estados de negocio listados y sus transiciones son validadas e
 
 ## 5.1 Semántica de plan, nodo y Task
 
-`MissionPlanVersion` es un snapshot inmutable de la definición de trabajo. Contiene `PlanTaskDefinition` (nodos con `node_key` estable dentro de la misión, tipo, input contract, criterios de aceptación, restricciones y digest) y `PlanDependency` (aristas dirigidas entre node keys). Las aristas pertenecen a la versión del plan, no a filas Task mutables.
+`MissionPlanVersion` es un snapshot inmutable de la definición de trabajo. Contiene `PlanTaskDefinition` (nodos con `node_key` estable dentro de la misión, tipo, input/output contract, criterios de aceptación, restricciones y digest) y `PlanDependency` (aristas dirigidas entre node keys). Por defecto, todas las dependencias entrantes requeridas son AND; semánticas OR/conditional solo se admiten mediante grupos y condiciones declarativas versionadas, evaluadas por Kernel y con resultado auditable. Las aristas pertenecen a la versión del plan, no a filas Task mutables.
 
-`Task` es la instancia operativa de un `PlanTaskDefinition` para una versión concreta del plan. Conserva lifecycle, assignment vigente, aggregate_version y referencias a una o más Executions. Una Task no cambia su node definition ni edita aristas del DAG. El mapeo entre Task y plan version/node key es explícito e inmutable.
+`Task` es la instancia operativa de un `PlanTaskDefinition` para una versión concreta del plan. Conserva `plan_version_id`, `node_key`, `instance_key`, lifecycle, assignment vigente, aggregate_version y referencias a una o más Executions. Para nodos estáticos, `instance_key` es `default`; fan-out dinámico requiere una regla declarativa, fuente de items validada, claves deterministas y límites de expansión. Una Task no cambia su node definition ni edita aristas del DAG. El mapeo entre Task y plan version/node key/instance key es explícito e inmutable.
 
 Al publicar una nueva MissionPlanVersion, la versión anterior permanece consultable. La replanificación calcula diff por node_key y digest semántico. Una Task anterior solo puede reutilizarse si definición, inputs, dependencias efectivas, criterios de aceptación y outputs requeridos son compatibles y se conserva provenance; en otro caso se crea una Task nueva. Tasks/Executions activas no se reescriben ni se reasignan implícitamente. Todo carry-forward/reuse debe quedar registrado y aprobado según policy; efectos externos ya realizados no se repiten por el solo hecho de replanificar.
 
