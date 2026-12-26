@@ -10,9 +10,9 @@ Organization
   ├── Projects
   │    ├── ProjectVersions / Requirements / Decisions / Documents
   │    ├── Agents / AgentVersions / Skills
-  │    ├── Missions / MissionPlanVersions
-  │    │    └── Tasks / TaskDependencies
-  │    │         └── Executions / ExecutionAttempts
+  │    ├── Missions
+  │    │    └── MissionPlanVersions (PlanTaskDefinitions + PlanDependencies)
+  │    │         └── Task instances → Executions → ExecutionAttempts
   │    ├── Memories / Artifacts
   │    └── Policies / Approvals
   ├── ToolConnections / ModelProviders / UsageLedger
