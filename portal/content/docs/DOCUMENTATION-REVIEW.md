@@ -464,3 +464,20 @@ La auditoría cruzada de `memory/MEMORY-ARCHITECTURE.md`, `intelligence/MODEL-GA
 Se actualizaron Memory Architecture, Model Gateway and Memory, Data Governance, Reliability and Recovery, Product Requirements, Capability Catalog, Requirement Traceability, Sprint Backlog e Implementation Status. El documento heredado `implementation/MEMORY-ARCHITECTURE.md` se marcó explícitamente histórico/no normativo y superseded por la arquitectura canónica. La inspección directa del código confirmó que el baseline solo persiste `MemoryRecord` relacional, búsqueda `ILIKE` por proyecto y evento `memory.stored`; no demuestra Outbox de indexación, tenant/ACL enforcement, embeddings, retrieval Qdrant, caché, tombstones ni borrado distribuido.
 
 Los requisitos FR-MEM-001–013 continúan según sus prioridades/gates y todos los requisitos nuevos permanecen `planned`; la persistencia textual existente sigue parcial. No se implementó código ni se ejecutaron pruebas de memoria. La revisión semántica integral continúa abierta y PR #11 permanece Draft.
+
+
+## 47. Mission Planning, DAG, lifecycle y fairness del Scheduler — 2026-12-25
+
+La auditoría de `architecture/DOMAIN-MODEL.md`, `domain/DOMAIN-MODEL.md`, `execution/EXECUTION-PLANE.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `implementation/SPRINT-BACKLOG.md`, `IMPLEMENTATION-STATUS.md` y el código FastAPI detectó una ambigüedad persistente: MissionPlanVersion se describía como propietaria del DAG, pero el árbol y algunos resúmenes todavía presentaban Tasks/TaskDependencies como si fueran las definiciones inmutables del plan. También faltaba especificar de forma integral el lifecycle de Mission, fairness, backpressure y la diferencia entre ciclos, dependencias imposibles, stalls y starvation.
+
+Se fijó la separación normativa:
+- `MissionPlanVersion` contiene `PlanTaskDefinition` y `PlanDependency` inmutables. Los nodos usan `node_key` estable, contratos, criterios, restricciones y digest.
+- `Task` es la instancia operativa de un nodo para una versión de plan; conserva lifecycle, assignment y referencias a Executions, pero no modifica el DAG.
+- La replanificación crea una versión nueva, conserva historial y usa diff/digest semántico para decidir carry-forward. No reutiliza outputs incompatibles ni duplica efectos externos inciertos.
+- Mission tiene lifecycle gobernado por Kernel. COMPLETED/FAILED/CANCELLED exige condiciones de cierre explícitas, aceptación de nodos requeridos y reconciliación de Tasks/Executions/efectos externos.
+- Planner valida el grafo completo antes de publicar, rechaza ciclos con ciclo testigo y genera orden topológico determinista O(V+E).
+- Scheduler solo reclama Tasks elegibles; aplica fairness jerárquica tenant/proyecto, cuotas, prioridad con aging, límites de concurrencia, admission control y backpressure. Distingue ciclos estáticos, dependencias imposibles, stalls/lease expiry y starvation. No mantiene workers ocupados esperando tareas hijas ni reasigna runtime/efectos inciertos sin reconciliación.
+
+Se añadieron FR-PLN-004/005 y FR-SCH-001/002, se ampliaron los gates S04/S07, la trazabilidad y el Capability Catalog. La inspección del baseline confirmó que Mission no tiene project_id/plan_version/lifecycle propio, que TaskDependency apunta directamente a Task, que no existen MissionPlanVersion/PlanTaskDefinition/PlanDependency en SQLAlchemy y que no hay scheduler, fairness, cuotas, backpressure ni detector de stalls/starvation. El endpoint actual solo crea aristas hacia Tasks preexistentes de la misma misión; eso limita ciertos ciclos en el flujo de creación actual, pero no sustituye un validador completo de DAG.
+
+Todos los requisitos nuevos permanecen `planned`; no se modificó código ni se ejecutaron pruebas funcionales de Planner/Scheduler. Las revisiones semánticas de los documentos afectados permanecen abiertas y PR #11 continúa Draft.
