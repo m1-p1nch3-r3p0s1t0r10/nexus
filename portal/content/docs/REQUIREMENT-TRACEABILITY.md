@@ -51,9 +51,14 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 
 | Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
 |---|---|---:|---|---|
-| FR-TSK-004 + FR-PLN-001/002/003/004 | Planner / plan model | S04 | planned | DAG completo validado, ciclo testigo, orden determinista, MissionPlanVersion inmutable, Task instances separadas, snapshot y replanificación/carry-forward autorizado |
+| FR-TSK-004 | DAG cycle validation | S04 | planned | Validar grafo completo y rechazar ciclos directos/indirectos con ciclo testigo antes de publicar |
+| FR-PLN-001 | Deterministic planner | S04 | planned | Orden topológico O(V+E) estable y reproducible sin mutar definición del plan |
+| FR-PLN-002 | Immutable plan versions | S04 | planned | Versiones inmutables con digest, schema version, referencias exactas y snapshots por Execution |
+| FR-PLN-003 | Controlled replanning | S04 | planned | Nueva versión con diff, motivo, autorización, digest semántico y carry-forward/reuse seguro sin duplicar efectos inciertos |
+| FR-PLN-004 | Plan/task ownership | S04 | planned | MissionPlanVersion/PlanTaskDefinition/PlanDependency separados de Task instances con plan_version_id/node_key/instance_key |
 | FR-PLN-005 | Mission lifecycle | S04/S06 | planned | Transiciones de Mission en Kernel; completion/failure/cancel solo tras reconciliar nodos requeridos, Tasks, Executions y efectos externos |
-| FR-SCH-001/002 | Scheduler fairness & liveness | S07 | planned | Elegibilidad, fairness tenant/proyecto, aging, quotas, backpressure, límites de concurrencia, stalls/deadlocks/starvation y chaos tests |
+| FR-SCH-001 | Scheduler fairness & admission | S07 | planned | Elegibilidad, fairness tenant/proyecto, aging, quotas, límites de concurrencia, admission control y backpressure |
+| FR-SCH-002 | Scheduler liveness | S07 | planned | Clasificar dependencia imposible, stalls, lease expiry y starvation; pruebas de no-deadlock, fencing y recuperación |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
 | FR-TSK-007 + FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada, historial de intentos, resultados/errores/artefactos y validación estructurada por Kernel |
 | FR-POL-001 + CAP-009 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto en cada invocación; pruebas negativas server-side |
