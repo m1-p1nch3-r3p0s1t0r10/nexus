@@ -141,6 +141,20 @@ def main() -> int:
     for category in sorted(category_dirs - category_labels):
         errors.append(f"portal/lib/docs.ts: categoría sin etiqueta de navegación: {category}")
 
+    preview_workflow = (ROOT / ".github" / "workflows" / "vercel-preview-env-sync.yml").read_text(encoding="utf-8")
+    required_preview_guards = [
+        "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/docs/nexus-agent-platform-proposal'",
+        "github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'docs/nexus-agent-platform-proposal'",
+        'target: ["preview"]',
+        "gitBranch: process.env.PREVIEW_BRANCH",
+        "PREVIEW_BRANCH: docs/nexus-agent-platform-proposal",
+    ]
+    for guard in required_preview_guards:
+        if guard not in preview_workflow:
+            errors.append(f"Preview OAuth workflow: falta guard/configuración requerida: {guard}")
+    if 'target: ["production"]' in preview_workflow.lower():
+        errors.append("Preview OAuth workflow: no debe escribir en Production")
+
     glossary = GLOSSARY.read_text(encoding="utf-8")
     headings = [m.group(1).strip() for m in re.finditer(r"^###\s+(.+)$", glossary, re.M)]
     renderer = RENDERER.read_text(encoding="utf-8")

@@ -27,10 +27,12 @@ Este índice distingue documentos normativos, especificaciones objetivo, inventa
 - [Agent System](agents/AGENT-SYSTEM.md) y [Agent Catalog](agents/AGENT-CATALOG.md): sistema y roles de agentes.
 - [Agent Contract](agents/AGENT-CONTRACT.md): contrato lógico del agente.
 - [Agent Runtime Contracts](agents/AGENT-RUNTIME-CONTRACTS.md): manifiesto, envelope, eventos, errores y resultado.
+- [Agent Registry and Lifecycle](agents/AGENT-REGISTRY-AND-LIFECYCLE.md): identidad, ownership, versionado, conformance, asignación, handoffs, revocación y rollback.
 - [Adapter Conformance](agents/ADAPTER-CONFORMANCE.md): pruebas y habilitación de adaptadores.
 - [Skills System](agents/SKILLS-SYSTEM.md): skills y límites.
 - [Execution Plane](execution/EXECUTION-PLANE.md): Task/Execution/Attempt, leases, fencing, sandbox y recuperación.
 - [Model Gateway and Memory](intelligence/MODEL-GATEWAY-AND-MEMORY.md) y [Memory Architecture](memory/MEMORY-ARCHITECTURE.md): modelos y memoria objetivo.
+- [External Technology Research](intelligence/EXTERNAL-TECHNOLOGY-RESEARCH.md): evaluación preliminar de repositorios externos para inferencia, memoria, prompts, evaluación, observabilidad y ejecución durable; no implica adopción.
 
 ## API, integración y datos
 
@@ -90,3 +92,17 @@ Este índice distingue documentos normativos, especificaciones objetivo, inventa
 - [Repository Changelog](../../../CHANGELOG.md): historial de cambios del repositorio.
 
 La carpeta implementation conserva tanto el inventario actual como documentos heredados; cada documento se etiqueta según su alcance. El portal documental no es el dashboard operativo.
+## Propuesta de evolución de la plataforma
+
+La propuesta está integrada en la documentación vigente:
+- [Reference Architecture](architecture/REFERENCE-ARCHITECTURE.md): orquestación durable y superficie de operaciones.
+- [Architecture Decision Records](architecture/ADRS.md): ADR-009 a ADR-013; ADR-009 a ADR-013 están propuestos y pendientes de decisión, con ADR-012 para compositor opcional y ADR-013 para evaluación gobernada de tecnologías externas.
+- [Execution Plane](execution/EXECUTION-PLANE.md): motor durable, efectos inciertos y replay.
+- [Integration & Extensibility](platform/INTEGRATION-AND-EXTENSIBILITY.md): gobierno de adapters, MCP y supply chain.
+- [Security & Policies](governance/SECURITY-AND-POLICIES.md) y [Threat Model](governance/THREAT-MODEL.md): autorización por invocación y approvals inmutables.
+- [Model Gateway & Memory](intelligence/MODEL-GATEWAY-AND-MEMORY.md): presupuestos y evaluación.
+- [Product Capability Catalog](PRODUCT-CAPABILITY-CATALOG.md) y [Product Requirements](PRODUCT-REQUIREMENTS.md): prioridades y requisitos.
+- [Roadmap](delivery/ROADMAP.md) y [Sprint Backlog](implementation/SPRINT-BACKLOG.md): distribución en los doce sprints existentes.
+- [Requirement Traceability](REQUIREMENT-TRACEABILITY.md): requisitos nuevos en planned.
+
+Las adiciones son especificación y propuesta; no demuestran implementación ni sustituyen [Implementation Status](implementation/IMPLEMENTATION-STATUS.md).

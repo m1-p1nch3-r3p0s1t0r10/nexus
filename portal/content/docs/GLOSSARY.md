@@ -113,6 +113,12 @@ Modelo de análisis de amenazas: *Spoofing, Tampering, Repudiation, Information 
 ### TLS
 *Transport Layer Security* — protocolo criptográfico que protege la comunicación en tránsito.
 
+### TOCTOU
+*Time Of Check To Time Of Use* — condición de carrera en la que un recurso, estado o permiso cambia entre su validación y su uso. NEXUS debe volver a comprobar la autorización en el punto de enforcement.
+
+### SSRF
+*Server-Side Request Forgery* — vulnerabilidad que permite inducir a un servidor a realizar solicitudes hacia destinos no previstos, incluidos servicios internos. Mitigar con destinos allowlisted, validación de DNS/IP y controles de egress.
+
 ## Protocolos, operación e infraestructura
 
 ### CI
@@ -218,6 +224,12 @@ Proceso o motor que ejecuta el comportamiento de un agente dentro de los límite
 ### JSON Schema
 Especificación para describir y validar la estructura, tipos, restricciones y campos de documentos JSON.
 
+### IAM
+*Identity and Access Management* — gestión de identidades y accesos: ciclo de vida de principales, credenciales, membresías, roles, atributos y revocación.
+
+### IdP
+*Identity Provider* — proveedor de identidad que autentica principales y emite tokens o assertions verificables por los servicios consumidores.
+
 ### JWT
 *JSON Web Token* — formato compacto de token que transporta claims y puede protegerse mediante firma o cifrado. Su uso requiere validar emisor, audiencia, expiración y firma.
 
@@ -239,3 +251,42 @@ Especificación para describir y validar la estructura, tipos, restricciones y c
 
 ### SSE
 *Server-Sent Events* — mecanismo HTTP para transmitir eventos del servidor al cliente a través de una conexión persistente unidireccional.
+
+### OECP
+*Open Engine Composition Protocol* — protocolo propuesto para negociar capacidades y coordinar operaciones entre un compositor y motores de inferencia. OECP-1 se mantiene como propuesta preliminar externa; no es un contrato adoptado por NEXUS.
+
+
+## Inteligencia, inferencia y evaluación
+
+### DSPy
+Biblioteca para programar y optimizar pipelines y módulos que utilizan modelos de lenguaje; en NEXUS se considera una herramienta experimental offline, no un runtime obligatorio.
+
+### GEPA
+*Genetic-Pareto* — enfoque de optimización evolutiva de instrucciones/programas LLM. La implementación y el significado exacto deben verificarse en la versión candidata.
+
+### KV cache
+*Key-Value Cache* — caché de claves y valores de atención que reutiliza estados internos durante inferencia; es estado técnico del motor y no memoria canónica de NEXUS.
+
+### MRR
+*Mean Reciprocal Rank* — métrica de ranking que promedia el inverso de la posición del primer resultado relevante.
+
+### NDCG
+*Normalized Discounted Cumulative Gain* — métrica de ranking que pondera relevancia y posición de los resultados.
+
+### OTel
+Abreviatura de OpenTelemetry, proyecto de instrumentación neutral para trazas, métricas y logs.
+
+### SPDX
+*Software Package Data Exchange* — estándar para identificar licencias y metadatos de componentes de software.
+
+### TTFT
+*Time To First Token* — tiempo transcurrido desde una solicitud de generación hasta el primer token de salida.
+
+### Continuous batching
+Técnica de serving que incorpora y retira solicitudes de inferencia dinámicamente para mejorar utilización y throughput.
+
+### Prefix caching
+Reutilización de prefijos/contextos ya procesados por un motor de inferencia; requiere scope y claves que impidan reutilización no autorizada entre tenants o ejecuciones.
+
+### Red teaming
+Pruebas adversariales diseñadas para descubrir fallos de seguridad, abuso, filtración o comportamiento no deseado.

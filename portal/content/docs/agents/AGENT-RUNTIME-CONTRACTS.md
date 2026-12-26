@@ -115,7 +115,9 @@ tool.requested es una solicitud, no una autorización. NEXUS valida identidad, g
 
 Incluye execution_id, attempt_id, fencing_token, contract_version, status, timestamps, summary saneado, output validable, artifact_refs con checksum/MIME/tamaño/ACL, evidence_refs, usage, warnings, error normalizado y extensions.
 
-Estados propuestos: succeeded, failed, cancelled, timed_out, rejected y unknown. El runtime no declara una Task completada ni cambia estado de negocio. Kernel acepta, rechaza o solicita corrección según criterios y policy.
+`artifact_refs` son propuestas del runtime: sus campos de owner, tenant, clasificación, ACL, checksum declarado o URL no se consideran autoridad. NEXUS obtiene el objeto por un canal de staging autorizado y calcula/valida digest, tamaño y MIME; aplica clasificación, escaneo requerido y ACL server-side antes de promover una versión inmutable. El runtime nunca puede publicar directamente en el namespace canónico ni convertir un resultado en visible para otros principals.
+
+Estados propuestos del resultado de runtime: `succeeded`, `failed`, `cancelled`, `timed_out`, `rejected` y `unknown` (`unknown_outcome` en errores). Son observaciones del proceso, no estados de Task ni de Execution. `succeeded` conduce a validación; solo el Kernel puede aceptar el resultado y cerrar la Execution. `failed`, `cancelled`, `timed_out` y `rejected` se registran en el Attempt y la policy determina si la Execution termina o pasa a `RETRY_WAIT`. `unknown`/`unknown_outcome` debe quedar como `OUTCOME_UNKNOWN`, con efectos externos bloqueados para retry hasta completar reconciliación. `EXPIRED` es un estado del Control Plane previo al inicio y nunca lo declara el runtime. El runtime no declara una Task completada ni cambia estado de negocio. Kernel acepta, rechaza o solicita corrección según criterios y policy.
 
 ## 7. Errores y retry
 
@@ -133,7 +135,7 @@ Estados propuestos: succeeded, failed, cancelled, timed_out, rejected y unknown.
 | invalid_output | Resultado inválido | No aceptar |
 | unknown_outcome | Efecto posiblemente realizado | Reconciliar; nunca retry ciego |
 
-La clasificación del runtime es observación; Execution Plane aplica la política de reintento.
+La clasificación del runtime es observación; Execution Plane aplica la política de reintento. Un nuevo retry técnico crea otro `attempt_id` dentro de la misma `execution_id`; replanificación o cambio de snapshot requiere una nueva Execution. Nunca reabrir un Attempt terminal.
 
 ## 8. Extensiones y versionado
 
@@ -174,3 +176,22 @@ Cada ejecución de suite produce evidencia versionada con adapter, commit, contr
 7. Posponer migración/checkpoints avanzados hasta disponer de evidencia.
 
 No es necesario instalar ni seleccionar hoy un framework externo.
+
+
+## 12. Secuencia y entrega de eventos del runtime
+
+La secuencia del Execution Envelope es monotónica dentro de cada `attempt_id`; el runtime no puede reiniciarla ni reutilizarla con otro Attempt. NEXUS valida identidad, fencing token, contrato y secuencia antes de aceptar un evento. Duplicados con el mismo event ID/hash son idempotentes; mismo ID con contenido distinto se rechaza y audita. Los gaps se tratan según el tipo de evento: eventos de progreso pueden tolerar pérdida/reordenamiento si el contrato lo declara; eventos que representen una transición o efecto requieren reconciliación y no se aplican fuera de orden.
+
+Los eventos emitidos por el runtime son observaciones/solicitudes, no DomainEvents confirmados. Kernel valida y decide si una observación produce transición canónica; la persistencia de esa transición y su OutboxMessage sigue el contrato transaccional de API/Event Contracts. No confundir stream de runtime, DomainEvent, OutboxMessage y entrega al consumidor.
+
+La desconexión del stream no demuestra que el runtime haya terminado. NEXUS consulta/termina el RuntimeInstance, reconcilia operaciones en curso y registra un outcome explícito. Los checkpoints y replay solo están disponibles cuando la extensión está negociada y el snapshot/adapter garantizan compatibilidad; nunca reproducir efectos externos sin idempotencia o reconciliación.
+
+## 13. Seguridad de herramientas y contexto delegado
+
+El Execution Envelope no concede por sí mismo permiso para invocar herramientas. Cada ToolInvocation referencia un contexto de autorización verificable y de corta duración que preserve actor_principal, workload_principal, effective_principal, delegation_chain, tenant_id, audience, scopes, resource, purpose, policy_version, expires_at y correlation/causation IDs. El contexto se origina en NEXUS, no en el agente, runtime, prompt o metadata MCP.
+
+El adapter verifica integridad, audience, expiración y estado de revocación; el Tool Gateway reevalúa autorización al ejecutar el efecto. Los permisos efectivos son la intersección de grants del actor, workload, delegación y policy. No se transfieren bearer tokens del portal ni credenciales humanas. El runtime recibe únicamente referencias a credenciales efímeras por operación, nunca secretos globales.
+
+El manifiesto de runtime/adapter fija versión, digest de schemas y capacidades; cualquier cambio requiere nueva conformidad. Las salidas de runtime/tool/MCP son datos no confiables, con provenance y clasificación preservadas; no pueden alterar policy, contexto, scopes ni estado canónico. El adapter no resuelve URLs ni destinos fuera de la política de egress del Tool Gateway.
+
+La suite de conformidad añade: token cross-audience; delegación vencida/revocada; principal/tenant spoofing; digest/schema alterado; output con prompt injection; intento SSRF y redirect; egress bloqueado; secreto canario; kill switch y revocación durante ejecución.
