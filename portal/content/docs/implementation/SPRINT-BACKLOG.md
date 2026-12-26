@@ -18,8 +18,11 @@
 
 ## S03 — Agent Registry
 
-- Manifiestos, JSON Schemas, roles, capabilities, skills, límites y ciclo de vida.
-- Aceptación: schemas positivos/negativos, versión inmutable y registro sin ejecutar contenido.
+- Identidad lógica namespaced y ownership; manifiestos canonicalizados/versionados; schemas, prompts, skills y dependencias fijados por digest.
+- Lifecycle autorizado de identidad/versión; trust/conformance evidence; capabilities claims separados de eligibility y authorization.
+- Aceptación: aislamiento tenant/owner; schema y digest reproducibles; versiones publicadas inmutables; transiciones autorizadas/auditadas; revocación y cache invalidation; suite negativa de manifest tampering, capability spoofing, replay, actor no autorizado y referencias cross-tenant.
+- No activar por commit/YAML ni ejecutar contenido al registrar; aprobación, activación y autorización son decisiones separadas.
+- **Estado observado:** AgentDefinition almacena key/version integer/manifest JSON con validación mínima de name/role/system_prompt; agentes operativos son filas mutables sin AgentVersion. No hay Registry, digest, ownership, lifecycle completo ni conformance.
 
 ## S04 — Mission & Task Planning
 
