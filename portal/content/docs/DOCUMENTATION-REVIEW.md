@@ -481,3 +481,30 @@ Se fijó la separación normativa:
 Se añadieron FR-PLN-004/005 y FR-SCH-001/002, se ampliaron los gates S04/S07, la trazabilidad y el Capability Catalog. La inspección del baseline confirmó que Mission no tiene project_id/plan_version/lifecycle propio, que TaskDependency apunta directamente a Task, que no existen MissionPlanVersion/PlanTaskDefinition/PlanDependency en SQLAlchemy y que no hay scheduler, fairness, cuotas, backpressure ni detector de stalls/starvation. El endpoint actual solo crea aristas hacia Tasks preexistentes de la misma misión; eso limita ciertos ciclos en el flujo de creación actual, pero no sustituye un validador completo de DAG.
 
 Todos los requisitos nuevos permanecen `planned`; no se modificó código ni se ejecutaron pruebas funcionales de Planner/Scheduler. Las revisiones semánticas de los documentos afectados permanecen abiertas y PR #11 continúa Draft.
+
+
+## 48. Agent Manager y Agent Registry — identidad, lifecycle y asignación
+
+Se revisaron los contratos existentes de agente/runtime, la arquitectura agnóstica, manifiestos YAML, schemas/modelos/rutas/servicios del baseline, pruebas de catálogo, Product Requirements, Capability Catalog, Traceability, Sprint Backlog e Implementation Status.
+
+### Hallazgos y decisiones
+
+1. **Identidad fragmentada:** `Agent` representa una fila mutable con nombre global único y estados `active/inactive/archived`; `AgentDefinition` es otro modelo con key, version integer y manifest JSON. No existe una identidad lógica namespaced ni un Registry que conecte de forma canónica ambas representaciones.
+2. **Versionado insuficiente:** `AgentDefinition` no demuestra inmutabilidad de versiones, canonicalización, digest ni closure de prompts/schemas/skills/dependencias. Un número entero no acredita integridad del contenido.
+3. **Validación insuficiente:** el endpoint de definiciones solo exige `name`, `role` y `system_prompt`; la prueba YAML comprueba presencia de campos y `max_iterations > 0`. No demuestra schema validation completa, firma, provenance, conformance o ejecución.
+4. **Lifecycle incompleto:** PATCH puede cambiar status/config de Agent directamente. No se observaron comandos de aprobación/publicación/suspensión/revocación/retiro, separación de funciones ni invalidación de grants.
+5. **Asignación débil:** `create_task` solo comprueba que el agente asignado exista y esté ACTIVE. No verifica capacidades, runtime/adapter, contrato, policy, tenant, clasificación, región, presupuesto, concurrencia o readiness.
+6. **Seguridad de capabilities:** claims del manifiesto no equivalen a conformance, eligibility ni authorization. El Registry no concede permisos; Kernel revalida policy y grants por operación.
+7. **Teams y upgrades:** no se encontró Agent Team/handoff ejecutable, rollout/canary ni rollback con snapshots fijados. Se especifican sin herencia de grants/contexto y sin mutar ejecuciones in-flight.
+8. **Health y capacity:** estado administrativo, salud de runtime y capacidad de admisión deben ser señales distintas con provenance/freshness; no se observó este plano.
+
+### Cambios documentales
+
+- Nuevo `agents/AGENT-REGISTRY-AND-LIFECYCLE.md` con modelo de identidad/ownership, manifiesto/digest, claims/conformance/eligibility/authorization, lifecycle, selección, delegación, teams/handoffs, upgrades, health/capacity, pruebas negativas y gates.
+- FR-AGT-008–015 añadidos a Product Requirements y trazabilidad individual con sprints y evidencia.
+- S03 ampliado con aceptación verificable y estado observado; Capability Catalog e Implementation Status alineados.
+- Registro documental y changelog actualizados. Todos los requisitos nuevos permanecen `planned`; no se modificó backend, schemas, base de datos ni runtime.
+
+### Límites de evidencia
+
+La inspección de código se refiere al baseline `34130347f910a08b0860b5012a3b7d779b1c56d2` en `main`, no demuestra ausencia de cambios posteriores en otros commits ni comportamiento en producción. No se ejecutaron pruebas funcionales nuevas del API ni pruebas cross-tenant/concurrencia. Los checks CI del HEAD documental deben repetirse después de estos cambios. La revisión semántica del corpus permanece abierta; PR #11 sigue Draft y no se autoriza implementación ni merge.
