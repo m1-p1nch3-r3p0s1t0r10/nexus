@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26 — Agent Registry, identidad y lifecycle
+
+- Añadida especificación de identidad namespaced, ownership, manifiestos inmutables y digest del closure ejecutable.
+- Separados capability claims, conformance, eligibility y authorization; definidos assignment, delegación y handoffs auditables.
+- Añadidos lifecycle de suspensión/revocación, upgrades/rollback, health/capacity y pruebas negativas.
+- FR-AGT-008–015 y gates S03/S04/S06/S07/S09/S10/S12 alineados; baseline y brechas registrados. Todo permanece planned; sin cambios de implementación.
+
+
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
 ## 2026-12-25 — Mission Planning y Scheduler
