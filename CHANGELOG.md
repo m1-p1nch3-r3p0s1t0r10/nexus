@@ -2,6 +2,13 @@
 
 All notable repository changes are recorded here. This file tracks repository changes, not deployment status.
 
+## 2026-12-25 — Mission Planning y Scheduler
+
+- Separados MissionPlanVersion/PlanTaskDefinition/PlanDependency inmutables de Task instances y su lifecycle.
+- Definido lifecycle de Mission, replanificación segura, ciclo testigo y orden topológico determinista.
+- Especificados scheduler elegible, fairness tenant/proyecto, aging, cuotas, backpressure y detección de stalls/starvation.
+- Añadidos FR-PLN-004/005 y FR-SCH-001/002 con gates S04/S07; baseline y brechas documentados, sin implementación.
+
 ## 2026-12-25 — Memory OS: taxonomía, indexación y borrado coherentes
 
 - Separados memory_type, scope_type y categorías semánticas; Project/Agent se tratan como scopes.
