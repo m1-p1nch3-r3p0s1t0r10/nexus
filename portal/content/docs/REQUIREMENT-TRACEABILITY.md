@@ -51,7 +51,9 @@ Los siguientes requisitos quedan asignados al roadmap, pero permanecen planned h
 
 | Requisito/capacidad | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
 |---|---|---:|---|---|
-| FR-TSK-004 + FR-PLN-001/002/003 | Planner | S04 | planned | Tests de ciclos, orden determinista, snapshot/versionado y replanificación autorizada |
+| FR-TSK-004 + FR-PLN-001/002/003/004 | Planner / plan model | S04 | planned | DAG completo validado, ciclo testigo, orden determinista, MissionPlanVersion inmutable, Task instances separadas, snapshot y replanificación/carry-forward autorizado |
+| FR-PLN-005 | Mission lifecycle | S04/S06 | planned | Transiciones de Mission en Kernel; completion/failure/cancel solo tras reconciliar nodos requeridos, Tasks, Executions y efectos externos |
+| FR-SCH-001/002 | Scheduler fairness & liveness | S07 | planned | Elegibilidad, fairness tenant/proyecto, aging, quotas, backpressure, límites de concurrencia, stalls/deadlocks/starvation y chaos tests |
 | FR-ORC-001/002/003 | Durable orchestration | S07 | planned | ADR-009 aprobado, benchmark, adapter, recovery/failure tests y reconciliación |
 | FR-TSK-007 + FR-EXE-009/010 | Execution model | S06 | planned | Task/Execution/Attempt con identidad diferenciada, historial de intentos, resultados/errores/artefactos y validación estructurada por Kernel |
 | FR-POL-001 + CAP-009 | Authorization | S01 | planned | Authz por actor, tenant, proyecto, recurso y contexto en cada invocación; pruebas negativas server-side |
