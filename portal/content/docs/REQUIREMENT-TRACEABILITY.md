@@ -149,3 +149,19 @@ Estos requisitos amplían FR-MEM-005–010. `memory_type` (working/episodic/sema
 | FR-SEC-013 | S06/S09/S12 | planned | Aislamiento real de proceso/filesystem/red y cuotas duras; sin host mounts/socket Docker/credenciales globales; escape y resource-exhaustion tests. |
 
 Estos requisitos refinan FR-TOL-001/002/007, FR-IAM-001–006 y FR-APR-001; no crean una fase adicional ni cambian las prioridades de los gates. Ninguno está demostrado en el baseline.
+
+
+## Trazabilidad adicional — Agent Registry y lifecycle
+
+| Requisito | Dominio | Sprint objetivo | Estado observado | Evidencia / condición de cierre |
+|---|---|---:|---|---|
+| FR-AGT-008 | Agent identity & ownership | S01/S03 | `planned` | Identidad namespaced por tenant/owner, referencias no reutilizables, ownership server-side y pruebas negativas cross-tenant; el modelo actual usa nombre global único y no demuestra tenant ownership. |
+| FR-AGT-009 | Immutable manifest versions | S03 | `planned` | Versiones publicadas inmutables, canonicalización determinista, digest y closure de prompts/schemas/skills/dependencias fijado; AgentDefinition actual solo almacena JSON mutable con version integer. |
+| FR-AGT-010 | Capability conformance | S03/S06 | `planned` | Claims separados de conformance, eligibility y autorización; evidencia exacta por agent/adapter/runtime/contract/environment y pruebas de claims falsos o incompatibles. |
+| FR-AGT-011 | Assignment eligibility | S04/S06/S07 | `planned` | Selección determinista por capacidades conformes, policy, clasificación, región, presupuesto, concurrencia y disponibilidad; registrar razones y fijar Assignment/RuntimeBinding. |
+| FR-AGT-012 | Registry lifecycle & revocation | S01/S03/S09 | `planned` | Transiciones autorizadas/auditadas, suspensión/revocación efectiva, invalidación de grants y carreras con asignación; no basta actualizar un enum o etiqueta YAML. |
+| FR-AGT-013 | Safe rollout & rollback | S03/S06/S10/S12 | `planned` | Versiones nuevas no mutan ejecuciones fijadas; shadow/canary sin side effects, rollback detiene nuevas asignaciones y preserva in-flight work/auditoría. |
+| FR-AGT-014 | Teams & handoffs | S04/S06/S09 | `planned` | Composición versionada, handoff con provenance/contexto mínimo, receptor revalida permisos; grants y credenciales nunca se heredan automáticamente. |
+| FR-AGT-015 | Runtime readiness & capacity | S06/S07/S10 | `planned` | Health/capacity autenticados, con origen/timestamp/TTL, separados de estado administrativo; Scheduler aplica backpressure y no trata disponibilidad como autorización. |
+
+Todos los requisitos permanecen `planned`; la inspección del baseline no encontró Registry, lifecycle completo, Runtime Manager, Agent Teams ni asignación por conformance. La especificación se desarrolla en [Agent Registry, identidad y ciclo de vida](agents/AGENT-REGISTRY-AND-LIFECYCLE.md).
