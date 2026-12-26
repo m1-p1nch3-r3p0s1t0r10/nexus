@@ -47,6 +47,9 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 
 ## 6. Execution OS y runtimes
 - Scheduler y workers desacoplados de la API.
+- Elegibilidad por dependencias aceptadas, identidad/policy, capacidades, approvals, budgets y cuotas.
+- Fairness jerárquica por tenant/proyecto, prioridad con aging, admission control y backpressure.
+- Detección de ciclos, dependencias imposibles, stalls, lease expiries y starvation.
 - Separación Task, Execution y ExecutionAttempt.
 - Leases, heartbeat, fencing, cancelación, recuperación y reconciliación.
 - Native Runtime de referencia y adaptadores de frameworks/runtimes externos opcionales.
@@ -171,6 +174,8 @@ Esta ampliación refina las capacidades existentes; no las marca como implementa
 
 ### P0 — Fundamentos
 - Planner DAG determinista: validación, detección de ciclos, orden topológico, restricciones, plan versionado y replanificación controlada.
+- Scheduler justo y resiliente: colas jerárquicas tenant/proyecto, cuotas, aging, backpressure, límites de concurrencia, detección de stalls/starvation y recuperación fenced.
+- Mission lifecycle: transiciones canónicas derivadas de resultados aceptados y reconciliación de Tasks/Executions; no cierre prematuro.
 - Identity & Authorization: identidad humana/de servicio, tenant/project scope, RBAC + atributos, denegación por defecto y enforcement server-side.
 - Execution domain: Task, Execution y Attempt separados, snapshots inmutables y aceptación por Kernel.
 - Idempotency & Recovery: reserva atómica, hash de payload, deduplicación, reconciliación de efectos inciertos y outbox si se requiere publicación durable.
