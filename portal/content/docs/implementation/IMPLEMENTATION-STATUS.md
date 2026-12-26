@@ -80,6 +80,10 @@ No se observaron en el código inspeccionado endpoints de actualización/archivo
 - Al crear una tarea, las dependencias deben existir, pertenecer a la misma misión y no repetirse. El código también rechaza una referencia a la propia tarea.
 - **No hay detección de ciclos en el código actual.** Tampoco hay orden topológico, plan reproducible, versionado de planes ni replanificación.
 - No hay lifecycle de misión ni reconciliación del estado de misión a partir de sus tareas.
+
+La lectura del modelo y rutas confirma límites adicionales: `Mission` no contiene `project_id`, `plan_version_id` ni una máquina de estados propia; usa el enum compartido `WorkStatus` y la API solo crea/lista/consulta misiones. `Task` no referencia una definición de nodo ni una versión de plan; `TaskDependency` almacena aristas directamente entre filas Task. No existen `MissionPlanVersion`, `PlanTaskDefinition` ni `PlanDependency` en SQLAlchemy. La creación actual solo permite que una Task nueva apunte a Tasks ya existentes de la misma misión; esto impide ciertos ciclos por la forma del endpoint, pero no es un validador general de DAG y no protege futuras operaciones de edición/importación. No hay endpoint para editar dependencias ni publicar/replanificar planes.
+
+El `priority` de Mission/Task se persiste y ordena el listado de Tasks, pero no existe scheduler ni semántica de prioridad/fairness/aging. No se observan colas de elegibilidad, cuotas jerárquicas, admission control, backpressure, leases, heartbeats, worker claims, detección de starvation/stalls ni reconciliación de deadlocks. La ruta de transición de Task permite solicitar estados del enum compartido; el Kernel valida la transición y dependencias al solicitar READY, pero no implementa aceptación estructurada de resultados ni lifecycle de Mission.
 - `SELECT ... FOR UPDATE` reduce carreras en motores que soportan bloqueo de filas; la suite actual no demuestra concurrencia real en PostgreSQL.
 
 ## 6. Eventos de dominio
