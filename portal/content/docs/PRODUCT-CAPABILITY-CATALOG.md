@@ -230,3 +230,13 @@ La capacidad Tool Gateway + MCP incorpora identidad separada de cliente, servido
 **Criterio de aceptación:** no ejecutar servidores/tools en estado unverified; no aceptar cambios de manifest/schema sin nueva revisión; no permitir SSRF/DNS rebinding/redirect a destinos privados; no reenviar credenciales humanas; no permitir que outputs alteren policy o provoquen escalamiento; bloquear egress no aprobado; revocar servidor/adapter y credenciales sin perder auditoría. Pruebas deben ejecutarse con componentes reales seleccionados, no solo mocks.
 
 FR-TOL-008–012 y FR-SEC-013 son planned. MCP no es un mecanismo de autorización y el baseline no incluye Tool Gateway, egress proxy, sandbox ni verificación de firmas.
+
+## Agent Registry y gobierno de versiones
+- Identidades lógicas namespaced con ownership y aislamiento tenant.
+- Manifiestos inmutables con canonicalización, digest y closure de referencias ejecutables.
+- Lifecycle autorizado de draft/validated/reviewed/approved/published/active/suspended/revoked/deprecated/retired.
+- Capability claims, conformance, eligibility y authorization como decisiones separadas.
+- Asignación reproducible por Kernel con razones, snapshots y RuntimeBinding fijado.
+- Agent Teams y handoffs auditables sin herencia de grants ni memoria privada.
+- Upgrade, canary, rollback y revocación sin mutar ejecuciones en curso.
+- Readiness/capacity con provenance y freshness; no equivale a autorización.
