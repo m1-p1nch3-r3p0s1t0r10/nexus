@@ -157,3 +157,8 @@ Se reabrió la revisión semántica de `quality/AGENT-EVALUATION-AND-QUALITY.md`
 ## Actualización de revisión — 2026-12-25 (Memory OS cross-store y borrado)
 
 Se alinearon `memory/MEMORY-ARCHITECTURE.md`, `intelligence/MODEL-GATEWAY-AND-MEMORY.md`, `product/DATA-GOVERNANCE-AND-PRIVACY.md`, `operations/RELIABILITY-AND-RECOVERY.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `implementation/SPRINT-BACKLOG.md` e `IMPLEMENTATION-STATUS.md`. La revisión semántica de los documentos afectados permanece en curso. Los cambios no demuestran Outbox, ACL, embeddings, Qdrant retrieval, cache, tombstones, purge workers ni recovery implementados.
+
+
+## Actualización de revisión — 2026-12-25 (Mission Planning y Scheduler)
+
+Se reabrió la revisión semántica de `architecture/DOMAIN-MODEL.md`, `domain/DOMAIN-MODEL.md`, `execution/EXECUTION-PLANE.md`, `PRODUCT-REQUIREMENTS.md`, `PRODUCT-CAPABILITY-CATALOG.md`, `REQUIREMENT-TRACEABILITY.md`, `implementation/SPRINT-BACKLOG.md` e `IMPLEMENTATION-STATUS.md`. El alcance incluye plan/node/task ownership, lifecycle de Mission, replanificación, validación DAG, fairness y liveness del scheduler. Los requisitos FR-PLN-004/005 y FR-SCH-001/002 permanecen planned; no se cierra la revisión ni se acredita implementación.
