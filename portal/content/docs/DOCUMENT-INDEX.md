@@ -27,6 +27,7 @@ Este índice distingue documentos normativos, especificaciones objetivo, inventa
 - [Agent System](agents/AGENT-SYSTEM.md) y [Agent Catalog](agents/AGENT-CATALOG.md): sistema y roles de agentes.
 - [Agent Contract](agents/AGENT-CONTRACT.md): contrato lógico del agente.
 - [Agent Runtime Contracts](agents/AGENT-RUNTIME-CONTRACTS.md): manifiesto, envelope, eventos, errores y resultado.
+- [Agent Registry and Lifecycle](agents/AGENT-REGISTRY-AND-LIFECYCLE.md): identidad, ownership, versionado, conformance, asignación, handoffs, revocación y rollback.
 - [Adapter Conformance](agents/ADAPTER-CONFORMANCE.md): pruebas y habilitación de adaptadores.
 - [Skills System](agents/SKILLS-SYSTEM.md): skills y límites.
 - [Execution Plane](execution/EXECUTION-PLANE.md): Task/Execution/Attempt, leases, fencing, sandbox y recuperación.
