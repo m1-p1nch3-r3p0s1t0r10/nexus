@@ -28,6 +28,10 @@
 - FR-TSK-007 P0: registrar intentos, resultados, errores y artefactos.
 - FR-TSK-008 P1: reintentos, cancelación cooperativa y approvals.
 - FR-TSK-009 P1: replanificación versionada con auditoría y presupuesto.
+- FR-PLN-004 P0: separar `MissionPlanVersion`, `PlanTaskDefinition` y `PlanDependency` inmutables de las instancias operativas `Task`; cada Task referencia plan/node key y conserva su propio lifecycle.
+- FR-PLN-005 P0: gobernar lifecycle de Mission en Kernel; cierre completed/failed/cancelled exige reconciliar nodos requeridos, Tasks, Executions y efectos externos.
+- FR-SCH-001 P1: despachar solo Tasks elegibles mediante fairness jerárquica tenant/proyecto, cuotas, prioridad con aging, límites de concurrencia y backpressure.
+- FR-SCH-002 P1: detectar y clasificar ciclos, dependencias imposibles, stalls operativos y starvation; no alterar DAG ni reasignar efectos inciertos para forzar progreso.
 
 ## 4. Ejecución y runtimes
 - FR-EXE-001 P0: ejecución referencia tarea y versión de agente.
@@ -114,7 +118,7 @@ Todos los requisitos de esta sección comienzan en planned. Su inclusión no acr
 ### Planning & orchestration
 - FR-PLN-001 P0: producir un orden topológico determinista para DAG ya validados sin alterar la definición versionada.
 - FR-PLN-002 P0: publicar versiones inmutables de plan; cada ejecución conserva plan y snapshots.
-- FR-PLN-003 P1: replanificación controlada como nueva versión, con diff, motivo y autorización.
+- FR-PLN-003 P1: replanificación controlada como nueva versión inmutable, con diff, motivo, autorización, digest semántico y reglas verificables de carry-forward/reuse de Tasks y outputs; no mutar snapshots ni duplicar efectos externos inciertos.
 - FR-ORC-001 P1: integrar motor durable mediante adapter versionado sin filtrar tipos del motor al dominio.
 - FR-ORC-002 P1: señales, timers, cancelación, recuperación y retries acotados.
 - FR-ORC-003 P1: reconciliar estado canónico NEXUS con estado técnico y efectos externos.
