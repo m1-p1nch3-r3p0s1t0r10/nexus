@@ -1,7 +1,7 @@
 # Registro de control documental
 
 **Repositorio:** `m1-p1nch3-r3p0s1t0r10/nexus`  
-**Fecha de inventario:** 2026-12-25  
+**Fecha de inventario:** 2026-12-26  
 **Alcance:** los 87 archivos Markdown del repositorio, no solo el portal documental.  
 **Estado general:** auditoría en curso; no declarar corpus completo hasta que cada fila tenga revisión semántica cerrada y los checks automáticos pasen.
 
@@ -31,12 +31,13 @@ No se utilizará `Revisión cerrada` hasta que se cumplan simultáneamente: cohe
 | [`PROJECT-CHARTER.md`](../PROJECT-CHARTER.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`PROJECT-DEFINITION.md`](../PROJECT-DEFINITION.md) | Product | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
 | [`REQUIREMENT-TRACEABILITY.md`](../REQUIREMENT-TRACEABILITY.md) | Quality & Requirements | Observed status/audit | Revisión semántica en curso | 2026-12-25 |
-| [`agents/ADAPTER-CONFORMANCE.md`](../agents/ADAPTER-CONFORMANCE.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/AGENT-CATALOG.md`](../agents/AGENT-CATALOG.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/AGENT-CONTRACT.md`](../agents/AGENT-CONTRACT.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
-| [`agents/AGENT-SYSTEM.md`](../agents/AGENT-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
-| [`agents/SKILLS-SYSTEM.md`](../agents/SKILLS-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión focalizada cerrada | 2026-12-22 |
+| [`agents/ADAPTER-CONFORMANCE.md`](../agents/ADAPTER-CONFORMANCE.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/AGENT-CATALOG.md`](../agents/AGENT-CATALOG.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/AGENT-CONTRACT.md`](../agents/AGENT-CONTRACT.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/AGENT-RUNTIME-CONTRACTS.md`](../agents/AGENT-RUNTIME-CONTRACTS.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/AGENT-REGISTRY-AND-LIFECYCLE.md`](../agents/AGENT-REGISTRY-AND-LIFECYCLE.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/AGENT-SYSTEM.md`](../agents/AGENT-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
+| [`agents/SKILLS-SYSTEM.md`](../agents/SKILLS-SYSTEM.md) | Agent Platform | Normative or target specification | Revisión semántica en curso | 2026-12-26 |
 | [`api/API-AND-EVENT-CONTRACTS.md`](../api/API-AND-EVENT-CONTRACTS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`api/API-STANDARDS.md`](../api/API-STANDARDS.md) | API & Platform | Normative or target specification | Revisión semántica en curso | 2026-12-25 |
 | [`architecture/ADRS.md`](../architecture/ADRS.md) | Architecture & Kernel | Normative or target specification | Revisión semántica en curso | 2026-12-23 |
