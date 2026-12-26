@@ -17,6 +17,14 @@
 - FR-AGT-005 P1: publicar, activar, deshabilitar y retirar versiones.
 - FR-AGT-006 P1: evaluar versiones con datasets y rúbricas fijadas.
 - FR-AGT-007 P0: negociar capacidades del runtime sin dependencia obligatoria de framework.
+- FR-AGT-008 P0: mantener identidad lógica de agente namespaced por tenant/owner, con ownership y referencias no reutilizables.
+- FR-AGT-009 P0: publicar versiones inmutables de manifiestos con canonicalización, digest y closure de referencias ejecutables.
+- FR-AGT-010 P0: separar capability claims, conformance, eligibility y authorization; validar la combinación exacta agente/runtime/adapter/contrato.
+- FR-AGT-011 P0: asignar agentes mediante intersección de requisitos, capacidades conformes, policy, clasificación, región, presupuesto y disponibilidad; registrar decisión y razones.
+- FR-AGT-012 P1: gobernar lifecycle de identidad y versión, suspensión, revocación, deprecación, retiro y aprobación mediante comandos autorizados y auditados.
+- FR-AGT-013 P1: soportar upgrades, canary y rollback sin mutar snapshots ni reasignar silenciosamente ejecuciones en curso.
+- FR-AGT-014 P1: componer Agent Teams y handoffs auditables sin herencia automática de grants, memoria ni credenciales.
+- FR-AGT-015 P1: observar readiness/capacity con provenance y freshness, separadas del estado administrativo y de autorización.
 
 ## 3. Misiones y tareas
 - FR-TSK-001 P0: crear misiones ligadas a proyecto y versión.
