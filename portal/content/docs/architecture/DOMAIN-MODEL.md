@@ -54,7 +54,7 @@ Los objetos publicados no se editan in-place. Los cambios crean nueva versión c
 
 - Project: draft, active, on_hold, completed, archived.
 - Agent version: draft, validated, reviewed, published, deprecated, retired.
-- Mission: draft, planned, awaiting_approval, ready, running, completed, failed, cancellation_requested, cancelled.
+- Mission: draft, planned, awaiting_approval, ready, running, blocked, completed, failed, cancellation_requested, cancelled.
 - Task: pending, blocked, ready, running, cancellation_requested, completed, failed, cancelled.
 - Execution (agregado durable): queued, active, cancellation_requested, validating, retry_wait, succeeded, failed, cancelled, rejected, expired, outcome_unknown.
 - ExecutionAttempt (historial append-only): pending, claimed, starting, running, cancelling, validating, succeeded, failed, cancelled, timed_out, rejected, lost, outcome_unknown.
@@ -79,10 +79,11 @@ Mission es la raíz que publica planes y gobierna su lifecycle; su progreso se a
 - `DRAFT → PLANNED`: existe una MissionPlanVersion validada y publicada.
 - `PLANNED → AWAITING_APPROVAL` o `READY`: según approval policy y presupuesto.
 - `READY → RUNNING`: se acepta al menos una Task ejecutable/Execution.
+- `READY/RUNNING → BLOCKED → READY`: existe una causa durable que impide progreso y se reanuda solo tras resolverla y revalidar policy/dependencias.
 - `RUNNING → COMPLETED`: todas las Tasks requeridas están completadas y aceptadas, sin Tasks activas, bloqueos ni efectos externos inciertos.
 - `RUNNING → FAILED`: existe una Task requerida irrecuperable conforme a retry/replan policy, y el Kernel acepta el fallo de la misión.
 - `DRAFT/PLANNED/AWAITING_APPROVAL/READY/RUNNING → CANCELLATION_REQUESTED → CANCELLED`: la cancelación solo cierra cuando las Tasks/Executions requeridas y efectos externos se han reconciliado; la aceptación inicial no equivale a terminación.
-- Una misión con dependencias imposibles, aprobación pendiente, presupuesto agotado o capacidad no disponible permanece explícitamente bloqueada/pendiente de intervención; no se marca completed ni se fuerza una transición terminal.
+- Una misión con una dependencia requerida imposible o un hold de policy puede pasar a `BLOCKED` con causa y owner explícitos; vuelve a `READY` solo tras resolver la causa y revalidar. Aprobación pendiente usa `AWAITING_APPROVAL`. Saturación/capacidad temporal no convierte la misión en FAILED ni bloquea un worker: permanece READY/RUNNING sin claim hasta recuperar capacidad.
 
 La misión no se considera completada porque todas las Tasks existentes estén terminales si faltan nodos requeridos del plan o una aceptación de resultado. Las Tasks opcionales y ramas condicionales deben declarar explícitamente su semántica en el plan publicado.
 
@@ -133,14 +134,14 @@ La tabla de agregados de §2 identifica invariantes, no una jerarquía de objeto
 | Organization | organización, membresías y pertenencia tenant | proyectos y ejecuciones |
 | Project | metadatos y versiones de proyecto, requisitos y decisiones | estado operativo de misiones/tareas |
 | Agent | manifiesto, versiones y publicación del agente | procesos runtime y ejecuciones |
-| Mission | plan y versión del DAG; dependencias pertenecen a la versión inmutable del plan | lifecycle mutable de cada Task y sus Execution |
-| Task | estado de negocio de la tarea y asignación vigente | grafo publicado del plan y estado interno de Execution |
+| Mission | lifecycle de misión y puntero a plan vigente | definición inmutable del DAG y lifecycle de Tasks |
+| MissionPlanVersion | definición inmutable de nodos/aristas y digest del plan | lifecycle mutable de Mission y Tasks |
+| Task | estado de negocio de una instancia de PlanTaskDefinition y assignment vigente | topología del plan y estado interno de Execution |
 | Execution | snapshot de ejecución, estado durable y referencias a intentos | proceso externo RuntimeInstance |
 | Tool | definición/versiones de herramienta y conexión gobernada | efecto concreto de cada invocación |
 | Model | proveedor, perfil/versiones y política de uso | petición externa en curso |
 | Memory | registro canónico, scope, ACL, provenance, retención y tombstone | chunks, embeddings y caches reconstruibles |
 | Artifact | metadata/versiones, checksum, clasificación y ownership | blobs físicos gestionados por Storage Adapter |
-
 | Approval | solicitud, decisión, hash aprobado, scope y consumo | ejecución del efecto aprobado |
 | Policy | versiones publicadas y decisiones evaluadas | permisos persistentes implícitos en snapshots |
 | Audit | registro append-only de auditoría | estado mutable de dominio |
