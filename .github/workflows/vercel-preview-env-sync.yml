@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   sync-preview:
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/docs/nexus-agent-platform-proposal') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'docs/nexus-agent-platform-proposal')
     name: Sync isolated OAuth configuration to Vercel Preview
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -52,7 +53,7 @@ jobs:
           AUTH_SECRET: ${{ secrets.AUTH_PREVIEW_SECRET }}
           NEXUS_ALLOWED_USERS: ${{ secrets.NEXUS_PREVIEW_ALLOWED_USERS }}
           AUTH_URL: https://nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app
-          PREVIEW_BRANCH: docs/enterprise-completion-review
+          PREVIEW_BRANCH: docs/nexus-agent-platform-proposal
         shell: bash
         run: |
           set -euo pipefail

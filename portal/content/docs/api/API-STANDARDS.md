@@ -39,3 +39,14 @@ En el código inspeccionado no se encontró middleware de correlation ID, pagina
 ## Referencia normativa ampliada
 
 Para envelope de error, idempotencia concurrente, eventos, outbox, webhooks firmados y compatibilidad consumidor/proveedor, consultar [API and Event Contracts](API-AND-EVENT-CONTRACTS.md).
+
+
+## Responsabilidad y precedencia documental
+
+Este archivo define el resumen de convenciones y los principios que deben cumplir todas las APIs. Los detalles normativos ejecutables (versionado, compatibilidad, deprecación, paginación, semántica de comandos, concurrencia, idempotencia, errores, límites, correlación, privacidad y pruebas) viven en API and Event Contracts, que prevalece ante cualquier diferencia de detalle. El inventario de endpoints existentes vive en API Contracts — baseline y no debe mezclarse con capacidades objetivo.
+
+## Gate de aceptación por endpoint
+
+Antes de publicar un endpoint, su ficha declara: owner; versión y OpenAPI schema; método/semántica; authn/authz y tenant scope; request/response; errores; paginación/filtros/orden si aplica; idempotencia/retry; concurrencia; límites; clasificación/retención de datos; eventos/efectos; deprecación; ejemplos; pruebas provider/consumer y requisito/ADR relacionado. La ausencia de una dimensión se justifica como no aplicable, no se omite silenciosamente.
+
+**Estado:** estos gates son normativos; no afirman que los endpoints del baseline los cumplan.

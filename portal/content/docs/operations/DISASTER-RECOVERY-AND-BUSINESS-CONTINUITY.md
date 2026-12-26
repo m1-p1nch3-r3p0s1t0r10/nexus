@@ -47,3 +47,25 @@ Los procesos de restore deben aplicar tombstones y registros de borrado posterio
 ## 7. Criterio de preparación
 
 No declarar continuidad probada hasta restaurar en entorno aislado, verificar datos y ejecutar flujo funcional. Un backup exitoso sin restore drill no demuestra recuperabilidad.
+
+
+## 8. Consistencia temporal y recuperación por componente
+
+El orden de restauración no implica que todos los componentes compartan un snapshot distribuido. Mantener un manifiesto de recuperación que relacione backup PostgreSQL (backup ID, timeline, WAL LSN/PITR target, schema version), versiones de artefactos, versión de aplicación y watermarks de índices derivados. Cualquier discrepancia entre el punto canónico y los stores secundarios se reconcilia antes de reanudar.
+
+- **PostgreSQL:** restaurar backup base + WAL continuo al punto aprobado; verificar constraints, integridad, tenant ownership y auditoría.
+- **Object storage:** restaurar versiones inmutables referenciadas por el manifiesto; verificar checksum/size/MIME/ACL. Cuarentena ante objeto ausente o distinto.
+- **Redis:** recrear desde fuentes canónicas. Descartar locks, leases, claims, sesiones, grants y contadores efímeros antiguos.
+- **Qdrant:** reconstruir desde datos canónicos con el pipeline/version de embeddings registrado; no servir índices incompletos o sin ACL.
+- **Outbox/Inbox:** reconciliar IDs y ACKs; permitir redelivery idempotente, no exactly-once.
+- **Secret manager/identidad:** recuperar acceso con doble control y rotar credenciales potencialmente expuestas; reaplicar revocaciones posteriores al backup.
+
+### 8.1 Reglas de no-regresión de seguridad
+
+La restauración no puede resucitar permisos. Antes de habilitar egress o workers, aplicar revocaciones, tombstones, expiraciones y cambios de membresía posteriores al punto restaurado. Invalidar tokens/sesiones, grants, approvals consumidas/revocadas y cachés de policy según journal autoritativo. Si no existe fuente confiable de revocaciones posteriores, mantener el sistema aislado hasta reconciliarla.
+
+No reactivar Tasks canceladas ni reabrir Attempts terminales. Los Attempts activos en el punto de corte se consideran inciertos hasta reconciliar runtime/proveedor. El fencing epoch debe avanzar; todo worker de una generación anterior queda rechazado. Efectos externos no reversibles requieren consulta, idempotency key o revisión humana antes de cualquier repetición.
+
+### 8.2 RPO/RTO y evidencia
+
+RPO y RTO se fijan por dataset y perfil de despliegue, con criticidad y dependencias explícitas. Medir pérdida real y tiempo total desde declaración hasta servicio validado, incluyendo restauración, reindexación, reconciliación y aprobación; no medir solo el tiempo de levantar PostgreSQL. Registrar backup, PITR target, commit, esquema, manifiesto, checksums, watermarks, defectos y aprobadores. Un backup exitoso no demuestra recuperabilidad; solo un restore drill integral puede hacerlo.

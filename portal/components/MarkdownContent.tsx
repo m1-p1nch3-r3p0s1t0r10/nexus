@@ -14,12 +14,14 @@ const GLOSSARY_TERMS = [
   "CI/CD", "ISO-8601", "ISO 8601", "I/O", "IA", "OpenAPI",
   "ABAC", "ACL", "ADR", "AI", "API", "CAP", "CI", "CLI",
   "CPU", "CORS", "CRUD", "DAG", "DB", "FR", "GPU", "HTTP",
-  "ID", "JSON", "LLM", "MCP", "MVP", "NFR", "OIDC", "OPA",
+  "ID", "IAM", "IdP", "JSON", "LLM", "MCP", "MVP", "NFR", "OECP", "OIDC", "OPA",
   "OAuth", "OS", "PR", "RAM", "RBAC", "REST", "RLS", "SDK", "SHA",
-  "SLO", "SQL", "STRIDE", "TLS", "TTL", "UI", "URL", "UTC",
+  "SLO", "SQL", "STRIDE", "SSRF", "TLS", "TOCTOU", "TTL", "UI", "URL", "UTC",
   "TS", "UUID", "UTF-8", "VPS", "YAML",
   "CVE", "HMAC", "IaC", "JSON Schema", "JWT", "MIME", "ORM", "PII",
-  "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE"
+  "RAG", "RPO", "RTO", "SLA", "SLI", "SPI", "SBOM", "SRE", "SSE",
+  "DSPy", "GEPA", "KV", "KV cache", "MRR", "NDCG", "OTel", "SPDX", "TTFT",
+  "Continuous batching", "Prefix caching", "Red teaming"
 ];
 
 const NON_TEXT_NODES = new Set([

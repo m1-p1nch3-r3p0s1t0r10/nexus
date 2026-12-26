@@ -60,13 +60,14 @@ Si se rota o cambia un secreto, ejecutar manualmente el workflow de sincronizaci
 
 ### 4.3 Sincronización Preview — `.github/workflows/vercel-preview-env-sync.yml`
 
-- Trigger: `workflow_dispatch`; también PR hacia `main` cuando cambian el workflow o `PREVIEW-OAUTH-SETUP.md`.
+- Trigger: `workflow_dispatch`; también `pull_request` hacia `main` cuando cambian el workflow o `PREVIEW-OAUTH-SETUP.md`.
+- El job solo continúa para `workflow_dispatch` iniciado desde `refs/heads/docs/nexus-agent-platform-proposal` o para un Pull Request cuyo branch de origen sea exactamente `docs/nexus-agent-platform-proposal`.
 - Usa los cuatro secrets Preview dedicados y `VERCEL_TOKEN`.
-- Sincroniza solo target `preview`, con `gitBranch=docs/enterprise-completion-review`.
-- Usa el alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` como `AUTH_URL`.
-- No modifica Production y no despliega automáticamente.
+- Sincroniza solo target `preview`, con `gitBranch=docs/nexus-agent-platform-proposal`.
+- Usa el alias estable `nexus-git-docs-enterprise-completion-review-my-crew1.vercel.app` como `AUTH_URL`; el alias debe apuntar al deployment READY del HEAD auditado.
+- No modifica Production y no despliega automáticamente. La sincronización de variables no equivale a un login verificado.
 
-**Límite de rama:** el callback y los secrets Preview están configurados para `docs/enterprise-completion-review`. Otro branch Preview no queda autenticado automáticamente. Para otro branch se requiere callback OAuth exacto y ampliación revisada del scope; no reutilizar el callback de otro branch.
+**Límite de rama:** callback, secretos y workflow están configurados para `docs/nexus-agent-platform-proposal`. Otro branch Preview no queda autenticado automáticamente. Para otro branch se requiere callback OAuth exacto, secretos dedicados y ampliación revisada del scope; no reutilizar el callback ni los secretos de este branch.
 
 ## 5. Configuración inicial o rotación
 
@@ -85,7 +86,7 @@ Para Preview, seguir [Preview OAuth Setup](../operations/PREVIEW-OAUTH-SETUP.md)
 
 - PR #5 integró GitHub OAuth y workflows de validación/sincronización.
 - La sincronización Production fue ejecutada y verificada; el deployment posterior del portal quedó READY y el usuario confirmó el login GitHub y acceso a la documentación.
-- La configuración OAuth Preview se sincronizó para `docs/enterprise-completion-review`; el usuario confirmó que el login Preview funcionaba en ese alias.
+- La configuración OAuth Preview se sincronizó históricamente para `docs/enterprise-completion-review`; esa evidencia no acredita el branch actual. Para PR #11, la sincronización está delimitada a `docs/nexus-agent-platform-proposal`; el login después de la última reasignación del alias sigue pendiente de confirmación funcional.
 - Estas pruebas validan la autenticación del portal, no identidad ni autorización del backend FastAPI.
 - Los workflows no son una garantía de deployment: verificar siempre el estado real del deployment y su commit.
 

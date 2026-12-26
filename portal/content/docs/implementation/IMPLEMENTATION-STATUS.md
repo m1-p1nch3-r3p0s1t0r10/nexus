@@ -40,12 +40,14 @@ La CI de PR se ejecutó sobre el SHA de la rama antes del merge. El deployment R
 | Agent Definitions | Crear y listar; validación mínima de presencia de `name`, `role` y `system_prompt` | Catálogo declarativo básico |
 | Misiones | Crear, listar y consultar | Parcial; no hay comandos de transición de misión |
 | Tareas | Crear/listar por misión, consultar y solicitar transición | Parcial |
-| Memoria | Almacenamiento relacional y búsqueda textual | Parcial; sin embeddings ni retrieval vectorial funcional |
+| Memoria | `MemoryRecord` relacional; `MemoryService.store` persiste project/agent/scope/kind/content/metadata; búsqueda `ILIKE` con filtro opcional `project_id`; ruta registra `memory.stored` como DomainEvent | Parcial; sin tenant/ACL enforcement observado, embeddings, Outbox de indexación, retrieval vectorial, cache, tombstones ni borrado distribuido |
 | Redis | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa como cola/scheduler en los flujos inspeccionados |
 | Qdrant | Servicio en Compose y comprobación de conectividad en health | Infraestructura disponible; no se usa para embeddings/retrieval en los flujos inspeccionados |
 | Portal | Next.js 15 / React 19, Auth.js, GitHub OAuth y allowlist | Implementado para documentación; no es dashboard operativo |
 | Agentes iniciales | Manifiestos YAML y skills declarativas | Catálogo; no ejecuta agentes |
 | CI | Workflow NEXUS CI con pruebas FastAPI y typecheck/build del portal | Validación del PR #9 aprobada |
+
+La inspección del flujo de memoria confirma que `POST /memories` valida existencia de Project/Agent, llama a `MemoryService.store`, registra `memory.stored` en DomainEvent y confirma la sesión; `GET /memories/search` ejecuta búsqueda textual con filtro opcional por proyecto. Esto no es Outbox/dispatcher ni prueba de autorización tenant/ACL. El modelo `MemoryRecord` contiene project_id, agent_id, scope, kind, content, metadata y qdrant_point_id opcional; no contiene las generaciones, tombstones, provenance/ACL version ni estados de purga especificados como objetivo.
 
 ## 4. API observada
 
@@ -78,6 +80,10 @@ No se observaron en el código inspeccionado endpoints de actualización/archivo
 - Al crear una tarea, las dependencias deben existir, pertenecer a la misma misión y no repetirse. El código también rechaza una referencia a la propia tarea.
 - **No hay detección de ciclos en el código actual.** Tampoco hay orden topológico, plan reproducible, versionado de planes ni replanificación.
 - No hay lifecycle de misión ni reconciliación del estado de misión a partir de sus tareas.
+
+La lectura del modelo y rutas confirma límites adicionales: `Mission` no contiene `project_id`, `plan_version_id` ni una máquina de estados propia; usa el enum compartido `WorkStatus` y la API solo crea/lista/consulta misiones. `Task` no referencia una definición de nodo ni una versión de plan; `TaskDependency` almacena aristas directamente entre filas Task. No existen `MissionPlanVersion`, `PlanTaskDefinition` ni `PlanDependency` en SQLAlchemy. La creación actual solo permite que una Task nueva apunte a Tasks ya existentes de la misma misión; esto impide ciertos ciclos por la forma del endpoint, pero no es un validador general de DAG y no protege futuras operaciones de edición/importación. No hay endpoint para editar dependencias ni publicar/replanificar planes.
+
+El `priority` de Mission/Task se persiste y ordena el listado de Tasks, pero no existe scheduler ni semántica de prioridad/fairness/aging. No se observan colas de elegibilidad, cuotas jerárquicas, admission control, backpressure, leases, heartbeats, worker claims, detección de starvation/stalls ni reconciliación de deadlocks. La ruta de transición de Task permite solicitar estados del enum compartido; el Kernel valida la transición y dependencias al solicitar READY, pero no implementa aceptación estructurada de resultados ni lifecycle de Mission.
 - `SELECT ... FOR UPDATE` reduce carreras en motores que soportan bloqueo de filas; la suite actual no demuestra concurrencia real en PostgreSQL.
 
 ## 6. Eventos de dominio
