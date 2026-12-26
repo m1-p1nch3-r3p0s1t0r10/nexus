@@ -37,13 +37,13 @@ NEXUS AI combina Project OS, Agent OS y Execution OS. Su ciclo central es: inten
 - Skills reutilizables que no conceden permisos.
 
 ## 5. Planning OS
-- Misiones, planes versionados y tareas con contrato input/output.
-- DAG validado, detección de ciclos, dependencias, bloqueos y condiciones de salida.
-- Tareas humanas, agentic y automáticas con contratos comunes.
+- Misiones con lifecycle canónico y planes versionados inmutables; Task instances separadas de definiciones de nodos.
+- `MissionPlanVersion` contiene `PlanTaskDefinition` y `PlanDependency`; el DAG se valida completo antes de publicar.
+- Detección de ciclos con ciclo testigo, orden topológico determinista y condiciones required/optional/conditional explícitas.
+- Tareas humanas, agentic y automáticas con contratos input/output comunes.
 - Asignación por capacidad, especialización, disponibilidad, coste, latencia y policy.
-- Replanificación controlada ante fallo o cambio de contexto.
-- Planes versionados y aprobables antes de ejecutar.
-- Checkpoints, compensaciones y cierre de misión con reporte.
+- Replanificación con diff/digest, carry-forward seguro de Tasks/outputs y reconciliación de efectos externos.
+- Planes versionados y aprobables antes de ejecutar; cierre de misión solo tras aceptación de resultados y reconciliación.
 
 ## 6. Execution OS y runtimes
 - Scheduler y workers desacoplados de la API.
