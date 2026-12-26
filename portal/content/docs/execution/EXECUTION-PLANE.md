@@ -225,6 +225,24 @@ Tests obligatorios: cancel Task con cero/una/múltiples Executions; cancel Execu
 
 Este contrato es objetivo. No implica que el baseline disponga de endpoints de cancelación, coordinador durable, worker, lease, runtime, revocación o reconciliación implementados.
 
+## 17. Versionado y consistencia de decisiones de policy
+
+Toda decisión de policy es inmutable y referencia una versión publicada exacta, su digest, motor/versión de evaluación, contexto normalizado, identidad del actor/servicio, tenant/project/resource, operación, scopes, clasificación, riesgo, budget y resultado (allow/approval_required/deny). El contexto debe ser mínimo y redactado; la decisión no almacena secretos ni payload sensible completo.
+
+La policy efectiva se resuelve por jerarquía y precedencia explícita (organización → proyecto → misión/agente → recurso/operación). Una policy descendiente puede restringir, nunca ampliar un permiso o límite impuesto por un ancestro. Conflictos o ausencia de una policy obligatoria fallan cerrados. No se permite que una etiqueta mutable sustituya el ID/digest de versión.
+
+Semántica temporal:
+- La creación de Execution fija las policy versions y decisiones relevantes para reproducibilidad; esto no congela autorizaciones futuras.
+- Cada efecto sensible vuelve a autorizarse en el punto de enforcement con policy vigente, identidad/grants vigentes y contexto actual (TOCTOU). Se conservan tanto la policy fijada al snapshot como la policy evaluada al ejecutar.
+- Revocación, cambio de membresía, cambio de clasificación o incidente de seguridad puede invalidar grants/aprobaciones pendientes y bloquear una Execution activa. Un cambio de policy no reescribe decisiones históricas.
+- Una aprobación solo sirve para el hash, destino, scopes y policy version ligados. Si cambia cualquier dimensión material o la policy exige revalidación, debe obtenerse una nueva aprobación.
+- Para acciones ya aceptadas por un proveedor, un cambio posterior de policy no revierte el efecto; abre el flujo de compensación/reconciliación aplicable.
+
+Publicación de policy requiere autor, revisor independiente, motivo, diff, pruebas positivas/negativas, compatibilidad, fecha de vigencia y mecanismo de rollback. El rollback publica una nueva versión que referencia la anterior; nunca altera ni borra versiones históricas. Cachear decisiones solo con clave que incluya policy digest, identidad, tenant, recurso, operación y atributos relevantes; revocaciones invalidan cache/grants de forma acotada y verificable.
+
+Criterios: policy ancestor restrictiva; conflicto deny/allow; ausencia de policy; cambio durante Execution; revocación de membership/grant; aprobación ligada a versión antigua; cache stale; rollback; re-evaluación concurrente; auditoría y replay. Contrato objetivo, no Policy Engine implementado.
+
+
 ## 18. Mission Planning, DAG y Scheduler
 
 ### 18.1 Definición inmutable del plan
@@ -289,19 +307,3 @@ Métricas: tamaño/edad de cola por tenant/proyecto/prioridad; tiempo elegible�
 
 Este apartado es especificación objetivo. No implica Planner, scheduler, fair queue, plan versioning, mission lifecycle ni deadlock detector implementados en el baseline.
 
-## 17. Versionado y consistencia de decisiones de policy
-
-Toda decisión de policy es inmutable y referencia una versión publicada exacta, su digest, motor/versión de evaluación, contexto normalizado, identidad del actor/servicio, tenant/project/resource, operación, scopes, clasificación, riesgo, budget y resultado (allow/approval_required/deny). El contexto debe ser mínimo y redactado; la decisión no almacena secretos ni payload sensible completo.
-
-La policy efectiva se resuelve por jerarquía y precedencia explícita (organización → proyecto → misión/agente → recurso/operación). Una policy descendiente puede restringir, nunca ampliar un permiso o límite impuesto por un ancestro. Conflictos o ausencia de una policy obligatoria fallan cerrados. No se permite que una etiqueta mutable sustituya el ID/digest de versión.
-
-Semántica temporal:
-- La creación de Execution fija las policy versions y decisiones relevantes para reproducibilidad; esto no congela autorizaciones futuras.
-- Cada efecto sensible vuelve a autorizarse en el punto de enforcement con policy vigente, identidad/grants vigentes y contexto actual (TOCTOU). Se conservan tanto la policy fijada al snapshot como la policy evaluada al ejecutar.
-- Revocación, cambio de membresía, cambio de clasificación o incidente de seguridad puede invalidar grants/aprobaciones pendientes y bloquear una Execution activa. Un cambio de policy no reescribe decisiones históricas.
-- Una aprobación solo sirve para el hash, destino, scopes y policy version ligados. Si cambia cualquier dimensión material o la policy exige revalidación, debe obtenerse una nueva aprobación.
-- Para acciones ya aceptadas por un proveedor, un cambio posterior de policy no revierte el efecto; abre el flujo de compensación/reconciliación aplicable.
-
-Publicación de policy requiere autor, revisor independiente, motivo, diff, pruebas positivas/negativas, compatibilidad, fecha de vigencia y mecanismo de rollback. El rollback publica una nueva versión que referencia la anterior; nunca altera ni borra versiones históricas. Cachear decisiones solo con clave que incluya policy digest, identidad, tenant, recurso, operación y atributos relevantes; revocaciones invalidan cache/grants de forma acotada y verificable.
-
-Criterios: policy ancestor restrictiva; conflicto deny/allow; ausencia de policy; cambio durante Execution; revocación de membership/grant; aprobación ligada a versión antigua; cache stale; rollback; re-evaluación concurrente; auditoría y replay. Contrato objetivo, no Policy Engine implementado.
