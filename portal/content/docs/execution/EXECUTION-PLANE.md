@@ -225,6 +225,70 @@ Tests obligatorios: cancel Task con cero/una/múltiples Executions; cancel Execu
 
 Este contrato es objetivo. No implica que el baseline disponga de endpoints de cancelación, coordinador durable, worker, lease, runtime, revocación o reconciliación implementados.
 
+## 18. Mission Planning, DAG y Scheduler
+
+### 18.1 Definición inmutable del plan
+
+El objeto que se valida y publica es `MissionPlanVersion`, compuesto por `PlanTaskDefinition` y `PlanDependency`. Cada nodo tiene un `node_key` estable dentro de la misión, tipo, input/output contract, criterios de aceptación, restricciones de capacidad, política de error y condición (required/optional/conditional) explícita. Cada arista referencia dos node_keys de la misma versión y expresa una dependencia necesaria para hacer elegible al sucesor.
+
+Una `Task` no es una arista ni la definición del nodo: es la instancia operativa de un nodo para una MissionPlanVersion concreta. La Task posee su estado de negocio y assignment; el plan posee la topología inmutable. Una Task solo puede pasar a `READY` cuando todos sus predecesores requeridos tienen resultado aceptado por Kernel, no por el mero hecho de que un worker informe éxito. Las ramas condicionales deben declarar cómo se evalúan, quién tiene autoridad y qué ocurre con nodos no seleccionados.
+
+### 18.2 Validación y orden topológico
+
+Al crear/publicar una versión de plan, el Planner valida:
+1. node_key único, referencias completas y schemas/input-output compatibles;
+2. aristas sin duplicados, autorreferencias ni referencias a otro plan/tenant;
+3. ausencia de ciclos en el grafo completo, incluidos ciclos indirectos;
+4. dependencias y condiciones coherentes con nodos required/optional/conditional;
+5. capacidades, límites, approvals y policy declarados sin ejecutar tools ni agentes.
+
+La validación de ciclos debe ejecutarse sobre el grafo completo al publicar, no confiar solo en validaciones incrementales del endpoint de creación. Usar algoritmo topológico O(V+E) (Kahn) y, si quedan nodos, obtener un ciclo testigo para diagnóstico. El orden topológico es determinista: entre nodos simultáneamente disponibles se usa orden estable declarado en el plan y luego node_key normalizado como desempate. El algoritmo no modifica el plan ni ejecuta nodos. El plan publicado conserva digest, versión de schema, orden resultante y evidencia de validación.
+
+### 18.3 Elegibilidad y admisión de trabajo
+
+Una Task solo entra a la cola elegible si:
+- pertenece a la versión de plan publicada y vigente para esa Mission;
+- todas las dependencias requeridas están aceptadas;
+- Mission/Task no están en cancelación, fallo terminal ni estado suspendido;
+- actor, tenant, ownership, delegación y policy están autorizados;
+- AgentVersion/Runtime/Model/Tools cumplen capacidades y trust gates requeridos;
+- approvals, clasificación, residencia, retención y presupuesto están resueltos;
+- existen cuotas y slots de concurrencia sin superar límites de organización, proyecto, misión, agente y Execution.
+
+La admisión reserva capacidad/presupuesto de forma atómica e idempotente antes del claim. La Task no ocupa worker slots mientras espera dependencias, approvals, presupuesto o capacidad. No se mantiene un worker bloqueado esperando una Task hija: el scheduler solo despacha trabajo elegible, evitando el deadlock clásico de pools agotados por padres que esperan hijos.
+
+### 18.4 Prioridad, fairness y backpressure
+
+Prioridad de Mission/Task es una señal de orden, nunca una autorización ni un bypass de cuotas. El scheduler aplica límites jerárquicos y fairness entre tenants y proyectos (por ejemplo, weighted/deficit round-robin con pesos configurados), y usa prioridad dentro de cada cola justa. Aging eleva gradualmente tareas que esperan; deadlines pueden influir dentro de límites aprobados, sin permitir starvation de tenants de menor peso ni superar presupuestos. Los empates se resuelven de forma estable por eligible_at, mission_id y task_id/node_key. Pesos, aging, ventanas y límites son configuración versionada y medible; no se fijan números universales sin benchmark.
+
+Backpressure: limitar admisión y profundidad de cola por tenant/proyecto; propagar saturación como estado reintentable con retry_after cuando proceda; rechazar o pausar nuevas admisiones antes de agotar DB/worker pools; preservar tareas ya aceptadas; y evitar retries en tormenta mediante backoff exponencial con jitter, circuit breakers por dependencia y límites de redrive. Una cola saturada no debe convertir una Task en FAILED.
+
+### 18.5 Detección de ciclos, bloqueos y starvation
+
+No mezclar cuatro situaciones:
+- **Ciclo estático:** error de validación del DAG; impide publicar MissionPlanVersion y devuelve ciclo testigo.
+- **Dependencia imposible:** un predecesor requerido terminó FAILED/CANCELLED o fue omitido sin regla condicional válida; la Task sucesora queda BLOCKED y el Kernel exige retry, replanificación o intervención, no un bypass silencioso.
+- **Stall operativo:** Task elegible sin progreso, lease expirado, worker sin heartbeat o dependencia externa no disponible; se detecta por edad/watermark y se reconcilia el runtime/efecto antes de reasignar.
+- **Starvation/fairness violation:** Task/tenant supera umbrales de espera configurados pese a ser elegible; genera alerta y revisión de cuotas/aging, no altera dependencias ni prioridad de forma no auditada.
+
+La expiración de lease no demuestra que el runtime haya terminado. Se incrementa fencing y se inspeccionan runtime y efectos externos antes de liberar/reasignar. No se resuelve un bloqueo borrando aristas, marcando predecesores completed o ejecutando sucesores a la fuerza.
+
+### 18.6 Replanificación versionada
+
+Una replanificación produce una nueva MissionPlanVersion inmutable con autor, motivo, diff, digest, aprobación y presupuesto. La versión anterior y sus Tasks/Executions quedan auditables. El Kernel calcula qué nodos pueden reutilizarse mediante node_key y digest semántico de definición, inputs, dependencias, criterios y outputs; si no hay equivalencia demostrable, crea nuevas Task instances. No se reutilizan outputs cuyo lineage o dependencias hayan cambiado. Las Executions activas no reciben nuevos inputs ni mutan su snapshot; se cancelan/reconcilian o se dejan terminar según policy. Efectos externos inciertos bloquean duplicación hasta reconciliación.
+
+### 18.7 Lifecycle de Mission y cierre
+
+Mission pasa a RUNNING al iniciar trabajo aceptado. COMPLETED exige que todos los nodos required seleccionados estén completados y sus resultados aceptados, no queden Tasks/Executions activas y no haya efectos externos inciertos. FAILED requiere un nodo required irrecuperable bajo policy y decisión del Kernel. CANCELLED requiere coordinación y reconciliación de todas las Tasks/Executions relevantes. La aceptación de cancelación es asíncrona y no terminal. Nodos optional/conditional omitidos cuentan solo conforme a la semántica publicada del plan.
+
+### 18.8 Pruebas y métricas obligatorias
+
+Pruebas: ciclo directo/indirecto/multinodo; graph grande; topological order estable entre ejecuciones; node_key duplicado; arista cross-version/tenant; rama condicional; Task sucesora no elegible antes de aceptación; replan concurrente con Task/Execution activa; reuse con digest idéntico y rechazo con cambio de input/dependency; padres/hijos con pool pequeño sin slot deadlock; fairness entre tenants/proyectos; aging sin starvation; presupuesto/cuota concurrente; cola saturada/backpressure; predecesor terminal fallido; lease expirado con runtime vivo; worker obsoleto fenced; scheduler restart y reconstrucción de elegibilidad.
+
+Métricas: tamaño/edad de cola por tenant/proyecto/prioridad; tiempo elegible→claim y claim→start; espera por dependencia/approval/budget/capacidad; fairness/weighted share; starvation candidates; cycle/validation rejects; replan rate; blocked-task age; lease expiry/reconciliation; duplicate claims; backpressure/rejected admissions y throughput. Los SLOs se fijan tras medir baseline representativo.
+
+Este apartado es especificación objetivo. No implica Planner, scheduler, fair queue, plan versioning, mission lifecycle ni deadlock detector implementados en el baseline.
+
 ## 17. Versionado y consistencia de decisiones de policy
 
 Toda decisión de policy es inmutable y referencia una versión publicada exacta, su digest, motor/versión de evaluación, contexto normalizado, identidad del actor/servicio, tenant/project/resource, operación, scopes, clasificación, riesgo, budget y resultado (allow/approval_required/deny). El contexto debe ser mínimo y redactado; la decisión no almacena secretos ni payload sensible completo.
