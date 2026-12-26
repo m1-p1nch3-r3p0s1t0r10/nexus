@@ -26,10 +26,10 @@ Organization
 | Organization | User, Team, Membership, ServiceAccount | aislamiento tenant y membresía explícita |
 | Project | ProjectVersion, ProjectDecision, Requirement, Milestone | versiones publicadas inmutables |
 | Agent | AgentVersion, SkillVersion, EvaluationRun | versión publicada validada |
-| Mission | MissionPlanVersion | DAG acíclico y plan versionado; la versión del plan posee la composición y las dependencias |
-| Task | Assignment vigente | lifecycle de negocio y transiciones validadas por Kernel; no posee Execution ni el DAG del plan |
+| Mission | MissionPlanVersion | lifecycle de misión; publica versiones inmutables de plan y coordina su progreso |
+| MissionPlanVersion | PlanTaskDefinition, PlanDependency | composición y DAG inmutable; validación acíclica y orden determinista |
+| Task | Assignment vigente, referencia a PlanTaskDefinition | instancia operativa de un nodo del plan; lifecycle de negocio gobernado por Kernel; no posee el DAG ni Execution |
 | Execution | ExecutionAttempt, Lease, RuntimeInstance (recursos subordinados) | snapshot y lifecycle durable; intentos append-only y fencing |
-| Execution | ExecutionAttempt, Lease, RuntimeInstance | intentos separados, fencing y límites |
 | Tool | ToolVersion, ToolConnection, ToolInvocation | autorización por llamada |
 | Model | Provider, ModelProfile, ModelInvocation | perfil fijado y usage contabilizado |
 | Memory | MemoryRecord, MemoryChunk, EmbeddingRef | provenance, scope, retención y ACL |
@@ -54,7 +54,7 @@ Los objetos publicados no se editan in-place. Los cambios crean nueva versión c
 
 - Project: draft, active, on_hold, completed, archived.
 - Agent version: draft, validated, reviewed, published, deprecated, retired.
-- Mission: draft, planned, awaiting_approval, ready, running, completed, failed, cancelled.
+- Mission: draft, planned, awaiting_approval, ready, running, completed, failed, cancellation_requested, cancelled.
 - Task: pending, blocked, ready, running, cancellation_requested, completed, failed, cancelled.
 - Execution (agregado durable): queued, active, cancellation_requested, validating, retry_wait, succeeded, failed, cancelled, rejected, expired, outcome_unknown.
 - ExecutionAttempt (historial append-only): pending, claimed, starting, running, cancelling, validating, succeeded, failed, cancelled, timed_out, rejected, lost, outcome_unknown.
@@ -63,6 +63,28 @@ Los objetos publicados no se editan in-place. Los cambios crean nueva versión c
 - Approval: pending, approved, rejected, expired, revoked, consumed.
 
 Task conserva los estados de negocio listados y sus transiciones son validadas exclusivamente por Kernel. Execution es el agregado durable; ExecutionAttempt conserva cada intento inmutable; RuntimeInstance representa el proceso efímero; Lease/fencing controla propiedad temporal y no sustituye ningún estado. Los nombres y mapeos detallados se especifican en [Execution Plane](../execution/EXECUTION-PLANE.md) y [Agent Runtime Contracts](../agents/AGENT-RUNTIME-CONTRACTS.md). Un retry técnico crea otro Attempt dentro de la misma Execution; una replanificación crea una nueva Execution con snapshot nuevo. Un resultado `succeeded` del runtime requiere validación antes de aceptar Execution; `outcome_unknown` bloquea retry hasta reconciliación. Estos estados y transiciones deben materializarse en schemas/contratos versionados antes de migraciones. Approval no equivale a estado de ejecución.
+
+## 5.1 Semántica de plan, nodo y Task
+
+`MissionPlanVersion` es un snapshot inmutable de la definición de trabajo. Contiene `PlanTaskDefinition` (nodos con `node_key` estable dentro de la misión, tipo, input contract, criterios de aceptación, restricciones y digest) y `PlanDependency` (aristas dirigidas entre node keys). Las aristas pertenecen a la versión del plan, no a filas Task mutables.
+
+`Task` es la instancia operativa de un `PlanTaskDefinition` para una versión concreta del plan. Conserva lifecycle, assignment vigente, aggregate_version y referencias a una o más Executions. Una Task no cambia su node definition ni edita aristas del DAG. El mapeo entre Task y plan version/node key es explícito e inmutable.
+
+Al publicar una nueva MissionPlanVersion, la versión anterior permanece consultable. La replanificación calcula diff por node_key y digest semántico. Una Task anterior solo puede reutilizarse si definición, inputs, dependencias efectivas, criterios de aceptación y outputs requeridos son compatibles y se conserva provenance; en otro caso se crea una Task nueva. Tasks/Executions activas no se reescriben ni se reasignan implícitamente. Todo carry-forward/reuse debe quedar registrado y aprobado según policy; efectos externos ya realizados no se repiten por el solo hecho de replanificar.
+
+### 5.2 Lifecycle de Mission
+
+Mission es la raíz que publica planes y gobierna su lifecycle; su progreso se actualiza mediante transiciones del Kernel causadas por hechos aceptados de Tasks/Executions, no por mutaciones directas de agentes ni por una consulta ad hoc del scheduler.
+
+- `DRAFT → PLANNED`: existe una MissionPlanVersion validada y publicada.
+- `PLANNED → AWAITING_APPROVAL` o `READY`: según approval policy y presupuesto.
+- `READY → RUNNING`: se acepta al menos una Task ejecutable/Execution.
+- `RUNNING → COMPLETED`: todas las Tasks requeridas están completadas y aceptadas, sin Tasks activas, bloqueos ni efectos externos inciertos.
+- `RUNNING → FAILED`: existe una Task requerida irrecuperable conforme a retry/replan policy, y el Kernel acepta el fallo de la misión.
+- `DRAFT/PLANNED/AWAITING_APPROVAL/READY/RUNNING → CANCELLATION_REQUESTED → CANCELLED`: la cancelación solo cierra cuando las Tasks/Executions requeridas y efectos externos se han reconciliado; la aceptación inicial no equivale a terminación.
+- Una misión con dependencias imposibles, aprobación pendiente, presupuesto agotado o capacidad no disponible permanece explícitamente bloqueada/pendiente de intervención; no se marca completed ni se fuerza una transición terminal.
+
+La misión no se considera completada porque todas las Tasks existentes estén terminales si faltan nodos requeridos del plan o una aceptación de resultado. Las Tasks opcionales y ramas condicionales deben declarar explícitamente su semántica en el plan publicado.
 
 ## 6. Constraints e índices
 
@@ -119,12 +141,13 @@ La tabla de agregados de §2 identifica invariantes, no una jerarquía de objeto
 | Memory | registro canónico, scope, ACL, provenance, retención y tombstone | chunks, embeddings y caches reconstruibles |
 | Artifact | metadata/versiones, checksum, clasificación y ownership | blobs físicos gestionados por Storage Adapter |
 
-Artifact se crea como metadata/version canónica solo después de validar el objeto staged. La carga a object storage y el commit de la referencia en PostgreSQL no son una transacción distribuida: usar staging content-addressed, verificación previa, commit local de metadata/referencia y GC de huérfanos con período de gracia. La promoción conserva digest, tenant, owner, clasificación, ACL y provenance; el runtime solo propone referencias.
 | Approval | solicitud, decisión, hash aprobado, scope y consumo | ejecución del efecto aprobado |
 | Policy | versiones publicadas y decisiones evaluadas | permisos persistentes implícitos en snapshots |
 | Audit | registro append-only de auditoría | estado mutable de dominio |
 
-La relación Mission → Task no concede propiedad doble: MissionPlanVersion contiene la composición y las dependencias versionadas del DAG; Task es la raíz del lifecycle mutable de cada tarea. Execution es una raíz separada creada/referenciada por el proceso de orquestación; Task no escribe directamente los intentos ni el runtime. Lease y RuntimeInstance son recursos subordinados al ciclo de vida de Execution, no agregados de negocio independientes salvo que una implementación futura justifique otro límite mediante ADR.
+Artifact se crea como metadata/version canónica solo después de validar el objeto staged. La carga a object storage y el commit de la referencia en PostgreSQL no son una transacción distribuida: usar staging content-addressed, verificación previa, commit local de metadata/referencia y GC de huérfanos con período de gracia. La promoción conserva digest, tenant, owner, clasificación, ACL y provenance; el runtime solo propone referencias.
+
+La relación Mission → Task no concede propiedad doble: MissionPlanVersion contiene PlanTaskDefinitions y PlanDependencies; Task es la instancia operativa y raíz del lifecycle mutable de un nodo del plan. Execution es una raíz separada creada/referenciada por el proceso de orquestación; Task no escribe directamente los intentos ni el runtime. Lease y RuntimeInstance son recursos subordinados al ciclo de vida de Execution, no agregados de negocio independientes salvo que una implementación futura justifique otro límite mediante ADR.
 
 La cancelación respeta estos límites: una solicitud de Task escribe primero su propia intención/estado cancellation_requested; un coordinador durable emite comandos idempotentes para cada Execution activa, y cada uno modifica su propia raíz. El cierre de Task se confirma con otra transición CAS solo después de que todas las Executions requeridas alcancen un estado terminal compatible y no quede efecto externo incierto. Una clasificación administrativa no equivale a reconciliación. Una Execution cancelada directamente tampoco cambia Task dentro de su transacción. Si existe un efecto externo incierto, Task no se declara cancelled; permanece cancellation_requested hasta reconciliación. Véase [Execution Plane](../execution/EXECUTION-PLANE.md).
 
