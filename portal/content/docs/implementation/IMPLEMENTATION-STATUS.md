@@ -184,3 +184,21 @@ Antes de iniciar una fase funcional nueva, mantener la documentación alineada y
 - **No implementado:** no se encontró implementación en el alcance inspeccionado.
 
 La arquitectura objetivo, un manifiesto, una dependencia declarada, un servicio en Compose o un documento no demuestran por sí solos que una capacidad funcione.
+
+## 12. Agent Registry, identidad y asignación — inspección del baseline
+
+Inspección estática de los archivos de API/modelos/schemas/servicios y pruebas del baseline `34130347f910a08b0860b5012a3b7d779b1c56d2`, contrastados con la rama documental actual:
+
+| Área | Evidencia observada | Estado / límite |
+|---|---|---|
+| Agent identity | `Agent.id` UUID; `name` tiene unique global; role, description, enum `active/inactive/archived`, config JSON y timestamps | CRUD mutable; sin tenant namespace, owner, identidad externa ni lifecycle completo |
+| Agent API | POST/list/get/PATCH sobre fila Agent | PATCH muta campos directamente; sin comandos de publish/approve/suspend/revoke/retire ni historial append-only |
+| Agent schema | AgentCreate name/role/description/config; AgentUpdate role/description/status/config | Sin manifest schema version, version, digest, capability evidence o policy refs |
+| AgentDefinition | key unique, version integer y manifest JSON; create/list; validación solo de name/role/system_prompt | Catálogo declarativo mínimo; no inmutabilidad, digest, schema formal, ownership, aprobación ni conformance |
+| Assignment | `create_task` acepta `assigned_agent_id` si Agent existe y status ACTIVE | No valida capabilities, contrato, adapter/runtime, clasificación, región, presupuesto, concurrencia, readiness ni delegación |
+| Built-in manifests | YAML bajo `agents/`; test verifica campos obligatorios y `max_iterations > 0` | No demuestra carga runtime, canonicalización, firma, schema validation completa, ejecución o enforcement de permisos |
+| Runtime/Registry | No hay Agent Registry, Runtime Manager, Agent Team/handoff ejecutable ni worker/runtime de agentes | No implementado en el baseline inspeccionado |
+
+La ruta de agentes y la ruta de definiciones no forman un Registry unificado: la primera administra identidades operativas mutables; la segunda almacena manifiestos declarativos con validación mínima. No inferir equivalencia entre ambas. Tampoco inferir enforcement de seguridad a partir de campos `permissions` o `capabilities` en YAML/JSON.
+
+**Límite temporal:** esta sección documenta el baseline `main` indicado, no una inspección de implementación nueva ni un test funcional del HEAD documental. Los requisitos FR-AGT-008–015 permanecen `planned`.
