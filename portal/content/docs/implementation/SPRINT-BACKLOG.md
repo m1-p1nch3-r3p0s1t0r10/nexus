@@ -24,7 +24,7 @@
 ## S04 — Mission & Task Planning
 
 - Misiones, tareas, DAG, detección de ciclos, dependencias, asignación y criterios de aceptación.
-- Aceptación: ciclos directos e indirectos rechazados, transiciones válidas, concurrencia y plan reproducible.
+- Aceptación: `MissionPlanVersion` inmutable con `PlanTaskDefinition`/`PlanDependency` separados de Task instances; node_key y digest; validación de grafo completo, ciclo testigo, orden topológico O(V+E) determinista, ramas required/optional/conditional, lifecycle de Mission en Kernel y replanificación con diff/carry-forward seguro. Probar ciclos directos/indirectos, referencias cross-plan/tenant, orden estable, Task no elegible antes de aceptación de predecesores, cancelación/fallo y cierre de misión sin efectos inciertos.
 - **Estado observado:** gestión básica de misiones/tareas y aristas de dependencia. El Kernel valida existencia, misma misión y duplicados, pero no detecta ciclos ni genera orden topológico. No hay lifecycle de misión ni plan versionado. El gate S04 permanece abierto.
 
 ## S05 — Memory & Data Governance
@@ -43,7 +43,7 @@
 ## S07 — Durable Orchestration
 
 - Scheduler, outbox, dispatcher, cola, recuperación, retries, reconciliación y deduplicación.
-- Aceptación: caída entre commit/publish/ack, entrega duplicada, worker obsoleto y efecto incierto probados.
+- Aceptación: elegibilidad por dependencias/identity/policy/capability/approval/budget; fairness tenant/proyecto con aging, cuotas y límites de concurrencia; backpressure y admission control; stalls/starvation/dependency-impossible detection; no slot deadlock entre padres e hijos; caída commit/publish/ack, entrega duplicada, worker obsoleto y efecto incierto probados.
 - El motor de workflows puede ser nativo o un adapter opcional aprobado; no se impone framework.
 
 ## S08 — Model Gateway
@@ -86,10 +86,10 @@ La propuesta se distribuye dentro de los doce sprints vigentes. No se crea S13 n
 - **S01:** migraciones revisadas; identidad backend; autorización y aislamiento probados antes de exposición. El gate de migraciones incluye runner single-writer, historial versionado, expand/contract, backfill reanudable, compatibilidad N/N-1, detección de drift y pruebas de upgrade/rollback o forward-fix.
 - **S02:** snapshots de proyecto inmutables y referencias versionadas.
 - **S03:** manifiestos y capacidades declarativas validados; registro no ejecuta contenido.
-- **S04:** DAG acíclico, orden topológico determinista, plan versionado y replanificación controlada.
+- **S04:** DAG acíclico, orden topológico determinista, MissionPlanVersion/PlanTaskDefinition/PlanDependency inmutables, Task instances separadas, lifecycle de Mission y replanificación controlada con carry-forward seguro.
 - **S05:** ACL/provenance/retención; retrieval no amplía scope.
 - **S06:** primero modelo canónico Task/Execution/Attempt y snapshots inmutables (P0, sin ejecutar trabajo); después Native Runtime, worker lease/fencing, cancelación, validación de resultados y sandbox real (P1). Gate: ningún worker se habilita si faltan identidad/autorización, budgets aplicables, idempotencia y contratos versionados.
-- **S07:** benchmark y ADR de motor durable; adapter neutral, outbox/dispatcher, recuperación y reconciliación.
+- **S07:** benchmark y ADR de motor durable; adapter neutral, outbox/dispatcher, recuperación y reconciliación; scheduler con fairness tenant/proyecto, aging, cuotas, backpressure, detección de stalls/starvation y pruebas de no-deadlock.
 - **S08:** Model Gateway, perfiles permitidos, provenance efectiva de proveedor/modelo/parámetros, presupuesto jerárquico, enforcement de límites, metering y conciliación. Gate: no se permite inferencia si no puede aplicarse la policy y el budget efectivo.
 - **S09:** Tool Gateway, MCP opcional, autorización por llamada y approvals ligadas a payload.
 - **S10:** trazas end-to-end, audit, datasets y regresión.
